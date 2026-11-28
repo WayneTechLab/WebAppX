@@ -30,7 +30,7 @@ function fail(response, status, message) {
 }
 
 // Both gateways share the same routes and verify the entire pinned object before delivery.
-export async function servePilotAsset(request, response, { authorize, read }) {
+export async function servePilotAsset(request, response, { authorize, read, allowGuest = false }) {
   response.setHeader('Cache-Control', 'private, no-store')
   response.setHeader('Vary', 'Authorization')
   response.setHeader('X-Content-Type-Options', 'nosniff')
@@ -41,9 +41,9 @@ export async function servePilotAsset(request, response, { authorize, read }) {
     return fail(response, 405, 'Use GET to load the research pilot.')
   }
   const token = /^Bearer ([A-Za-z0-9._-]{1,8192})$/.exec(request.headers.authorization ?? '')?.[1]
-  if (!token) return fail(response, 401, 'Sign in to load the research pilot.')
+  if (!allowGuest && !token) return fail(response, 401, 'Sign in to load the research pilot.')
   try {
-    if (!(await authorize(token))) return fail(response, 401, 'Sign in to load the research pilot.')
+    if (!allowGuest && !(await authorize(token))) return fail(response, 401, 'Sign in to load the research pilot.')
     if (response.destroyed) return
     const { name, descriptor } = route
     const asset = descriptor.assets[name]

@@ -9,7 +9,7 @@ documentation for setup, backup and other operational decisions.
 ## Load the pilot in WebAppX
 
 1. Open **Help** in the lower-left corner. The three FAQ questions and **Contact support** work before sign-in.
-2. Choose **Sign in to load model** and complete the app's normal Firebase sign-in. Reopen **Help** and choose **Load model**.
+2. In a supervised local session, choose **Load model** while signed out. On a hosted installation, sign in first.
 3. Wait for **Ready on this device**, enter a question and choose **Send locally**. For a short test, try “What is WebAppX?”.
 4. Use **Stop** to interrupt a reply or **Clear chat** to start a new conversation. Closing Help, unloading the model or signing out clears the conversation. **Delete downloaded model** removes the browser's saved model and tokenizer.
 
@@ -35,6 +35,13 @@ files by size and SHA-256. The browser and gateway verify the assets before use.
 
 ### Enable chat locally
 
+On the supervised local Vite session at `http://127.0.0.1:<port>`, open **Help**
+and select **Load model** as a guest. Guest downloads come from the local
+machine and the browser runs inference on-device. Guest chat keeps zero saved
+conversation records. It does not use the signed-in model cache. Closing Help
+clears the in-memory conversation.
+
+
 From a machine with access to the private model repository, choose a directory
 outside the checkout and every Vite-served directory. Set `MODEL_DIR` to its
 absolute path and run the following command using your local Hugging Face
@@ -45,15 +52,9 @@ hf download SatoshiUNO/WebAppXai model.onnx tokenizer.json --revision 3d067dd525
 ```
 
 In the root checkout's ignored `.env.local`, set `WEBAPPXAI_MODEL_DIR` to
-that directory's absolute path. This is a server setting. A browser signs in
-to WebAppX and retrieves the files from its own origin. Keep operator
-credentials out of browser configuration.
-
-Run `npm run dev:systemx` and open the printed Vite URL. On the login page,
-create or use an email/password account in the local `demo-systemx` Auth
-emulator. Reopen Help and load the model. If loading fails, check the local Auth
-session and model directory, then compare both files with the pilot-004 digests below. The FAQ remains
-available while you do this.
+that directory's absolute path. The app delivers the files from its own origin.
+Keep operator credentials out of browser configuration. If loading fails,
+check the directory and compare both files with the pilot-004 digests below.
 
 To repeat the integrated browser check, run `node scripts/browser-webappxai.mjs --origin <local-app-origin>`
 from the checkout, replacing the placeholder with the loopback Vite origin.

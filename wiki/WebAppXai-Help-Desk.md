@@ -8,10 +8,16 @@ curated FAQ and project documentation for setup and operational guidance.
 
 ## Chat locally
 
-1. Choose **Sign in to load model** and sign in to the app. On a local development instance, use the emulator's **Create local account** option if needed.
-2. Reopen **Help**, choose **Load model**, and wait for **Ready on this device**. The first load transfers about 36 MB.
-3. Type “What is WebAppX?” and choose **Send locally**. Once loaded, the worker can finish a reply with the network disconnected.
-4. Choose **Clear chat** to start over. Closing Help or signing out clears the conversation. **Delete downloaded model** removes the browser's saved model and tokenizer.
+Start the supervised local app with `npm run dev:systemx` and open the printed
+`http://127.0.0.1:<port>` URL. While signed out, open **Help**, click **Load model**,
+and wait for **Ready on this device**. Ask “What is WebAppX?” and click
+**Send locally**. The first load transfers about 36 MB from the local app.
+
+In Chromium, the guest pilot answered the smoke question with the browser
+offline and made **zero network requests** during generation. The storage check
+found **zero saved chat records**. IndexedDB, local storage, and session storage
+were unchanged, and closing Help cleared the in-memory transcript. Hosted
+model downloads require Firebase sign-in.
 
 ## Enable the pilot in a new app
 

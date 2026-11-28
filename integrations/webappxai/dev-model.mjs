@@ -99,9 +99,19 @@ export function webappxaiModelPlugin() {
       const read = createLocalReader(settings.WEBAPPXAI_MODEL_DIR, served, settings.WEBAPPXAI_PREVIOUS_MODEL_DIR)
       server.middlewares.use((request, response, next) => {
         if (!/^\/api\/webappxai(?:[/?]|$)/.test(request.url ?? '')) return next()
+        const allowGuest = config.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
+          config.server.host === '127.0.0.1' &&
+          loopbackAddresses.has(request.socket.remoteAddress) &&
+          /^127\.0\.0\.1:\d+$/.test(request.headers.host ?? '') &&
+          request.headers['sec-fetch-site'] === 'same-origin' &&
+          request.headers['x-webappxai-local-guest'] === '1' &&
+          Object.keys(releaseForRevision(PILOT_REVISION).assets).some(
+            name => request.url === `/api/webappxai/${PILOT_REVISION}/${name}`,
+          )
         return servePilotAsset(request, response, {
           authorize: token => loopbackAddresses.has(request.socket.remoteAddress) && authorize(token),
           read,
+          allowGuest,
         })
       })
     },

@@ -1861,12 +1861,16 @@ separate. Follow the [GUI walkthrough](docs/LAN-TEMPLATE-GUI-WORKFLOW.md) and
 
 ## Use WebAppXai in the Help desk
 
-Open **Help** in the lower-left corner of the app. The FAQ works immediately.
-Under **WebAppXai · Research pilot**, choose **Sign in to load model**. After
-sign-in, reopen **Help**, select **Load model**, wait for **Ready on this
-device**, enter a message and choose **Send locally**. The first load uses about
-36 MB. Closing Help clears the conversation. **Delete downloaded model**
-removes the saved model and tokenizer from this browser.
+Start the supervised local app with `npm run dev:systemx` and open the printed
+`http://127.0.0.1:<port>` URL. While signed out, open **Help**, click **Load model**,
+and wait for **Ready on this device**. Ask “What is WebAppX?” and click
+**Send locally**. The first load transfers about 36 MB from the local app.
+
+In Chromium, the guest pilot answered the smoke question with the browser
+offline and made **zero network requests** during generation. The storage check
+found **zero saved chat records**. IndexedDB, local storage, and session storage
+were unchanged, and closing Help cleared the in-memory transcript. Hosted
+model downloads require Firebase sign-in.
 
 WebAppX includes the **WebAppXai v0.1.0** browser runtime in
 `vendor/webappxai`. A public checkout can install and build with `npm ci` and

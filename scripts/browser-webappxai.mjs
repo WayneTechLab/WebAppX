@@ -195,7 +195,6 @@ try {
   const pilot = help.getByRole('region', { name: 'WebAppXai', exact: true })
   const openHelp = () => page.getByRole('button', { name: 'Open help desk' }).click()
   const load = pilot.getByRole('button', { name: 'Load model', exact: true })
-  const signInLink = pilot.getByRole('link', { name: 'Sign in to load model' })
   async function waitForReady() {
     const status = pilot.getByRole('status')
     await expect(status).toHaveText(/Ready on this device|could not|stopped|needs a secure/i, { timeout: 90000 })
@@ -205,19 +204,46 @@ try {
   await page.goto(origin)
   await openHelp()
   await expect(pilot.getByText('Research pilot')).toBeVisible()
-  await expect(signInLink).toBeVisible()
-  await expect(load).toHaveCount(0)
+  await expect(load).toBeVisible()
+  await expect(pilot.getByText(/0 saved conversation records/)).toBeVisible()
   await help.getByRole('button', { name: 'Where do I start?' }).click()
   await expect(help.getByText(/^Open the docs page/)).toBeVisible()
   const bounds = await help.boundingBox()
   assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 391 && bounds.y + bounds.height <= 651,
     'Help desk should fit the 390 × 650 viewport')
-  await signInLink.scrollIntoViewIfNeeded()
+  await load.scrollIntoViewIfNeeded()
   await page.screenshot({ path: path.join(output, 'mobile-help.png') })
   assert.deepEqual(downloads, [])
   passed('Mobile Help fits 390 × 650, displays the research label and serves FAQ answers without downloading AI assets')
 
-  await signInLink.click()
+  const stored = () => page.evaluate(async () => ({
+    databases: (await indexedDB.databases()).map(db => db.name).sort(),
+    local: JSON.stringify(localStorage), session: JSON.stringify(sessionStorage),
+  }))
+  const beforeGuest = await stored()
+  await load.click()
+  await waitForReady()
+  await context.setOffline(true)
+  const offlineRequests = []
+  const recordGuest = request => offlineRequests.push(request.url())
+  context.on('request', recordGuest)
+  try {
+    await pilot.getByLabel('Message', { exact: true }).fill(prompt)
+    await pilot.getByRole('button', { name: 'Send locally' }).click()
+    await expect(pilot.getByText('Reply complete.', { exact: true })).toBeVisible({ timeout: 120000 })
+    await expect(log).toContainText(modelPin.smoke.answer)
+    assert.deepEqual(offlineRequests, [])
+    assert.deepEqual(await stored(), beforeGuest)
+    await help.getByRole('button', { name: 'Close help desk' }).click()
+    await openHelp()
+    await expect(log).toHaveCount(0)
+  } finally {
+    context.off('request', recordGuest)
+    await context.setOffline(false)
+  }
+  passed('Guest chat works offline with no conversation storage or network requests')
+  downloads.length = 0
+  await page.goto(origin + '/login')
   await expect(page).toHaveURL(origin + '/login')
   await expect(page.getByText('Local development lane', { exact: true })).toBeVisible()
   const uid = await signInFreshAccount(page)
@@ -227,7 +253,7 @@ try {
   await help.getByRole('button', { name: 'What is this template?' }).click()
   await expect(help.getByText(/^A Firebase-ready React/)).toBeVisible()
   assert.deepEqual(downloads, [])
-  passed('Email/password sign-in unlocks Load model on the homepage while FAQ still works with zero AI downloads')
+  passed('Signed-in Help desk remains available without automatic AI downloads')
 
   report.previousModelSeeded = Boolean(values['old-assets-dir'])
   if (report.previousModelSeeded) {
@@ -300,14 +326,14 @@ try {
   const session = await context.newPage()
   await session.goto(origin + '/login')
   await session.getByRole('button', { name: 'Sign out', exact: true }).click()
-  await expect(signInLink).toBeVisible({ timeout: 15000 })
+  await expect(pilot.getByText(/0 saved conversation records/)).toBeVisible({ timeout: 15000 })
   await expect(log).toHaveCount(0)
-  await expect(load).toHaveCount(0)
+  await expect(load).toBeVisible()
   await help.getByRole('button', { name: 'Can I get project help?' }).click()
   await expect(help.getByText(/^Use the contact route/)).toBeVisible()
-  passed('Cross-tab sign-out removes chat and model controls and preserves the anonymous FAQ')
+  passed('Cross-tab sign-out unloads the model and returns to guest Help desk')
   assert.deepEqual(await cacheKeys(page), [activeKey(uid)], 'First account cache must be present for the isolation check')
-  await signInLink.click()
+  await page.goto(origin + '/login')
   const otherUid = await signInFreshAccount(page)
   assert.notEqual(otherUid, uid)
   await page.goto(origin)

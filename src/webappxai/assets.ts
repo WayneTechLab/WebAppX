@@ -53,10 +53,10 @@ async function verify(name: PilotFile, value: unknown): Promise<ArrayBuffer> {
   return value
 }
 
-async function download(name: PilotFile, token: string, signal: AbortSignal): Promise<ArrayBuffer> {
+async function download(name: PilotFile, token: string | null, signal: AbortSignal): Promise<ArrayBuffer> {
   const url = `/api/webappxai/${modelPin.revision}/${name}`
   const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${token}` },
+    headers: token ? { Authorization: `Bearer ${token}` } : { 'X-WebAppXai-Local-Guest': '1' },
     cache: 'no-store', credentials: 'omit', mode: 'same-origin', redirect: 'error', referrerPolicy: 'no-referrer', signal,
   })
   if (!response.ok) {
@@ -89,6 +89,12 @@ async function download(name: PilotFile, token: string, signal: AbortSignal): Pr
 
 function parseTokenizer(bytes: ArrayBuffer): unknown {
   return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+}
+
+export async function loadGuestPilotAssets(signal: AbortSignal) {
+  const model = await download('model.onnx', null, signal)
+  const tokenizer = parseTokenizer(await download('tokenizer.json', null, signal))
+  return { model, tokenizer }
 }
 
 export async function loadPilotAssets(user: User, signal: AbortSignal): Promise<{ model: ArrayBuffer; tokenizer: unknown }> {

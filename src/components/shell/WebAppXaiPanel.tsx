@@ -32,7 +32,7 @@ async function loadWasm(signal: AbortSignal) {
   return response.arrayBuffer()
 }
 
-function PilotChat({ user }: { user: User }) {
+function PilotChat({ user }: { user?: User }) {
   const sessionRef = useRef<Session | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
   const [status, setStatus] = useState('')
@@ -52,7 +52,7 @@ function PilotChat({ user }: { user: User }) {
   }, [messages, partial])
 
   function isCurrent(session: Session) {
-    return sessionRef.current === session && auth?.currentUser?.uid === user.uid
+    return sessionRef.current === session && (!user || auth?.currentUser?.uid === user.uid)
   }
 
   function clearChat() {
@@ -69,7 +69,7 @@ function PilotChat({ user }: { user: User }) {
   }
 
   async function loadModel() {
-    if (sessionRef.current || auth?.currentUser?.uid !== user.uid) return
+    if (sessionRef.current || (user && auth?.currentUser?.uid !== user.uid)) return
     if (!window.isSecureContext || !window.crypto.subtle || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') {
       setStatus('This browser needs a secure connection, Web Workers and WebAssembly to run the pilot.')
       return
@@ -79,10 +79,10 @@ function PilotChat({ user }: { user: User }) {
     setPhase('loading')
     setStatus('Loading and verifying the model…')
     try {
-      const { loadPilotAssets } = await import('@/webappxai/assets')
+      const { loadPilotAssets, loadGuestPilotAssets } = await import('@/webappxai/assets')
       if (!isCurrent(session)) return
       const [{ model, tokenizer }, wasm] = await Promise.all([
-        loadPilotAssets(user, session.controller.signal),
+        user ? loadPilotAssets(user, session.controller.signal) : loadGuestPilotAssets(session.controller.signal),
         loadWasm(session.controller.signal),
       ])
       if (!isCurrent(session)) return
@@ -121,7 +121,7 @@ function PilotChat({ user }: { user: User }) {
   }
 
   async function deleteModel() {
-    if (auth?.currentUser?.uid !== user.uid || phase === 'deleting') return
+    if ((user && auth?.currentUser?.uid !== user.uid) || phase === 'deleting') return
     unload('Deleting the saved model…')
     setPhase('deleting')
     const session: Session = { controller: new AbortController() }
@@ -170,7 +170,7 @@ function PilotChat({ user }: { user: User }) {
             {phase === 'loading'
               ? <button type="button" className={button} onClick={() => unload('Loading canceled.')}>Cancel load</button>
               : <button type="button" className={primaryButton} disabled={phase === 'deleting'} onClick={loadModel}>Load model</button>}
-            {phase !== 'loading' && <button type="button" className={secondaryButton} disabled={phase === 'deleting'} onClick={deleteModel}>Delete downloaded model</button>}
+            {user && phase !== 'loading' && <button type="button" className={secondaryButton} disabled={phase === 'deleting'} onClick={deleteModel}>Delete downloaded model</button>}
           </div>
         </>
       )}
@@ -213,7 +213,7 @@ function PilotChat({ user }: { user: User }) {
           </form>
           <div className="flex flex-wrap gap-x-3">
             <button type="button" className={secondaryButton} onClick={() => unload('Model unloaded. Conversation cleared.')}>Unload model</button>
-            <button type="button" className={secondaryButton} onClick={deleteModel}>Delete downloaded model</button>
+            {user && <button type="button" className={secondaryButton} onClick={deleteModel}>Delete downloaded model</button>}
           </div>
         </>
       )}
@@ -224,6 +224,8 @@ function PilotChat({ user }: { user: User }) {
 
 export function WebAppXaiPanel({ closeHelp }: { closeHelp: () => void }) {
   const { user, loading } = useFirebaseAuth()
+  const guest = (!user || user.isAnonymous) && import.meta.env.DEV && import.meta.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
+    window.location.hostname === '127.0.0.1'
   return (
     <section aria-label="WebAppXai" className="mt-3 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-neutral-950">
       <div className="flex flex-wrap items-baseline gap-x-2">
@@ -231,7 +233,8 @@ export function WebAppXaiPanel({ closeHelp }: { closeHelp: () => void }) {
         <span className="text-xs font-semibold text-neutral-600">Research pilot</span>
       </div>
       <p className="text-sm text-neutral-700">This pilot answered 3 of 32 Help desk questions correctly. Use the curated FAQ or contact support for guidance.</p>
-      {loading
+      {guest && <p className="text-xs text-neutral-600">Runs on this device · 0 saved conversation records</p>}
+      {guest ? <PilotChat /> : loading
         ? <p role="status" className="text-sm">Checking sign-in…</p>
         : user && !user.isAnonymous
           ? <PilotChat key={user.uid} user={user} />
