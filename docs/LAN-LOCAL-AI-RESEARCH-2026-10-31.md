@@ -19,6 +19,18 @@ device. Conversation text lives in memory. The worker's network policy blocks
 outbound connections during inference. Treat the first load and sign-in as
 online operations.
 
+## Docs FAQ and model follow-ups
+
+The unified Help desk answers 350 recognized question phrasings from 50
+source-backed entries. Try “What is WebAppX?” to see a **Docs FAQ** answer and
+its source before loading the model. Once loaded, select **Reply to answer**
+for a model follow-up in that answer's thread. Unmatched questions also use
+the local model when ready.
+
+The Chromium regression test verified FAQ lookup with the model unloaded
+and a threaded model follow-up after loading. Both ran offline with zero
+network requests and zero saved guest conversation records.
+
 ## Releases used by this template
 
 | Owner | Responsibility | Selected release |

@@ -1,0 +1,813 @@
+{
+  "revision": "c0e74114d3607f8c57702cd976e8b52c6b8e05c5",
+  "entries": [
+    {
+      "id": "webappx-overview",
+      "answer": "WebAppX is a React, TypeScript, Vite and Firebase webapp template with SYSTEMX guidance.",
+      "questions": [
+        "What is WebAppX?",
+        "Which stack does WebAppX use?",
+        "I'm new here. What exactly is this app template?",
+        "Give me the short version of what WebAppX is.",
+        "What technologies is the starter built on?",
+        "Is WebAppX a framework or a starter for making web apps?",
+        "Describe the WebAppX technology stack."
+      ],
+      "sources": [
+        "wiki/WebAppXai-Help-Desk.md"
+      ]
+    },
+    {
+      "id": "setup-guide",
+      "answer": "Open the docs page at /docs and follow the SYSTEMX setup playbook in order.",
+      "questions": [
+        "Where should I start?",
+        "How do I begin setting up WebAppX?",
+        "What is the first setup step?",
+        "Which guide takes me through setting up this template?",
+        "I'm lost. Where are the getting started instructions?",
+        "Can you point me to the walkthrough for a new project?",
+        "Where can I read the ordered setup steps?"
+      ],
+      "sources": [
+        "README.md",
+        "wiki/Setup-Playbook.md"
+      ]
+    },
+    {
+      "id": "human-contact",
+      "answer": "Open Help and choose Contact support, or go directly to /contact for a human handoff.",
+      "questions": [
+        "How can I contact a person?",
+        "Where can I get human help?",
+        "How do I reach support?",
+        "The FAQ didn't solve my problem. How do I talk to someone?",
+        "I want the contact page. Where do I go?",
+        "Can I send my question to a human instead of the local AI?",
+        "I need support from a person. Which button do I use?"
+      ],
+      "sources": [
+        "README.md",
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md"
+      ]
+    },
+    {
+      "id": "help-location",
+      "answer": "Open Help in the lower-left corner of the app.",
+      "questions": [
+        "Where is the help icon?",
+        "How do I find the chat panel?",
+        "Which corner contains help?",
+        "I closed the Help desk. How do I open it again?",
+        "Where is the button that opens the support widget?",
+        "How do I get to the little FAQ panel?",
+        "I can't find Help anywhere on this page."
+      ],
+      "sources": [
+        "wiki/WebAppXai-Help-Desk.md"
+      ]
+    },
+    {
+      "id": "model-message",
+      "answer": "Once Help shows Ready on this device, type your question and choose Send locally.",
+      "questions": [
+        "The model is loaded. How do I ask it a question?",
+        "What does Send locally do?",
+        "I see Ready on this device. How do I send a message?",
+        "Where do I enter a question after the AI finishes loading?",
+        "What's the next step once the model is ready?",
+        "How do I get a reply to something I type?",
+        "I loaded WebAppXai. How can I try a prompt?"
+      ],
+      "sources": [
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md"
+      ]
+    },
+    {
+      "id": "model-privacy",
+      "answer": "Replies run in a worker on your device. Conversation text stays in memory, and the worker blocks outbound connections during inference.",
+      "questions": [
+        "Are my AI questions sent to a server?",
+        "Who receives my chat messages when I click Send locally?",
+        "Where does the assistant process my prompt?",
+        "Does WebAppXai send what I type to Hugging Face?",
+        "Is the browser worker making network requests with my chat text?",
+        "How private is the text I type into local chat?",
+        "What happens to my words while the AI generates a reply?"
+      ],
+      "sources": [
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md"
+      ]
+    },
+    {
+      "id": "model-download-size",
+      "answer": "The first load transfers about 36 MB, including the model, tokenizer and browser runtime.",
+      "questions": [
+        "How big is the AI download?",
+        "How much data will Load model use the first time?",
+        "Will downloading WebAppXai use a lot of bandwidth?",
+        "What's included in that 36 MB transfer?",
+        "What's the approximate size of the initial pilot download?",
+        "Is the browser runtime included in the model download estimate?",
+        "I'm on a metered connection. How much will the AI fetch?"
+      ],
+      "sources": [
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md",
+        "wiki/WebAppXai-Help-Desk.md"
+      ]
+    },
+    {
+      "id": "model-clear",
+      "answer": "Choose Clear chat to start over. Closing Help, unloading the model or signing out also clears the conversation.",
+      "questions": [
+        "How do I clear the chat history?",
+        "Why did the AI forget our conversation when I closed Help?",
+        "Can I start a fresh chat?",
+        "Does my conversation survive signing out?",
+        "I reopened the widget and my last conversation disappeared. Why?",
+        "Will unloading the pilot remove the current chat?",
+        "How can I reset my conversation with WebAppXai?"
+      ],
+      "sources": [
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md"
+      ]
+    },
+    {
+      "id": "model-stop",
+      "answer": "Choose Stop to interrupt the current reply.",
+      "questions": [
+        "How do I stop the AI while it is answering?",
+        "Can I interrupt a reply?",
+        "The model keeps generating. How do I cancel just that response?",
+        "Which button stops text generation?",
+        "Can I cut off a long AI answer?",
+        "How do I make the assistant stop typing?",
+        "Is there a way to halt a local reply partway through?"
+      ],
+      "sources": [
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md"
+      ]
+    },
+    {
+      "id": "model-delete",
+      "answer": "Choose Delete downloaded model in Help to remove the saved model and tokenizer from this browser.",
+      "questions": [
+        "How do I delete the downloaded model?",
+        "How can I free up the space taken by the saved AI files?",
+        "Where do I remove the cached tokenizer too?",
+        "I don't want the model stored in this browser anymore.",
+        "What does Delete downloaded model erase?",
+        "How can I uninstall the local chat download?",
+        "Which control clears the browser's saved model files?"
+      ],
+      "sources": [
+        "docs/LAN-LOCAL-AI-RESEARCH-2026-10-31.md"
+      ]
+    },
+    {
+      "id": "model-operator-files",
+      "answer": "Keep model.onnx and tokenizer.json together outside the checkout and all Vite-served directories.",
+      "questions": [
+        "Where do I put the model files for local development?",
+        "What files should I get for local AI?",
+        "Which files must I provide to enable local chat?",
+        "Can I put the private model under public in my checkout?",
+        "Does the tokenizer belong in the same folder as the weights?",
+        "Where should the tokenizer and weights live on the dev machine?",
+        "Which two files do I need in my model folder?"
+      ],
+      "sources": [
+        "wiki/WebAppXai-Help-Desk.md"
+      ]
+    },
+    {
+      "id": "local-account",
+      "answer": "Open /login on the printed app URL. Choose Create local account and use a disposable .test email and password.",
+      "questions": [
+        "How do I create a local account?",
+        "What login should I use to try the app on my own machine?",
+        "I have no account yet. How do I sign in to the emulator?",
+        "Is there a sign-up option in local development?",
+        "Where do I register an email and password for this demo?",
+        "What kind of email address should I use for a local test login?",
+        "How do I make a disposable user for my dev session?"
+      ],
+      "sources": [
+        "wiki/Unified-Login-and-Admin-Operations.md",
+        "wiki/WebAppXai-Help-Desk.md"
+      ]
+    },
+    {
+      "id": "local-project",
+      "answer": "The local Firebase Auth emulator uses the demo-systemx project. The login screen shows the Auth endpoint.",
+      "questions": [
+        "What is the local Firebase demo project?",
+        "Which project identifier is used by the emulators?",
+        "Name the local emulator project.",
+        "Does my local login use a real Firebase project?",
+        "Where can I see which Auth endpoint the test app is using?",
+        "Which Firebase project ID should I see in the local session?",
+        "What project does emulator email sign-in connect to?"
+      ],
+      "sources": [
+        "wiki/Unified-Login-and-Admin-Operations.md"
+      ]
+    },
+    {
+      "id": "local-login-provider",
+      "answer": "Use email and password with the local Auth emulator. Google and email-link sign-in are disabled locally.",
+      "questions": [
+        "Can I use Google sign-in in local development?",
+        "Why can't I log in with an email link in the emulator?",
+        "What sign-in methods are enabled locally?",
+        "The Google button is disabled. How should I sign in?",
+        "Can I use an emailed login code for this local session?",
+        "Is the passwordless option available in local mode?",
+        "Which login provider works for a local WebAppX user?"
+      ],
+      "sources": [
+        "wiki/Unified-Login-and-Admin-Operations.md"
+      ]
+    },
+    {
+      "id": "local-admin",
+      "answer": "A normal local account is Level 1. The /admin staff shell requires an approved Level 4 or 5 emulator fixture.",
+      "questions": [
+        "Why can't my new local account open the admin dashboard?",
+        "Is everyone who signs in an admin?",
+        "What level do I need to see the staff dashboard locally?",
+        "I signed in but still see the admin-claim stop page. Why?",
+        "Why is /admin blocked for my test account?",
+        "Can an ordinary emulator user open the management cards?",
+        "What is the difference between a normal login and dashboard access?"
+      ],
+      "sources": [
+        "wiki/Unified-Login-and-Admin-Operations.md"
+      ]
+    },
+    {
+      "id": "portal-directory",
+      "answer": "Open Template Portals at /portals and choose the HR, CMS or CRM demo.",
+      "questions": [
+        "Where do I find all the demo workspaces?",
+        "How do I get to Template Portals?",
+        "Where's the directory with HR, CMS and CRM?",
+        "Is there a menu that lists the business demos?",
+        "How can I switch from exploring the site to trying a portal?",
+        "What's the address for the shared portal directory?",
+        "Where do I start if I want to try the built-in business workspaces?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "model-env-setting",
+      "answer": "In .env.local, set WEBAPPXAI_MODEL_DIR to the model directory's absolute path.",
+      "questions": [
+        "What is WEBAPPXAI_MODEL_DIR supposed to point to?",
+        "Which setting tells the local app where its AI files are?",
+        "How do I point WebAppX at the model I already downloaded?",
+        "How should I configure the model directory environment variable?",
+        "What goes in .env.local for the optional model?",
+        "Which environment file holds the local AI model path?",
+        "Does the model directory setting need an absolute path?"
+      ],
+      "sources": [
+        "wiki/WebAppXai-Help-Desk.md"
+      ]
+    },
+    {
+      "id": "install-dependencies",
+      "answer": "Run npm ci from the app root to install the dependencies in the committed lockfile.",
+      "questions": [
+        "How do I install the dependencies?",
+        "I just cloned WebAppX. What installs the packages?",
+        "Should I run npm install or npm ci in this checkout?",
+        "What's the clean installation command for the app?",
+        "Where do I run the locked npm install?",
+        "How do I get node_modules from the supplied lockfile?",
+        "What's the first package install step after choosing my Node version?"
+      ],
+      "sources": [
+        "docs/DEPENDENCY-INSTALLATION.md"
+      ]
+    },
+    {
+      "id": "prerequisite-doctor",
+      "answer": "Run npm run doctor to check the installed Node, npm, Git and Python versions.",
+      "questions": [
+        "How do I check my development prerequisites?",
+        "Is there a doctor command for WebAppX?",
+        "Can I check my machine before installing dependencies?",
+        "Which command tells me whether my local tools meet the requirements?",
+        "I think Python is too old. How can I check the project prerequisites?",
+        "How do I see which development tools are missing?",
+        "Can I run a setup check before node_modules exists?"
+      ],
+      "sources": [
+        "wiki/Quick-Start.md"
+      ]
+    },
+    {
+      "id": "target-platforms",
+      "answer": "Targets are Apple Silicon Macs and Windows 11 x64 or ARM64. Linux and WSL2 are experimental.",
+      "questions": [
+        "Which operating systems does WebAppX target?",
+        "Can I use this project on an ARM Windows laptop?",
+        "How well is Linux supported?",
+        "Is WSL2 a target or experimental?",
+        "What desktop platforms is the template meant for?",
+        "Will the starter work on an Apple Silicon Mac?",
+        "Is Windows x64 one of the supported development targets?"
+      ],
+      "sources": [
+        "wiki/Platform-Matrix.md"
+      ]
+    },
+    {
+      "id": "start-vite-app",
+      "answer": "From the app root, run npm run dev and open the URL printed by Vite.",
+      "questions": [
+        "How do I start the regular web app locally?",
+        "What starts the Vite development server?",
+        "The packages are installed. How do I open the site on my laptop?",
+        "How can I launch just the app without the LAN builder?",
+        "What's the development command for the React app?",
+        "How do I preview my app while coding?",
+        "Which address should I open after npm run dev?"
+      ],
+      "sources": [
+        "wiki/Quick-Start.md"
+      ]
+    },
+    {
+      "id": "start-mock-portals",
+      "answer": "Run npm run dev:mock and open the printed portal URL. The HR, CMS and CRM demos need no accounts.",
+      "questions": [
+        "How do I start the portals without a Firebase account?",
+        "What's the command for a local HR demo?",
+        "Can I run the mock workspaces without Gusto credentials?",
+        "I want to try CRM locally without connecting any services. How?",
+        "How do I launch the account-free demos from a terminal?",
+        "Do I need emulators to start the native mock portals?",
+        "What's the quickest way to run the CMS demo with fictional records?"
+      ],
+      "sources": [
+        "wiki/Quick-Start.md"
+      ]
+    },
+    {
+      "id": "start-integrated-session",
+      "answer": "Run npm run dev:systemx to start the web app, LAN builder and local Firebase emulators together.",
+      "questions": [
+        "How do I start a full local development session?",
+        "Which command launches the app and its emulators together?",
+        "I need the LAN builder and Firebase running. What should I start?",
+        "How do I launch the integrated SYSTEMX workspace?",
+        "Can one command bring up the front end, Auth and Firestore?",
+        "What's the npm script for a supervised session with Storage?",
+        "How do I run the local emulator stack alongside Vite?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "emulator-prerequisites",
+      "answer": "Install the Firebase CLI and the Java runtime required by your emulator tooling. Check firebase --version and java -version.",
+      "questions": [
+        "What do I need to install for the Firebase emulators?",
+        "Does the integrated dev session need Java?",
+        "The emulator startup failed. How do I check Firebase and Java are available?",
+        "Is Firebase CLI required for the local emulator stack?",
+        "Which additional tools does dev:systemx depend on?",
+        "What local software do I need before starting Firebase Auth and Firestore emulators?",
+        "How can I verify the emulator CLI and runtime are on my machine?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "inspect-session-status",
+      "answer": "Run npm run systemx:session:status to see recorded Vite, LAN and emulator status. It also checks process liveness.",
+      "questions": [
+        "How do I see my dev session status?",
+        "Where do I check which emulator failed to start?",
+        "The web app opens. How do I tell if the other session components started?",
+        "Is there a command that shows the recorded status of my local services?",
+        "How do I inspect the running SYSTEMX processes?",
+        "Can I see separate readiness for Vite and Firestore?",
+        "Which npm script reports on the current integrated session?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "stop-session",
+      "answer": "Press Ctrl+C in the terminal that started the session so the supervisor can close its children.",
+      "questions": [
+        "How do I shut down the local dev session?",
+        "What stops my app and its emulators together?",
+        "Where should I press Ctrl+C to end dev:systemx?",
+        "Windows refused to stop my combined session. What do I do?",
+        "I am done with the LAN builder and Vite. How can I close the session?",
+        "Can I end my supervised development stack from its terminal?",
+        "How do I stop the local servers I launched?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "preview-session-restart",
+      "answer": "Run npm run systemx:session:restart:preview to review process ownership and proposed ports before restarting.",
+      "questions": [
+        "Can I preview a session restart?",
+        "How do I check what the supervisor would reuse before relaunching?",
+        "What command previews replacement listeners without changing anything?",
+        "Can I inspect the local restart plan before touching the running app?",
+        "Where can I see which ports would need to be released for a restart?",
+        "Is there a dry run for restarting the integrated workspace?",
+        "How do I review process ownership before restarting the dev session?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "busy-dev-port",
+      "answer": "Choose a free port and run npm run dev:mock -- --port PORT, replacing PORT with that number. Use the printed URL.",
+      "questions": [
+        "The port I chose for dev:mock is busy. How do I use another?",
+        "Can I start the mock launcher without disturbing the app on its port?",
+        "How can I pick an unused port for the demo server?",
+        "The mock app says its requested port is occupied. What do I do?",
+        "My usual preview port belongs to another project. Can the mock run elsewhere?",
+        "Can I specify a different port when launching the account-free portals?",
+        "How do I change the Vite port used by dev:mock?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "missing-browser-saves",
+      "answer": "Reopen the same scheme, hostname and port in the original browser profile. Another origin or profile has separate saves.",
+      "questions": [
+        "I restarted the app and my mock records disappeared. Where are they?",
+        "Why does localhost show different data from 127.0.0.1?",
+        "I changed the development port and lost my saved demo. How can I see it?",
+        "How do I get back to the workspace from yesterday's session?",
+        "Why does another browser profile show an empty portal?",
+        "There is no data in the new mock URL. What should I check?",
+        "My colleague sees a fresh workspace on another port. Where are the original saves?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "open-builder-bridge",
+      "answer": "Open the /__systemx/ builder URL printed by the current local development session.",
+      "questions": [
+        "Where do I open the LAN builder in my browser?",
+        "How do I get from the running app to the SYSTEMX builder?",
+        "Which URL should I use for the local builder?",
+        "What path opens the app bridge?",
+        "The LAN builder link from yesterday no longer works. Which link do I use?",
+        "I started dev:systemx. How do I reach its editing interface?",
+        "Where is the local control surface for this checkout?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md",
+        "wiki/SYSTEMX-LAN-Operations-Manual.md"
+      ]
+    },
+    {
+      "id": "select-nested-element",
+      "answer": "Open Navigator to select nested elements. In Inspect mode, use the breadcrumb or Up key to select the parent.",
+      "questions": [
+        "An element is buried under another one in the builder. How can I select it?",
+        "How do I find the parent of my selection on the canvas?",
+        "Where do I see the tree of nested preview elements?",
+        "How can I select overlapping elements without clicking them on the canvas?",
+        "Can I move up a level from a selected element in Inspect mode?",
+        "What is the Navigator panel for in the LAN builder?",
+        "How do I inspect the structure of a page when clicking is awkward?"
+      ],
+      "sources": [
+        "wiki/SYSTEMX-LAN-Operations-Manual.md"
+      ]
+    },
+    {
+      "id": "run-browser-smoke",
+      "answer": "After npm ci, run npm run browser:install to install Chromium, then npm run browser:smoke.",
+      "questions": [
+        "How do I run the portal browser smoke test?",
+        "The smoke test says Chromium is missing. What do I run?",
+        "Which command installs the browser used for local QA?",
+        "Can I check the portals in a browser without signing up for services?",
+        "What's the Playwright setup for the account-free smoke test?",
+        "How do I run the first end-to-end browser check after installing packages?",
+        "Do I need to install a browser before browser:smoke?"
+      ],
+      "sources": [
+        "docs/GETTING-STARTED.md"
+      ]
+    },
+    {
+      "id": "hr_demo_accounts",
+      "answer": "Open /hr/demo for fictional, browser-local HR records. No Gusto account, Firebase sign-in or provider credentials are required.",
+      "questions": [
+        "Does the HR demo require a Gusto account?",
+        "Can HR show a sample workforce before I connect Gusto?",
+        "Where can I try People and HR without signing up?",
+        "I have no payroll credentials. Can I explore the HR portal?",
+        "Do employees have to sign in to Firebase for the native HR preview?",
+        "Is there a way to try HR with fictional people and no provider setup?",
+        "What accounts do I need for the local HR demo?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "portal_save_refresh",
+      "answer": "Save the action, then reopen the same browser profile, hostname, scheme and port. Unsaved form fields may be lost.",
+      "questions": [
+        "Will my portal changes still be there after I refresh?",
+        "How can I return to a saved demo workspace tomorrow?",
+        "I typed into a form and reloaded. Why did the text disappear?",
+        "My saved HR records are gone after switching localhost ports. Where should I look?",
+        "Does changing from localhost to 127.0.0.1 keep the same CRM save?",
+        "Can I recover my CMS draft by returning to the original browser address?",
+        "What do I need to keep the same when reopening a saved portal?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "portal_reset",
+      "answer": "Use Reset in the selected portal to restore its sample records. Other portals and restore-point history stay intact.",
+      "questions": [
+        "How do I reset the HR demo?",
+        "Can I start over in just CMS and keep the CRM leads?",
+        "What happens to the other portals if I reset People and HR?",
+        "How do I bring the original fictional employees back?",
+        "I want fresh CRM sample records without erasing the rest of the demo. Which control?",
+        "Will resetting a native portal also wipe my restore points?",
+        "Does the reset button affect the entire portal directory?"
+      ],
+      "sources": [
+        "docs/WORKSPACE-RECOVERY-GLOSSARY.md"
+      ]
+    },
+    {
+      "id": "cms_publish_scope",
+      "answer": "Simulate publication creates a local published sample and receipt. It does not deploy the article to a website or Firebase Hosting.",
+      "questions": [
+        "Does publishing in the CMS demo change my real website?",
+        "Where does a simulated CMS publication go?",
+        "I clicked Simulate publication. Is the article live online now?",
+        "Is the CMS published sample pushed to Firebase Hosting?",
+        "Will my demo article be visible on an external site?",
+        "What does the test publisher actually publish?",
+        "Do I get a receipt or a website deployment when publishing in the demo?"
+      ],
+      "sources": [
+        "docs/demos/CMS-FIVE-MINUTE.md",
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "cms_review_workflow",
+      "answer": "As author, save the draft and request review. A separate reviewer approves that revision. Then the publisher selects Simulate publication.",
+      "questions": [
+        "Why is Simulate publication disabled for my new CMS draft?",
+        "How do I get an article from draft through review to publication?",
+        "Can the CMS author approve and publish their own revision?",
+        "Which preview identity do I choose after requesting review?",
+        "What steps unlock the publisher button for my saved article?",
+        "Who signs off an editorial revision before the publisher can release it?",
+        "My draft is in review. How does it become a published sample?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "cms_edit_published",
+      "answer": "Editing a published article creates a new draft and invalidates its approval. The old published snapshot stays visible until the replacement is approved and published.",
+      "questions": [
+        "Why does the published CMS sample still show the old text?",
+        "If I edit a published article, what happens to its approval?",
+        "I changed the CMS title after publication. Which version can readers see?",
+        "Does saving a revised draft automatically replace the published page?",
+        "Can I work on the next version while the previous release stays visible?",
+        "Why is another review needed after I changed the approved draft?",
+        "I saved revision three but the preview still says revision two. Why?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "crm_sample_data",
+      "answer": "Use fictional customer and company names and an unused .invalid email. Demo records are readable in the browser.",
+      "questions": [
+        "Can I enter real customers into the CRM demo?",
+        "What email address should I use for a sample lead?",
+        "Is my real client list okay for the local CRM preview?",
+        "Give me the data requirements for creating a fictional contact.",
+        "Should I use a real company and work email to test the lead form?",
+        "What kind of records belong in the customer demo?",
+        "I need test contacts for CRM. What is safe to enter?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "crm_preview_roles",
+      "answer": "The owner and sales manager manage the CRM workspace. Sales representatives see their own records. The auditor has read-only access.",
+      "questions": [
+        "Which roles can manage the CRM demo?",
+        "Why can't my sales rep see the other rep's customers?",
+        "Can the CRM auditor change a contact?",
+        "Who can see and edit the full sample sales workspace?",
+        "What is the difference between a CRM sales representative and an auditor?",
+        "A lead is missing when I switch to a different rep. Why?",
+        "Can I preview both the manager and read-only views of CRM?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "crm_lead_convert",
+      "answer": "Qualify the lead, enter the sample opportunity amount, then select Convert sample lead. This links a company, contact and new discovery opportunity once.",
+      "questions": [
+        "How do I convert a CRM lead into an opportunity?",
+        "Where do the contact and company come from after a lead is qualified?",
+        "What do I click after qualifying a sample lead?",
+        "Can I convert the same lead into a second opportunity?",
+        "Why do I need to qualify this CRM lead before converting it?",
+        "Walk me through moving a new sales lead into the pipeline.",
+        "What linked records will I get when I convert a sample lead?"
+      ],
+      "sources": [
+        "docs/demos/CRM-FIVE-MINUTE.md",
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "crm_deal_stages",
+      "answer": "Move an open opportunity from discovery to proposal, negotiation and won. Any open stage can be marked lost. Closed opportunities are locked.",
+      "questions": [
+        "What stages can a CRM opportunity move through?",
+        "Which pipeline stage follows proposal?",
+        "Can I reopen a lost sample opportunity?",
+        "How does a discovery deal get to won in this CRM?",
+        "Can I mark a sample deal lost before negotiation?",
+        "Where can a lead conversion go after it reaches the discovery stage?",
+        "Why is my closed CRM opportunity locked?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "hr_onboarding",
+      "answer": "Open Employee, then My onboarding. Review the profile and job, complete the required checklist, review the summary and confirm simulated onboarding.",
+      "questions": [
+        "How do I finish onboarding as a sample employee?",
+        "Why is Confirm simulated onboarding disabled?",
+        "Where does Jordan complete the HR onboarding checklist?",
+        "What comes before reviewing the employee onboarding summary?",
+        "How do I make the demo employee active through onboarding?",
+        "I reviewed my job in HR. What else do I need to finish onboarding?",
+        "Which actions finish the employee onboarding walkthrough?"
+      ],
+      "sources": [
+        "docs/demos/HR-FIVE-MINUTE.md"
+      ]
+    },
+    {
+      "id": "hr_time_approval",
+      "answer": "In My time, add the hours and submit your timesheet. A different authorized manager approves submitted entries under Team time.",
+      "questions": [
+        "How do I get an employee's sample hours approved?",
+        "Can I approve my own submitted timesheet?",
+        "Where does the manager sign off on time entries in HR?",
+        "I entered my hours. Who approves them after submission?",
+        "Which screens do the employee and manager use for a timesheet?",
+        "How do I submit a sample timesheet for someone else to review?",
+        "Why can't an employee approve their own HR time entry?"
+      ],
+      "sources": [
+        "docs/demos/HR-FIVE-MINUTE.md"
+      ]
+    },
+    {
+      "id": "hr_payroll_scope",
+      "answer": "Simulated payroll produces a fictional receipt. No money moves, no real taxes are calculated and no payroll provider is contacted.",
+      "questions": [
+        "Does submitting the demo payroll pay real employees?",
+        "Will a simulated payroll receipt send anything to Gusto?",
+        "Are the payroll tax amounts real in the HR preview?",
+        "I clicked Simulate payroll submission. Did any funds leave an account?",
+        "Does the sample payroll run contact a provider?",
+        "Can a fictional pay statement be used as proof someone was paid?",
+        "Is the HR demo calculating and submitting an actual payroll?"
+      ],
+      "sources": [
+        "docs/demos/HR-FIVE-MINUTE.md"
+      ]
+    },
+    {
+      "id": "hr_benefit_election",
+      "answer": "Open Employee, then My benefits. Choose sample enrollment or waiver for the plan, review the election and confirm it.",
+      "questions": [
+        "How can a demo employee enroll in a benefit plan?",
+        "How does the sample health plan election become confirmed?",
+        "Where can an employee waive a demo benefit?",
+        "What do I click after electing sample enrollment?",
+        "Walk me through confirming a fictional benefits choice.",
+        "My benefit election says draft. How can I finish it?",
+        "Can I review an enrollment or waiver before confirming it?"
+      ],
+      "sources": [
+        "docs/demos/HR-FIVE-MINUTE.md"
+      ]
+    },
+    {
+      "id": "backup_export_all",
+      "answer": "Open /portals and select Export all workspaces. The downloaded JSON contains saved HR, CMS and CRM records, including drafts and mock receipts.",
+      "questions": [
+        "How do I back up all three portal workspaces together?",
+        "What does Export all workspaces include?",
+        "Where can I download one JSON file for HR, CMS and CRM?",
+        "Can I export a CMS draft along with the HR and CRM demos?",
+        "How do I keep a copy of the complete fictional portal records?",
+        "Which button backs up the saved work across the portal directory?",
+        "I need a combined backup with mock receipts. Where do I start?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "backup_transfer_portal",
+      "answer": "Choose Export workspace, copy the JSON to the destination, then open the matching portal. Select Import workspace, review the preview and confirm Replace.",
+      "questions": [
+        "How do I move one portal's saved work to another computer?",
+        "Can I transfer only my CRM to a different browser?",
+        "How can someone import the single HR workspace I exported?",
+        "I downloaded a CMS backup. Which import control should I use on my laptop?",
+        "What is the way to carry a single demo workspace between browser profiles?",
+        "How do I replace an individual portal with its exported JSON?",
+        "Where should I open my single-workspace backup after copying it over?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "backup_restore_selected",
+      "answer": "In /portals, choose Import combined backup. Select the portals you want, review the preview, then choose Restore selected workspaces. Each selected portal is replaced.",
+      "questions": [
+        "How do I restore only CRM from a combined backup?",
+        "Can I restore a single module without affecting the other two?",
+        "I loaded the combined backup but nothing changed. What next?",
+        "Where do I choose which workspaces to replace from the bundle?",
+        "Can a combined restore merge just one contact into CRM?",
+        "My backup contains every portal but I only need HR and CMS. What should I click?",
+        "Why is Restore selected workspaces disabled after I choose a valid combined file?"
+      ],
+      "sources": [
+        "wiki/Template-Portals.md"
+      ]
+    },
+    {
+      "id": "backup_undo",
+      "answer": "Open Restore points & Undo, choose Undo on the before-restore point, review its portal scope and confirm. This restores the captured workspaces.",
+      "questions": [
+        "How do I undo a restore in the portal directory?",
+        "I restored the wrong CMS backup. Can I get the previous workspace back?",
+        "What does Undo do to a portal I just restored?",
+        "How can I reverse a selective restore without resetting all portals?",
+        "Which restore point brings back what I had before the import of a combined backup?",
+        "Where is the control for rolling back the last combined restore?",
+        "How do I use the Before selective restore point?"
+      ],
+      "sources": [
+        "docs/WORKSPACE-RECOVERY-GLOSSARY.md",
+        "docs/demos/RECOVERY-TEN-MINUTE.md"
+      ]
+    }
+  ]
+}

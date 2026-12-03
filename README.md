@@ -1872,6 +1872,16 @@ found **zero saved chat records**. IndexedDB, local storage, and session storage
 were unchanged, and closing Help cleared the in-memory transcript. Hosted
 model downloads require Firebase sign-in.
 
+The unified Help desk answers 350 recognized question phrasings from 50
+source-backed entries. Try “What is WebAppX?” to see a **Docs FAQ** answer and
+its source before loading the model. Once loaded, select **Reply to answer**
+for a model follow-up in that answer's thread. Unmatched questions also use
+the local model when ready.
+
+The Chromium regression test verified FAQ lookup with the model unloaded
+and a threaded model follow-up after loading. Both ran offline with zero
+network requests and zero saved guest conversation records.
+
 WebAppX includes the **WebAppXai v0.1.0** browser runtime in
 `vendor/webappxai`. A public checkout can install and build with `npm ci` and
 `npm run build` using the public npm registry. To enable chat, an operator

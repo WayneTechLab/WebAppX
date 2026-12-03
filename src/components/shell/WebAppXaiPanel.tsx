@@ -3,9 +3,11 @@ import type { User } from 'firebase/auth'
 import { createPilotWorker } from '@waynetechlab/webappxai'
 import { useFirebaseAuth } from '@/auth/useFirebaseAuth'
 import { auth } from '@/config/firebase'
+import { findHelpDeskAnswer } from '@/webappxai/faq'
 import { AppLink } from '@/components/navigation/AppLink'
 
-type Message = { role: 'user' | 'assistant'; content: string }
+type Message = { role: 'user' | 'assistant'; content: string; parent?: number; faq?: true; sources?: { path: string; url: string }[] }
+type QuickAnswer = { question: string; answer: string }
 type Phase = 'idle' | 'loading' | 'ready' | 'generating' | 'stopping' | 'deleting'
 type Session = { controller: AbortController; worker?: Worker }
 type WorkerReply =
@@ -32,13 +34,16 @@ async function loadWasm(signal: AbortSignal) {
   return response.arrayBuffer()
 }
 
-function PilotChat({ user }: { user?: User }) {
+function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLoad: boolean; quickAnswers: QuickAnswer[]; access: React.ReactNode }) {
   const sessionRef = useRef<Session | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
   const [status, setStatus] = useState('')
   const [prompt, setPrompt] = useState('')
   const [messages, setMessages] = useState<Message[]>([])
   const [partial, setPartial] = useState('')
+  const [replyTo, setReplyTo] = useState<number>()
+  const pendingQuestion = useRef<number | undefined>(undefined)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const followLatest = useRef(true)
   const streaming = phase === 'generating' || phase === 'stopping'
@@ -57,6 +62,8 @@ function PilotChat({ user }: { user?: User }) {
 
   function clearChat() {
     setMessages([])
+    setReplyTo(undefined)
+    pendingQuestion.current = undefined
     setPartial('')
     setPrompt('')
   }
@@ -69,7 +76,7 @@ function PilotChat({ user }: { user?: User }) {
   }
 
   async function loadModel() {
-    if (sessionRef.current || (user && auth?.currentUser?.uid !== user.uid)) return
+    if (!canLoad || sessionRef.current || (user && auth?.currentUser?.uid !== user.uid)) return
     if (!window.isSecureContext || !window.crypto.subtle || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') {
       setStatus('This browser needs a secure connection, Web Workers and WebAssembly to run the pilot.')
       return
@@ -104,7 +111,7 @@ function PilotChat({ user }: { user?: User }) {
             setPartial(data.text)
             break
           case 'done':
-            if (data.text) setMessages(previous => [...previous, { role: 'assistant', content: data.text }])
+            if (data.text) setMessages(previous => [...previous, { role: 'assistant', content: data.text, parent: pendingQuestion.current }])
             setPartial('')
             setPhase('ready')
             setStatus(data.stopped ? 'Reply stopped.' : data.text ? 'Reply complete.' : 'The pilot returned an empty reply.')
@@ -140,15 +147,37 @@ function PilotChat({ user }: { user?: User }) {
     event.preventDefault()
     const session = sessionRef.current
     const content = prompt.trim()
-    if (phase !== 'ready' || !content || !session?.worker || !isCurrent(session)) return
-    const next: Message[] = [...messages, { role: 'user', content }]
+    if (!content || streaming) return
+    const answer = replyTo === undefined ? findHelpDeskAnswer(content) : undefined
+    if (answer) {
+      followLatest.current = true
+      setMessages(previous => [...previous, { role: 'user', content },
+        { role: 'assistant', ...answer, faq: true, parent: previous.length }])
+      setPrompt('')
+      setStatus('FAQ answer.')
+      return
+    }
+    if (phase !== 'ready' || !session?.worker || !isCurrent(session)) {
+      setStatus('Load the local model to ask a follow-up or a question outside the FAQ.')
+      return
+    }
+    let parent = replyTo ?? messages.length - 1
+    while (parent >= 0 && messages[parent].role !== 'assistant') parent--
+    const question: Message = { role: 'user', content, parent: parent >= 0 ? parent : undefined }
+    const context = [question]
+    for (let index = question.parent; index !== undefined && context.length < 8; index = messages[index].parent) {
+      context.unshift(messages[index])
+    }
+    const next = [...messages, question]
+    pendingQuestion.current = messages.length
+    setReplyTo(undefined)
     followLatest.current = true
     setMessages(next)
     setPrompt('')
     setPartial('')
     setPhase('generating')
     setStatus('Generating on this device…')
-    session.worker.postMessage({ type: 'generate', messages: next.slice(-8) })
+    session.worker.postMessage({ type: 'generate', messages: context.map(({ role, content }) => ({ role, content })) })
   }
 
   function stop() {
@@ -161,7 +190,17 @@ function PilotChat({ user }: { user?: User }) {
 
   return (
     <>
-      {!loaded && (
+      <div className="flex flex-wrap gap-2" aria-label="Suggested FAQ questions">
+        {quickAnswers.map(({ question, answer }) => (
+          <button key={question} type="button" className={button} disabled={streaming} onClick={() => {
+            followLatest.current = true
+            setMessages(previous => [...previous, { role: 'user', content: question },
+              { role: 'assistant', content: answer, parent: previous.length, faq: true }])
+          }}>{question}</button>
+        ))}
+      </div>
+      {!canLoad && access}
+      {canLoad && !loaded && (
         <>
           <p className="text-xs leading-relaxed text-neutral-600">
             First load uses 20.85 MB for the model, 0.27 MB for its tokenizer and about 15 MB for the browser runtime.
@@ -174,28 +213,48 @@ function PilotChat({ user }: { user?: User }) {
           </div>
         </>
       )}
-      {loaded && (
-        <>
-          <p className="text-xs text-neutral-600">Messages stay on this device. Closing Help desk clears this conversation.</p>
-          <div
-            role="log"
-            aria-label="Local conversation"
-            ref={logRef}
-            onScroll={({ currentTarget: log }) => {
-              followLatest.current = log.scrollHeight - log.clientHeight - log.scrollTop < 12
-            }}
-            className="max-h-44 space-y-2 overflow-y-auto break-words text-sm"
-          >
-            {messages.map((message, index) => (
-              <p key={index} className="whitespace-pre-wrap">
-                <strong>{message.role === 'user' ? 'You' : 'WebAppXai'}</strong>{' · '}{message.content}
-              </p>
-            ))}
-            {partial && <p aria-hidden="true" className="whitespace-pre-wrap"><strong>WebAppXai</strong>{' · '}{partial}</p>}
-          </div>
-          <form onSubmit={send} className="space-y-2">
+      {(messages.length > 0 || loaded) && (
+        <div role="log" aria-label="Local conversation" ref={logRef}
+          onScroll={({ currentTarget: log }) => {
+            followLatest.current = log.scrollHeight - log.clientHeight - log.scrollTop < 12
+          }}
+          className="max-h-52 space-y-2 overflow-y-auto break-words text-sm">
+          {messages.map((message, index) => {
+            const parent = message.parent === undefined ? undefined : messages[message.parent]
+            const quoted = message.role === 'user' ? parent : undefined
+            const nested = quoted || (parent?.role === 'user' && parent.parent !== undefined)
+            return (
+              <div key={index} className={nested ? 'ml-3 border-l-2 border-neutral-300 pl-2' : ''}>
+                {quoted && <span className="block text-xs text-neutral-600">Reply to · {quoted.content.slice(0, 80)}</span>}
+                <p className="whitespace-pre-wrap">
+                  <strong>{message.role === 'user' ? 'You' : message.sources ? 'Docs FAQ' : message.faq ? 'Approved FAQ' : 'WebAppXai'}</strong>{' · '}{message.content}
+                </p>
+                {message.sources?.map(source => (
+                  <a key={source.path} href={source.url} target="_blank" rel="noreferrer"
+                    className="block text-xs underline">Source · {source.path}</a>
+                ))}
+                {message.role === 'assistant' && loaded && (
+                  <button type="button" disabled={streaming} className={secondaryButton} onClick={() => {
+                    setReplyTo(index)
+                    inputRef.current?.focus({ preventScroll: true })
+                  }}>Reply to answer</button>
+                )}
+              </div>
+            )
+          })}
+          {partial && <p aria-hidden="true" className="whitespace-pre-wrap"><strong>WebAppXai</strong>{' · '}{partial}</p>}
+        </div>
+      )}
+      <form onSubmit={send} className="space-y-2">
+            {replyTo !== undefined && (
+              <div className="flex items-center gap-2 text-xs">
+                <span className="min-w-0 truncate">Replying to {messages[replyTo].content}</span>
+                <button type="button" className={secondaryButton} onClick={() => setReplyTo(undefined)}>Cancel reply</button>
+              </div>
+            )}
             <label className="block text-sm font-medium" htmlFor="wtl-pilot-prompt">Message</label>
             <textarea
+              ref={inputRef}
               id="wtl-pilot-prompt"
               rows={2}
               maxLength={2000}
@@ -206,23 +265,23 @@ function PilotChat({ user }: { user?: User }) {
               className="block w-full resize-y rounded-lg border border-neutral-300 bg-white p-2 text-base focus-visible:outline-2"
             />
             <div className="flex flex-wrap items-center gap-2">
-              <button type="submit" disabled={phase !== 'ready' || !prompt.trim()} className={primaryButton}>Send locally</button>
+              <button type="submit" disabled={streaming || !prompt.trim()} className={primaryButton}>Send locally</button>
               {streaming && <button type="button" className={button} disabled={phase === 'stopping'} onClick={stop}>Stop</button>}
               <button type="button" className={secondaryButton} disabled={streaming || (!prompt && !messages.length)} onClick={clearChat}>Clear chat</button>
             </div>
           </form>
+      {loaded && (
           <div className="flex flex-wrap gap-x-3">
             <button type="button" className={secondaryButton} onClick={() => unload('Model unloaded. Conversation cleared.')}>Unload model</button>
             {user && <button type="button" className={secondaryButton} onClick={deleteModel}>Delete downloaded model</button>}
           </div>
-        </>
       )}
       <p role="status" className="text-xs font-medium text-neutral-700 empty:hidden">{status}</p>
     </>
   )
 }
 
-export function WebAppXaiPanel({ closeHelp }: { closeHelp: () => void }) {
+export function WebAppXaiPanel({ closeHelp, quickAnswers }: { closeHelp: () => void; quickAnswers: QuickAnswer[] }) {
   const { user, loading } = useFirebaseAuth()
   const guest = (!user || user.isAnonymous) && import.meta.env.DEV && import.meta.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
     window.location.hostname === '127.0.0.1'
@@ -234,11 +293,11 @@ export function WebAppXaiPanel({ closeHelp }: { closeHelp: () => void }) {
       </div>
       <p className="text-sm text-neutral-700">This pilot answered 3 of 32 Help desk questions correctly. Use the curated FAQ or contact support for guidance.</p>
       {guest && <p className="text-xs text-neutral-600">Runs on this device · 0 saved conversation records</p>}
-      {guest ? <PilotChat /> : loading
-        ? <p role="status" className="text-sm">Checking sign-in…</p>
-        : user && !user.isAnonymous
-          ? <PilotChat key={user.uid} user={user} />
-          : <AppLink to="/login" onClick={closeHelp} className={button}>Sign in to load model</AppLink>}
+      <PilotChat key={user?.uid ?? 'guest'} user={user && !user.isAnonymous ? user : undefined}
+        canLoad={guest || Boolean(user && !user.isAnonymous)} quickAnswers={quickAnswers}
+        access={loading ? <p role="status" className="text-sm">Checking sign-in…</p>
+          : <AppLink to="/login" onClick={closeHelp} className={button}>Sign in to load model</AppLink>} />
+
     </section>
   )
 }

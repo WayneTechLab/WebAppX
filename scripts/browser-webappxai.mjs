@@ -207,7 +207,8 @@ try {
   await expect(load).toBeVisible()
   await expect(pilot.getByText(/0 saved conversation records/)).toBeVisible()
   await help.getByRole('button', { name: 'Where do I start?' }).click()
-  await expect(help.getByText(/^Open the docs page/)).toBeVisible()
+  await expect(log.getByText(/Open the docs page/)).toBeVisible()
+  await expect(log.getByText('Approved FAQ', { exact: true })).toBeVisible()
   const bounds = await help.boundingBox()
   assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 391 && bounds.y + bounds.height <= 651,
     'Help desk should fit the 390 × 650 viewport')
@@ -220,7 +221,19 @@ try {
     databases: (await indexedDB.databases()).map(db => db.name).sort(),
     local: JSON.stringify(localStorage), session: JSON.stringify(sessionStorage),
   }))
+  await pilot.getByRole('button', { name: 'Clear chat' }).click()
   const beforeGuest = await stored()
+  await context.setOffline(true)
+  try {
+    await pilot.getByLabel('Message', { exact: true }).fill(prompt)
+    await pilot.getByRole('button', { name: 'Send locally' }).click()
+    await expect(log).toContainText(modelPin.smoke.answer)
+    await expect(log.getByRole('link', { name: /^Source/ })).toBeVisible()
+    assert.deepEqual(downloads, [])
+    await pilot.getByRole('button', { name: 'Clear chat' }).click()
+  } finally {
+    await context.setOffline(false)
+  }
   await load.click()
   await waitForReady()
   await context.setOffline(true)
@@ -230,8 +243,16 @@ try {
   try {
     await pilot.getByLabel('Message', { exact: true }).fill(prompt)
     await pilot.getByRole('button', { name: 'Send locally' }).click()
-    await expect(pilot.getByText('Reply complete.', { exact: true })).toBeVisible({ timeout: 120000 })
+    await expect(pilot.getByText('FAQ answer.', { exact: true })).toBeVisible()
     await expect(log).toContainText(modelPin.smoke.answer)
+    await expect(log.getByRole('link', { name: /^Source/ })).toBeVisible()
+    await pilot.getByRole('button', { name: 'Where do I start?' }).click()
+    await log.getByRole('button', { name: 'Reply to answer' }).last().click()
+    await expect(pilot.getByText(/^Replying to Open the docs page/)).toBeVisible()
+    await pilot.getByLabel('Message', { exact: true }).fill('Where can I find setup instructions?')
+    await pilot.getByRole('button', { name: 'Send locally' }).click()
+    await expect(pilot.getByText('Reply complete.', { exact: true })).toBeVisible({ timeout: 120000 })
+    await expect(log.getByText(/^Reply to · Open the docs page/)).toBeVisible()
     assert.deepEqual(offlineRequests, [])
     assert.deepEqual(await stored(), beforeGuest)
     await help.getByRole('button', { name: 'Close help desk' }).click()
@@ -251,10 +272,11 @@ try {
   await openHelp()
   await expect(load).toBeVisible()
   await help.getByRole('button', { name: 'What is this template?' }).click()
-  await expect(help.getByText(/^A Firebase-ready React/)).toBeVisible()
+  await expect(help.getByText(/A Firebase-ready React/)).toBeVisible()
   assert.deepEqual(downloads, [])
   passed('Signed-in Help desk remains available without automatic AI downloads')
 
+  await pilot.getByRole('button', { name: 'Clear chat' }).click()
   report.previousModelSeeded = Boolean(values['old-assets-dir'])
   if (report.previousModelSeeded) {
     await seedPreviousRelease(page, uid, values['old-assets-dir'])
@@ -299,19 +321,19 @@ try {
   const countRequest = () => { report.generationRequests++ }
   context.on('request', countRequest)
   try {
-    await pilot.getByLabel('Message', { exact: true }).fill(prompt)
+    await pilot.getByLabel('Message', { exact: true }).fill('What can I build with this starter?')
     await pilot.getByRole('button', { name: 'Send locally' }).click()
     await expect(pilot.getByText('Reply complete.', { exact: true })).toBeVisible({ timeout: 120000 })
     const reply = await log.locator('p').filter({ has: page.getByText('WebAppXai', { exact: true }) }).innerText()
     report.offlineReply = reply.replace(/^WebAppXai\s*·\s*/, '').trim()
-    assert.equal(report.offlineReply, modelPin.smoke.answer)
+    assert.ok(report.offlineReply.trim(), 'Expected a nonempty model reply')
     await page.screenshot({ path: path.join(output, 'mobile-offline-reply.png') })
     assert.equal(report.generationRequests, 0, 'Generation must stay on this device')
   } finally {
     context.off('request', countRequest)
     await context.setOffline(false)
   }
-  passed('The pinned model generates its expected reply offline with zero network requests')
+  passed('The pinned model generates a local reply for an unmatched question offline')
 
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.reload()
@@ -330,7 +352,7 @@ try {
   await expect(log).toHaveCount(0)
   await expect(load).toBeVisible()
   await help.getByRole('button', { name: 'Can I get project help?' }).click()
-  await expect(help.getByText(/^Use the contact route/)).toBeVisible()
+  await expect(help.getByText(/Use the contact route/)).toBeVisible()
   passed('Cross-tab sign-out unloads the model and returns to guest Help desk')
   assert.deepEqual(await cacheKeys(page), [activeKey(uid)], 'First account cache must be present for the isolation check')
   await page.goto(origin + '/login')

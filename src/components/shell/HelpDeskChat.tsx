@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp, ExternalLink, MessageCircle, ShieldCheck, X } from 'lucide-react'
+import { CircleHelp, ExternalLink, MessageCircle, X } from 'lucide-react'
 import { AppLink } from '@/components/navigation/AppLink'
 import type { HelpDeskMode } from '@/config/siteControls'
 import { WebAppXaiPanel } from './WebAppXaiPanel'
@@ -21,7 +21,6 @@ const quickAnswers = [
 
 export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
   const [open, setOpen] = useState(false)
-  const [answer, setAnswer] = useState(quickAnswers[0])
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -90,26 +89,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
             </button>
           </div>
 
-          <WebAppXaiPanel closeHelp={() => setOpen(false)} />
-
-          <h3 className="mt-4 text-sm font-semibold text-neutral-950">FAQ</h3>
-          <div className="mt-2 rounded-xl bg-neutral-50 p-3">
-            <p className="text-sm font-semibold text-neutral-900">{answer.question}</p>
-            <p className="mt-1 text-sm leading-6 text-neutral-700">{answer.answer}</p>
-          </div>
-
-          <div className="mt-3 grid gap-2">
-            {quickAnswers.map((item) => (
-              <button
-                key={item.question}
-                type="button"
-                onClick={() => setAnswer(item)}
-                className="min-h-11 rounded-lg border border-neutral-200 px-3 text-left text-sm font-medium text-neutral-800 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-              >
-                {item.question}
-              </button>
-            ))}
-          </div>
+          <WebAppXaiPanel quickAnswers={quickAnswers} closeHelp={() => setOpen(false)} />
 
           <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-3">
             <AppLink
@@ -119,10 +99,6 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
             >
               Contact support <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </AppLink>
-            <span className="inline-flex items-center gap-1 text-xs leading-5 text-neutral-500">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Approved FAQ answers
-            </span>
           </div>
         </section>
       )}
