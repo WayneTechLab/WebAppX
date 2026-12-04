@@ -21,15 +21,18 @@ model downloads require Firebase sign-in.
 
 ## Docs FAQ and model follow-ups
 
-The unified Help desk answers 350 recognized question phrasings from 50
-source-backed entries. Try “What is WebAppX?” to see a **Docs FAQ** answer and
+The Help desk includes **10,000 distinct, source-backed answers**. It recognizes
+10,793 question phrasings, including aliases for existing answers. Each curated
+answer links to its source at a pinned Git revision. Try “What is WebAppX?” to see a **Docs FAQ** answer and
 its source before loading the model. Once loaded, select **Reply to answer**
 for a model follow-up in that answer's thread. Unmatched questions also use
 the local model when ready.
 
-The Chromium regression test verified FAQ lookup with the model unloaded
-and a threaded model follow-up after loading. Both ran offline with zero
-network requests and zero saved guest conversation records.
+Chromium passed 12 checks against the completed catalog and the local Firebase
+Auth emulator on December 3, 2026. With the browser offline, a guest got a
+source-backed FAQ answer before loading the model and a threaded local reply
+after loading it. Both checks recorded zero network requests and zero saved
+guest conversation records. Closing Help cleared the live transcript.
 
 ## Enable the pilot in a new app
 

@@ -202,6 +202,11 @@ Implementation stages:
 - **Extensions:** optional provider adapters, locales, integrations and platform
   rehearsals, each with its own exact acceptance and activation boundary.
 
+## WebAppXai Help Desk answer catalog
+
+See the [Help Desk execution checkpoint](WEBAPPXAI-HELP-DESK-EXECUTION.md)
+for the 10,000-answer goal, current count, and offline verification.
+
 ## Next dependency-ready local candidates
 
 This is computed from current canonical statuses. It does not dispatch agents

@@ -126,7 +126,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root documents the complete template, native portals, source policy and host swarm operations; the starter retains its standalone scaffold introduction.",
-      "rootSha256": "15ebaf938c4f306cf076aeb8359031442475bcbec837f6021b7d0d68961b237a",
+      "rootSha256": "797221112449671dd7cfa1fcf3ef28fe800a75752622a83cc3d9b34000f5e070",
       "starterSha256": "baf20c16fecb6fd11e47a5d60a2d5f70b208f21db55e06ae8d9415e721ca5c21"
     },
     {
@@ -180,7 +180,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Separate reviewed lockfiles retain their own complete dependency trees; shared root metadata is checked without regenerating either lock.",
-      "rootSha256": "af209991348cc20016e8b6159b6a9379eefe6212b7864309dc565a6120cd537d",
+      "rootSha256": "e1ec0d6f55da328a6adccde92bc474d036cb9e1f5fdc35c8f293f27c2f95d316",
       "starterSha256": "84a7951f1ef31ce5c5f974cd8664005e27a96b43bbe9d91b24a7fcde1b6279bb"
     },
     {
@@ -443,8 +443,8 @@
       "root": "vite.config.ts",
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
-      "reason": "Root Vite registers Gusto mock endpoints, the authenticated local model gateway and browser inference assets. The starter has a standalone Vite configuration.",
-      "rootSha256": "d0347335fdb2fc0eb06f903d93a5bdc7652242616429a2fd7076466788c843df",
+      "reason": "Root Vite registers Gusto mock endpoints, the authenticated local model gateway and browser inference assets, and emits a data-only Help Desk catalog chunk. The starter has a standalone Vite configuration.",
+      "rootSha256": "8dcab839165066456f0333cc9f507d44d6b6f9afe87fb1bbec2102704e01bf91",
       "starterSha256": "a0222387726fb212a8e54a4206c8f9c2671372ef65b61493795ffc1096517c5d"
     }
   ]

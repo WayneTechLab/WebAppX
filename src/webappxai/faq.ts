@@ -21,7 +21,7 @@ export function findHelpDeskAnswer(question: string) {
     content: entry.answer,
     sources: entry.sources.map(path => ({
       path,
-      url: `https://github.com/WayneTechLab/WebAppX/blob/${catalog.revision}/${path}`,
+      url: `https://github.com/WayneTechLab/WebAppX/blob/${"revision" in entry ? entry.revision : catalog.revision}/${path}`,
     })),
   }
 }

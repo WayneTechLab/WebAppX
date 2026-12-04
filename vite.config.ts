@@ -33,6 +33,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.replaceAll('\\', '/').endsWith('/src/webappxai/helpdesk-faq.json')) return 'helpdesk-faq'
           if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
             return 'react'
           }
