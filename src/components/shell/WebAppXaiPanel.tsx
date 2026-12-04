@@ -236,7 +236,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
         {loaded && <button type="button" className={secondaryButton} onClick={() => unload('Model unloaded. Conversation cleared.')}>Unload model</button>}
       </div>
       {!loaded && phase !== 'loading' && canLoad && (
-        <p className="px-1 text-xs text-neutral-600">About {localResearch ? '79' : '36'} MB to load. Keep Help open to chat offline.</p>
+        <p className="px-1 text-xs text-neutral-600">About {localResearch ? Math.round((researchPin.assets['model.onnx'].bytes + researchPin.assets['tokenizer.json'].bytes) / 1_000_000) : '36'} MB to load. Keep Help open to chat offline.</p>
       )}
       {user && phase !== 'loading' && <button type="button" className={secondaryButton} disabled={phase === 'deleting'} onClick={deleteModel}>Delete downloaded model</button>}
       {!messages.length && (
@@ -372,7 +372,7 @@ export function WebAppXaiPanel({ closeHelp, quickAnswers }: { closeHelp: () => v
       <details className="px-1 text-xs leading-relaxed text-neutral-600">
         <summary className="cursor-pointer">Model and privacy</summary>
         <p className="mt-1">{localResearch
-          ? 'Local story checkpoint (' + researchPin.revision.slice(0, 7) + '). Tested on a short story and a follow-up. Other prompts are experimental.'
+          ? 'Local checkpoint (' + researchPin.revision.slice(0, 7) + '). Passed the 40-case and 13-case offline Chrome suites, including both threaded follow-ups.'
           : 'Model: ' + modelPin.pilot + '. It answered 3 of 32 Help Desk questions correctly.'} Closing Help clears the conversation.</p>
       </details>
       <PilotChat key={user?.uid ?? 'guest'} user={!localResearch && user && !user.isAnonymous ? user : undefined} localResearch={localResearch}

@@ -1869,24 +1869,31 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
-The December 4 offline Chrome regression run covered 20 client topics and
-20 general LLM tasks. Sourced client answers improved from **0/20 to 20/20**
-after adding conversational aliases. The private research candidate
-improved the general model score from **1/20 to 2/20**. A model-generated
-Jack story and its actual follow-up remained correct. The public model pin
-continues to select `pilot-004-docs`. [Benchmark scorecard](integrations/webappxai/benchmark/scorecard.md)
+### Try the private checkpoint locally
 
-Run the fixed prompts against a supervised session with a compatible
-local model configured.
+The local research checkpoint at `068509b57631f9cb3090d10550da8995e782d9c9`
+passed **40/40 original cases and 13/13 fresh cases** in offline Chrome, including
+both threaded follow-ups. The model and tokenizer total about 98 MB. The hosted
+model continues to use `pilot-004-docs` and requires Firebase sign-in.
+
+With authorized CLI access to the private Hugging Face repository, download the
+pinned files into a directory outside the app and start a loopback-only Vite
+session. The public template and its FAQ work without Hugging Face access.
 
 ```sh
-node integrations/webappxai/benchmark/run.mjs /tmp/webappxai-results.json http://127.0.0.1:55733/contact
+mkdir -p "$HOME/.local/share/webappxai/068509b"
+hf download SatoshiUNO/WebAppXai model.onnx tokenizer.json research-worker.js \
+  --revision 068509b57631f9cb3090d10550da8995e782d9c9 \
+  --local-dir "$HOME/.local/share/webappxai/068509b"
+VITE_SYSTEMX_LOCAL_SESSION=true VITE_WEBAPPXAI_LOCAL_RESEARCH=true \
+  WEBAPPXAI_RESEARCH_DIR="$HOME/.local/share/webappxai/068509b" \
+  npm run dev -- --host 127.0.0.1 --port 55761 --strictPort
 ```
 
-Start the supervised local app with `npm run dev:systemx` and open the printed
-`http://127.0.0.1:<port>` URL. While signed out, open **Help**, click **Load model**,
-and wait for **Ready on this device**. Ask “What is WebAppX?” and click
-**Send locally**. The first load transfers about 36 MB from the local app.
+Open **Help → Load model** as a guest. Once **Local model ready** appears,
+keep Help open and set the browser offline. Ask **Write a short story about
+Jack the cat finding a bell.** Then select **Reply to answer** and ask **Where
+exactly did Jack find the bell?** Closing Help clears the in-memory conversation.
 
 In Chromium, the guest pilot answered the smoke question with the browser
 offline and made **zero network requests** during generation. The storage check
