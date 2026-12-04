@@ -1,6 +1,7 @@
 import type { User } from 'firebase/auth'
 import { auth, firebaseRuntime } from '@/config/firebase'
 import modelPin from './model-pin.json'
+import researchPin from './local-research-pin.json'
 
 type PilotFile = keyof typeof modelPin.assets
 type CachedPair = { model: ArrayBuffer; tokenizer: ArrayBuffer }
@@ -42,8 +43,8 @@ async function inCache<T>(
   }
 }
 
-async function verify(name: PilotFile, value: unknown): Promise<ArrayBuffer> {
-  const asset = modelPin.assets[name]
+async function verify(name: PilotFile, value: unknown, pin: typeof modelPin | typeof researchPin = modelPin): Promise<ArrayBuffer> {
+  const asset = pin.assets[name]
   if (!(value instanceof ArrayBuffer) || value.byteLength !== asset.bytes) {
     throw new Error('The research pilot file has an unexpected size.')
   }
@@ -53,8 +54,8 @@ async function verify(name: PilotFile, value: unknown): Promise<ArrayBuffer> {
   return value
 }
 
-async function download(name: PilotFile, token: string | null, signal: AbortSignal): Promise<ArrayBuffer> {
-  const url = `/api/webappxai/${modelPin.revision}/${name}`
+async function download(name: PilotFile, token: string | null, signal: AbortSignal, pin: typeof modelPin | typeof researchPin = modelPin): Promise<ArrayBuffer> {
+  const url = `/api/webappxai/${pin.revision}/${name}`
   const response = await fetch(url, {
     headers: token ? { Authorization: `Bearer ${token}` } : { 'X-WebAppXai-Local-Guest': '1' },
     cache: 'no-store', credentials: 'omit', mode: 'same-origin', redirect: 'error', referrerPolicy: 'no-referrer', signal,
@@ -64,7 +65,7 @@ async function download(name: PilotFile, token: string | null, signal: AbortSign
     throw new Error('The research pilot files are unavailable. Ask the site owner to configure model access.')
   }
   if (!response.body) throw new Error('The research pilot download was empty.')
-  const bytes = new Uint8Array(modelPin.assets[name].bytes)
+  const bytes = new Uint8Array(pin.assets[name].bytes)
   const reader = response.body.getReader()
   let length = 0
   let complete = false
@@ -84,16 +85,17 @@ async function download(name: PilotFile, token: string | null, signal: AbortSign
     reader.releaseLock()
   }
   if (length !== bytes.length) throw new Error('The research pilot download was incomplete.')
-  return verify(name, bytes.buffer)
+  return verify(name, bytes.buffer, pin)
 }
 
 function parseTokenizer(bytes: ArrayBuffer): unknown {
   return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
 }
 
-export async function loadGuestPilotAssets(signal: AbortSignal) {
-  const model = await download('model.onnx', null, signal)
-  const tokenizer = parseTokenizer(await download('tokenizer.json', null, signal))
+export async function loadGuestPilotAssets(signal: AbortSignal, localResearch = false) {
+  const pin = localResearch ? researchPin : modelPin
+  const model = await download('model.onnx', null, signal, pin)
+  const tokenizer = parseTokenizer(await download('tokenizer.json', null, signal, pin))
   return { model, tokenizer }
 }
 

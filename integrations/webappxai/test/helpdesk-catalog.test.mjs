@@ -20,7 +20,7 @@ test('every catalog question resolves to its answer and pinned source links', as
     return catalog
   }
   new Function('require', 'exports', outputText)(requireCatalog, exports)
-  const { findHelpDeskAnswer } = exports
+  const { findHelpDeskAnswer, isIncompletePilotReply, suggestHelpDeskQuestion, suggestHelpDeskQuestions } = exports
 
   const ids = new Set()
   const answers = new Set()
@@ -50,4 +50,28 @@ test('every catalog question resolves to its answer and pinned source links', as
   assert.deepEqual(findHelpDeskAnswer("  WILL A PHONE KEYBOARD'S CURLY APOSTROPHE STOP A WEBAPPXAI FAQ\nFROM MATCHING?!  "), answer)
   assert.equal(findHelpDeskAnswer('Will a phone keyboard’s curly apostrophe, stop a WebAppXai FAQ from matching?'), undefined)
   assert.equal(findHelpDeskAnswer('Can the moon renew my library card?'), undefined)
+  const pageQuestion = 'How do I add a page in .SYSTEMX?'
+  assert.equal(suggestHelpDeskQuestion('How do I '), pageQuestion)
+  const suggestions = suggestHelpDeskQuestions('How do I ')
+  assert.equal(suggestions.length, 3)
+  assert.equal(new Set(suggestions.map(question => findHelpDeskAnswer(question).content)).size, 3)
+  assert.equal(suggestHelpDeskQuestion('When I merge CRM contacts,'), "When I merge CRM contacts, where do the old contact's opportunities go?")
+
+  assert.equal(suggestHelpDeskQuestion('how do i add a pa'), pageQuestion)
+  assert.equal(suggestHelpDeskQuestion(pageQuestion), undefined)
+  assert.equal(suggestHelpDeskQuestion('How do I\n'), undefined)
+  assert.equal(suggestHelpDeskQuestion('How do I grow tulips on the moon'), undefined)
+  const overview = findHelpDeskAnswer('What is WebAppX?')
+  assert.ok(overview)
+  assert.deepEqual(findHelpDeskAnswer('tell me about webappx'), overview)
+  assert.deepEqual(findHelpDeskAnswer('Tell me about Web App X.'), overview)
+  assert.equal(findHelpDeskAnswer('Tell me about WebAppX payroll review'), undefined)
+  assert.deepEqual(findHelpDeskAnswer('how do i start with webappx'), findHelpDeskAnswer('Where should I start?'))
+  assert.match(findHelpDeskAnswer('can you explain what systemx is and how it helps me?').content, /project operating standard/)
+  assert.equal(isIncompletePilotReply('I have the character and setting.', 'Tell me a story'), true)
+  assert.equal(isIncompletePilotReply('I have the character and setting. Here is the story.', 'Tell me a story'), false)
+  const question = 'can you explain what systemx is and how it helps me?'
+  assert.equal(isIncompletePilotReply(question + ' Then ' + question, question), true)
+  assert.equal(isIncompletePilotReply('The shift supervisor closed the door.', 'Write a story about Jack the cat.'), true)
+  assert.equal(isIncompletePilotReply('Jack found the bell in the garden.', 'Write a story about Jack the cat.'), false)
 })

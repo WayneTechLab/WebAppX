@@ -1,9 +1,11 @@
+import { createHash } from 'node:crypto'
 import { constants } from 'node:fs'
-import { open, realpath } from 'node:fs/promises'
+import { open, readFile, realpath } from 'node:fs/promises'
 import { isAbsolute, join, relative, sep } from 'node:path'
 import { loadEnv } from 'vite'
 import { PILOT_REVISION, releaseForRevision, servePilotAsset } from './functions/contracts.mjs'
 
+const research = JSON.parse(await readFile(new URL('../../src/webappxai/local-research-pin.json', import.meta.url), 'utf8'))
 const project = 'demo-systemx'
 const loopbackAddresses = new Set(['127.0.0.1', '::ffff:127.0.0.1', '::1'])
 
@@ -57,32 +59,36 @@ export function createLocalReader(activeDirectory, servedDirectories, previousDi
   return async (name, revision = PILOT_REVISION) => {
     const { assets } = releaseForRevision(revision)
     const directory = revision === PILOT_REVISION ? activeDirectory : previousDirectory
-    if (!Object.hasOwn(assets, name) || !directory || !isAbsolute(directory)) {
-      throw new Error('Missing private release')
+    return readPrivateAsset(directory, servedDirectories, name, Object.hasOwn(assets, name) ? assets[name] : null)
+  }
+}
+
+async function readPrivateAsset(directory, servedDirectories, name, asset) {
+  if (!asset || !directory || !isAbsolute(directory)) {
+    throw new Error('Missing private release')
+  }
+  const location = await realpath(directory)
+  for (const root of servedDirectories) {
+    if (within(await realpath(root), location)) throw new Error('Use an external private directory')
+  }
+  const file = join(location, name)
+  if (await realpath(file) !== file) throw new Error('Private release must use regular files')
+  const handle = await open(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
+  try {
+    const size = asset.bytes
+    const stat = await handle.stat()
+    if (!stat.isFile() || stat.size !== size) throw new Error('Wrong release size')
+    const bytes = Buffer.alloc(size)
+    let offset = 0
+    while (offset < size) {
+      const { bytesRead } = await handle.read(bytes, offset, size - offset, offset)
+      if (!bytesRead) throw new Error('Incomplete release')
+      offset += bytesRead
     }
-    const location = await realpath(directory)
-    for (const root of servedDirectories) {
-      if (within(await realpath(root), location)) throw new Error('Use an external private directory')
-    }
-    const file = join(location, name)
-    if (await realpath(file) !== file) throw new Error('Private release must use regular files')
-    const handle = await open(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
-    try {
-      const size = assets[name].bytes
-      const stat = await handle.stat()
-      if (!stat.isFile() || stat.size !== size) throw new Error('Wrong release size')
-      const bytes = Buffer.alloc(size)
-      let offset = 0
-      while (offset < size) {
-        const { bytesRead } = await handle.read(bytes, offset, size - offset, offset)
-        if (!bytesRead) throw new Error('Incomplete release')
-        offset += bytesRead
-      }
-      if ((await handle.stat()).size !== size) throw new Error('Release changed')
-      return bytes
-    } finally {
-      await handle.close()
-    }
+    if ((await handle.stat()).size !== size) throw new Error('Release changed')
+    return bytes
+  } finally {
+    await handle.close()
   }
 }
 
@@ -97,17 +103,44 @@ export function webappxaiModelPlugin() {
       const served = [config.root, ...config.server.fs.allow]
       if (config.publicDir) served.push(config.publicDir)
       const read = createLocalReader(settings.WEBAPPXAI_MODEL_DIR, served, settings.WEBAPPXAI_PREVIOUS_MODEL_DIR)
-      server.middlewares.use((request, response, next) => {
-        if (!/^\/api\/webappxai(?:[/?]|$)/.test(request.url ?? '')) return next()
-        const allowGuest = config.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
+      const localResearch = config.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'true'
+      const prefix = '/api/webappxai/' + research.revision + '/'
+      server.middlewares.use(async (request, response, next) => {
+        const worker = request.url === '/webappxai/research-worker.js'
+        if (!worker && !/^\/api\/webappxai(?:[/?]|$)/.test(request.url ?? '')) return next()
+        const local = config.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
           config.server.host === '127.0.0.1' &&
           loopbackAddresses.has(request.socket.remoteAddress) &&
           /^127\.0\.0\.1:\d+$/.test(request.headers.host ?? '') &&
-          request.headers['sec-fetch-site'] === 'same-origin' &&
-          request.headers['x-webappxai-local-guest'] === '1' &&
-          Object.keys(releaseForRevision(PILOT_REVISION).assets).some(
-            name => request.url === `/api/webappxai/${PILOT_REVISION}/${name}`,
-          )
+          request.headers['sec-fetch-site'] === 'same-origin'
+        const guest = request.headers['x-webappxai-local-guest'] === '1'
+        if (worker || request.url?.startsWith(prefix)) {
+          const name = worker ? 'research-worker.js' : request.url.slice(prefix.length)
+          const asset = Object.hasOwn(research.assets, name) ? research.assets[name] : null
+          const allowed = localResearch && local && (worker
+            ? request.headers['sec-fetch-dest'] === 'worker'
+            : guest && name !== 'research-worker.js')
+          response.setHeader('Cache-Control', 'no-store')
+          if (!allowed || !asset || request.method !== 'GET') {
+            response.statusCode = 404
+            return response.end()
+          }
+          try {
+            const bytes = await readPrivateAsset(settings.WEBAPPXAI_RESEARCH_DIR, served, name, asset)
+            if (createHash('sha256').update(bytes).digest('hex') !== asset.sha256) throw new Error('Wrong asset hash')
+            if (worker) response.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'; worker-src 'none'")
+            response.setHeader('X-Content-Type-Options', 'nosniff')
+            response.setHeader('Content-Type', worker ? 'text/javascript' : name.endsWith('.json') ? 'application/json' : 'application/octet-stream')
+            response.setHeader('Content-Length', bytes.length)
+            return response.end(bytes)
+          } catch {
+            response.statusCode = 404
+            return response.end()
+          }
+        }
+        const allowGuest = !localResearch && local && guest && Object.keys(releaseForRevision(PILOT_REVISION).assets).some(
+          name => request.url === `/api/webappxai/${PILOT_REVISION}/${name}`,
+        )
         return servePilotAsset(request, response, {
           authorize: token => loopbackAddresses.has(request.socket.remoteAddress) && authorize(token),
           read,

@@ -1,0 +1,23 @@
+{
+  "revision": "b79e5f4c8c5a564d506f954b70b13dfa5a048263",
+  "assets": {
+    "model.onnx": {
+      "bytes": 63372604,
+      "sha256": "b27252d64f6d2752a13d83a3703c66ea8186ef126e69e6b22d2787693eac9082"
+    },
+    "tokenizer.json": {
+      "bytes": 556440,
+      "sha256": "09fb05be64779eaa5dc046457d2a46c0a8dfbf680edfaf5bd829689b9dd7ec39"
+    },
+    "research-worker.js": {
+      "bytes": 11752,
+      "sha256": "b55e896a6e187785d45d203d42b5773ab7fddbe1b56c39c6759eed958a0d7c49"
+    }
+  },
+  "generationProfile": "story-facts-1536",
+  "attentionCache": {
+    "layers": 9,
+    "heads": 8,
+    "headWidth": 40
+  }
+}

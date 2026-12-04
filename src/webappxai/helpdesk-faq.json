@@ -2,10 +2,49 @@
   "revision": "c0e74114d3607f8c57702cd976e8b52c6b8e05c5",
   "entries": [
     {
+      "id": "helpdesk-faq-access",
+      "answer": "You can use the Help Desk FAQ without signing in or downloading a model. Open Help, ask your question, and look for a Docs FAQ answer with sources. Hosted model downloads require sign-in.",
+      "questions": [
+        "Do I need an account to use the Help Desk FAQ?",
+        "Does a visitor have to log in to ask the Help Desk FAQ?",
+        "Can I use the FAQ without signing in?"
+      ],
+      "sources": [
+        "wiki/WebAppXai-Help-Desk.md",
+        "src/components/shell/WebAppXaiPanel.tsx"
+      ],
+      "revision": "357a13ad80bcac989d6b3705d447ace98c9f218e"
+    },
+    {
+      "id": "systemx-lan-add-page",
+      "answer": "### Add a page model in .SYSTEMX LAN\n\n1. Start the local session with `npm run dev:systemx`. Open the `/__systemx/` URL printed in the terminal.\n2. In the **Pages** panel, find **Add page model**. Enter a page name and a route such as `/portfolio`.\n3. Select **Add local page**. LAN saves the page model and selects it in the builder.\n\nTo make the route available in the running app, follow the separate source and router workflow in the LAN guide.",
+      "questions": [
+        "How do I add a page in .SYSTEMX?",
+        "How do I add a new page with the LAN builder?",
+        "How do I add a page in SYSTEMX?",
+        "How do I add a page in SYSTEMX LAN?",
+        "How do I create a page in .SYSTEMX?",
+        "Add a page in .SYSTEMX"
+      ],
+      "sources": [
+        "docs/LAN-TEMPLATE-GUI-WORKFLOW.md",
+        ".SYSTEMX/LAN/Website_Dashboard.html",
+        ".SYSTEMX/LAN/Website/dashboard.js"
+      ],
+      "revision": "357a13ad80bcac989d6b3705d447ace98c9f218e"
+    },
+    {
       "id": "webappx-overview",
       "answer": "WebAppX is a React, TypeScript, Vite and Firebase webapp template with SYSTEMX guidance.",
       "questions": [
         "What is WebAppX?",
+        "What kind of app is WebAppX?",
+        "Tell me about WebAppX",
+        "Tell me more about WebAppX",
+        "Tell me about Web App X",
+        "What is Web App X?",
+        "Explain WebAppX",
+        "Give me an overview of WebAppX",
         "Which stack does WebAppX use?",
         "I'm new here. What exactly is this app template?",
         "Give me the short version of what WebAppX is.",
@@ -22,7 +61,12 @@
       "answer": "Open the docs page at /docs and follow the SYSTEMX setup playbook in order.",
       "questions": [
         "Where should I start?",
+        "Where can my team get started with WebAppX?",
         "How do I begin setting up WebAppX?",
+        "How do I start with WebAppX?",
+        "How do I get started with WebAppX?",
+        "Help me get started with WebAppX",
+        "Where do I start with WebAppX?",
         "What is the first setup step?",
         "Which guide takes me through setting up this template?",
         "I'm lost. Where are the getting started instructions?",
@@ -32,6 +76,23 @@
       "sources": [
         "README.md",
         "wiki/Setup-Playbook.md"
+      ]
+    },
+    {
+      "id": "systemx-overview",
+      "answer": "SYSTEMX is a project operating standard and tooling kit. In WebAppX, it keeps project context, plans, tasks, and agent guidance together. Start at .SYSTEMX/START-HERE.md to see the workflow for your project.",
+      "questions": [
+        "What is SYSTEMX?",
+        "What is .SYSTEMX used for in this template?",
+        "What is .SYSTEMX?",
+        "Can you explain what SYSTEMX is and how it helps me?",
+        "Tell me about SYSTEMX",
+        "How does SYSTEMX help me?",
+        "How does SYSTEMX help with WebAppX?"
+      ],
+      "sources": [
+        "docs/SYSTEMX-INTEGRATION.md",
+        ".SYSTEMX/START-HERE.md"
       ]
     },
     {
@@ -942,7 +1003,8 @@
       "id": "restore-point-limit",
       "answer": "History keeps up to five points within a combined budget of 2,000,000 serialized characters, including labels and the history envelope.",
       "questions": [
-        "How many restore points can the app keep?"
+        "How many restore points can the app keep?",
+        "How many recovery points does WebAppX keep?"
       ],
       "sources": [
         "docs/WORKSPACE-RECOVERY-GLOSSARY.md"
@@ -1208,7 +1270,8 @@
       "id": "crm-contact-merge-opportunities",
       "answer": "They move to the retained contact and its company. Their amounts, stages, IDs and other opportunity fields stay intact.",
       "questions": [
-        "What happens to the source contact’s opportunities after a CRM contact merge?"
+        "What happens to the source contact’s opportunities after a CRM contact merge?",
+        "When I merge CRM contacts, where do the old contact's opportunities go?"
       ],
       "sources": [
         "docs/CRM-DUPLICATES-AND-MERGES.md"
@@ -1775,7 +1838,8 @@
       "id": "payroll-period-length",
       "answer": "Choose an inclusive date window from 1 through 366 calendar days.",
       "questions": [
-        "How long can a sample payroll period be?"
+        "How long can a sample payroll period be?",
+        "What's the maximum length of a sample payroll period?"
       ],
       "sources": [
         "docs/HR-PAYROLL-CONTROLS.md"
@@ -14304,7 +14368,8 @@
       "id": "cms-workflow-missing",
       "answer": "The editor keeps the unsaved text available. Restore a workspace containing that entry to reapply it, or choose Reload to discard the temporary editor text.",
       "questions": [
-        "What can I do with unsaved CMS text if the restored backup lacks the entry I edited?"
+        "What can I do with unsaved CMS text if the restored backup lacks the entry I edited?",
+        "What can I do with unsaved CMS text if a restore removes my entry?"
       ],
       "sources": [
         "src/cms/editor-recovery.ts"
@@ -21248,6 +21313,7 @@
       "answer": "It closes the Help Desk and opens the app’s /contact route for human support.",
       "questions": [
         "Where does Contact support in the Help Desk take me?",
+        "Who can I contact for help with this project?",
         "Where does Contact support in the WebAppX Help Desk take me?"
       ],
       "sources": [
@@ -23721,7 +23787,8 @@
       "id": "webappxai-local-model-gateway-relative-path",
       "answer": "Set WEBAPPXAI_MODEL_DIR to an absolute path. The local asset reader requires an absolute private release directory.",
       "questions": [
-        "Can WEBAPPXAI_MODEL_DIR be a relative path from my WebAppX checkout?"
+        "Can WEBAPPXAI_MODEL_DIR be a relative path from my WebAppX checkout?",
+        "Can I use a relative folder path for the local model files?"
       ],
       "sources": [
         "integrations/webappxai/dev-model.mjs"
@@ -25287,7 +25354,8 @@
       "id": "hr-contractor-navigation-management-checklist",
       "answer": "Open Contractor directory, choose View for the sample contractor, then select Review contractor checklist from the profile.",
       "questions": [
-        "How do I open a sample contractor’s onboarding checklist from Management?"
+        "How do I open a sample contractor’s onboarding checklist from Management?",
+        "Where do managers find a contractor's onboarding checklist?"
       ],
       "sources": [
         "src/hr/components/HrWorkspace.tsx"
@@ -25309,7 +25377,8 @@
       "id": "portal-persistence-first-read-fails",
       "answer": "If the initial storage read fails, the workspace opens with its fictional seed records in memory and shows the storage warning immediately.",
       "questions": [
-        "Why does a mock workspace show a browser save warning before I make any edits?"
+        "Why does a mock workspace show a browser save warning before I make any edits?",
+        "Why is the demo showing a browser save warning before I've edited anything?"
       ],
       "sources": [
         "src/portals/persistence.ts"
@@ -25484,6 +25553,7 @@
       "answer": "The suggested FAQ adds its own question and approved answer to the conversation. Your typed message stays in the Message field.",
       "questions": [
         "Will choosing a suggested FAQ erase the message I am writing?",
+        "Does clicking a suggested FAQ wipe out what I typed?",
         "What happens to my typed draft if I click a suggested Help Desk question?"
       ],
       "sources": [
@@ -25654,7 +25724,8 @@
       "id": "webappxai-packaging-weight-pin",
       "answer": "The vendored release metadata describes the reusable runtime’s original model release. WebAppX selects the Help Desk weights separately through src/webappxai/model-pin.json, which currently identifies pilot-004-docs.",
       "questions": [
-        "Why does the vendored release say pilot-003-chat when the Help Desk loads pilot-004-docs?"
+        "Why does the vendored release say pilot-003-chat when the Help Desk loads pilot-004-docs?",
+        "Which Help Desk pilot is pinned in WebAppX?"
       ],
       "sources": [
         "vendor/webappxai/runtime/release.json",
@@ -43749,7 +43820,8 @@
       "id": "webappxai-lookup-helpdesk-smart-apostrophe",
       "answer": "The lookup treats straight and curly single apostrophes alike. The rest of the message still needs to match a catalog question or alias after normalization.",
       "questions": [
-        "Will a phone keyboard’s curly apostrophe stop a WebAppXai FAQ from matching?"
+        "Will a phone keyboard’s curly apostrophe stop a WebAppXai FAQ from matching?",
+        "Can curly apostrophes stop the Help Desk FAQ matching?"
       ],
       "sources": [
         "src/webappxai/faq.ts"
@@ -58938,7 +59010,8 @@
       "id": "cms-editor-recovery-support-helpdesk-backup-buffer",
       "answer": "Save the draft before exporting if you want the text in the backup. Unsaved editor text lives in a temporary buffer outside the saved CMS workspace.",
       "questions": [
-        "Can I export a CMS workspace backup to save text I have only typed in the editor?"
+        "Can I export a CMS workspace backup to save text I have only typed in the editor?",
+        "Will the CMS backup include text I haven't saved yet?"
       ],
       "sources": [
         "src/cms/editor-recovery.ts",
@@ -82021,7 +82094,8 @@
       "id": "lan-source-editor-controls-helpdesk-page-model-save",
       "answer": "Saving the form updates the local page model. Authored source and router edits go through their separate guarded workflows.",
       "questions": [
-        "Can changing a page name or route in LAN’s page form edit its TSX or router file?"
+        "Can changing a page name or route in LAN’s page form edit its TSX or router file?",
+        "Does changing the route in LAN immediately edit the router source?"
       ],
       "sources": [
         ".SYSTEMX/LAN/Website/dashboard.js"
@@ -82032,7 +82106,8 @@
       "id": "lan-local-page-fixture-helpdesk-route-format",
       "answer": "Use a leading slash with lowercase letters, digits, slashes, underscores or hyphens. Supply a nonempty page name as well.",
       "questions": [
-        "What route format does LAN accept when I create a page model?"
+        "What route format does LAN accept when I create a page model?",
+        "What is a valid route when I add a page in LAN?"
       ],
       "sources": [
         ".SYSTEMX/LAN/server.mjs"
@@ -82043,7 +82118,8 @@
       "id": "lan-local-page-fixture-helpdesk-duplicate-route",
       "answer": "Page creation checks routes already recorded in the local page model. Check the model list for a draft using that route.",
       "questions": [
-        "Why does LAN say a route already exists when no page is visible at that URL?"
+        "Why does LAN say a route already exists when no page is visible at that URL?",
+        "Why does LAN report a duplicate route if I can't see the page?"
       ],
       "sources": [
         ".SYSTEMX/LAN/server.mjs"

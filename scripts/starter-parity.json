@@ -75,7 +75,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root additionally documents disabled SDK and supervised local-session options; the starter retains only its standalone client examples.",
-      "rootSha256": "454b63bd55b740e6dc93b4001814464045296b7ef3cabe9b8637c5ca336fccb6",
+      "rootSha256": "52d2ceb6d9a94afda031ad836bad1711064b8cd6f35f0beb8615fe6122888283",
       "starterSha256": "8cbbf64b35c346664b7f8cb171d4248d7415115de246ec5b6e25a57950512ae0"
     },
     {
@@ -126,7 +126,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root documents the complete template, native portals, source policy and host swarm operations; the starter retains its standalone scaffold introduction.",
-      "rootSha256": "797221112449671dd7cfa1fcf3ef28fe800a75752622a83cc3d9b34000f5e070",
+      "rootSha256": "47fafd3e4b89a8154100e521b7709bf0cf62ecd78c41d6fda1cc232e3960f2ea",
       "starterSha256": "baf20c16fecb6fd11e47a5d60a2d5f70b208f21db55e06ae8d9415e721ca5c21"
     },
     {
@@ -420,7 +420,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "The full template declares its native SDK, supervised session and account-free walkthrough flags. The starter uses its standalone client configuration.",
-      "rootSha256": "b32442b700a09136e9a37663fc72fc493fe4fbcffd7260b4c5090fe81b4ef4eb",
+      "rootSha256": "c0c155d65c4ac52f9c912228dc16d6a07fcbf8a00465e229a312f1b51572e808",
       "starterSha256": "cc9f39506b263f3743b4d256dacfbc41735a9de59c764c5b0c674f7aec78426b"
     },
     {

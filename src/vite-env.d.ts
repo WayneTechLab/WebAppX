@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_FIRESTORE_EMULATOR_PORT?: string
   readonly VITE_FIREBASE_STORAGE_EMULATOR_PORT?: string
   readonly VITE_SYSTEMX_LOCAL_SESSION?: string
+  readonly VITE_WEBAPPXAI_LOCAL_RESEARCH?: string
   readonly VITE_FIREBASE_API_KEY: string
   readonly VITE_FIREBASE_AUTH_DOMAIN: string
   readonly VITE_FIREBASE_PROJECT_ID: string

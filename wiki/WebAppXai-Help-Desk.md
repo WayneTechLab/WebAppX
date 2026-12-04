@@ -6,6 +6,28 @@ On 32 independent Help desk questions, pilot 004 answered **3/32 (9.4%)**
 correctly. The previous pilot answered **1/32** on the same questions. Use the
 curated FAQ and project documentation for setup and operational guidance.
 
+## Question completion and answer format
+
+Type a question such as **How do I add a page in .SYSTEMX?** to see up to
+three matching FAQ suggestions. Use **↑/↓** to select, **Tab** to complete
+the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
+also completes the input. Answers can show headings, steps, tables, code
+and pinned source links. The FAQ is available without a model download.
+
+The December 4 offline Chrome regression run covered 20 client topics and
+20 general LLM tasks. Sourced client answers improved from **0/20 to 20/20**
+after adding conversational aliases. The private research candidate
+improved the general model score from **1/20 to 2/20**. A model-generated
+Jack story and its actual follow-up remained correct. The public model pin
+continues to select `pilot-004-docs`. [Benchmark scorecard](../integrations/webappxai/benchmark/scorecard.md)
+
+Run the fixed prompts against a supervised session with a compatible
+local model configured.
+
+```sh
+node integrations/webappxai/benchmark/run.mjs /tmp/webappxai-results.json http://127.0.0.1:55733/contact
+```
+
 ## Chat locally
 
 Start the supervised local app with `npm run dev:systemx` and open the printed
@@ -21,8 +43,8 @@ model downloads require Firebase sign-in.
 
 ## Docs FAQ and model follow-ups
 
-The Help desk includes **10,000 distinct, source-backed answers**. It recognizes
-10,793 question phrasings, including aliases for existing answers. Each curated
+The Help desk includes **10,003 distinct, source-backed answers**. It recognizes
+10,836 question phrasings, including aliases for existing answers. Each curated
 answer links to its source at a pinned Git revision. Try “What is WebAppX?” to see a **Docs FAQ** answer and
 its source before loading the model. Once loaded, select **Reply to answer**
 for a model follow-up in that answer's thread. Unmatched questions also use

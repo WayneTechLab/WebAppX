@@ -306,7 +306,7 @@ test('checked-in root and starter examples agree with the reviewed schema and ty
   const report = checkEnvironmentExamples(repository)
   assert.equal(report.ok, true, JSON.stringify(report.errors))
   assert.deepEqual(report.examples.map(entry => [entry.scope, entry.publicBrowserCount, entry.serverOnlyCount, entry.declarationCount, entry.optionalMarkerCount]), [
-    ['root', 20, 8, 16, 2],
+    ['root', 21, 8, 17, 2],
     ['starter', 14, 7, 10, 2],
   ])
 })

@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { ArrowUp, BookOpen, CornerUpLeft, Cpu, Trash2, X } from 'lucide-react'
 import type { User } from 'firebase/auth'
 import { createPilotWorker } from '@waynetechlab/webappxai'
 import { useFirebaseAuth } from '@/auth/useFirebaseAuth'
 import { auth } from '@/config/firebase'
-import { findHelpDeskAnswer } from '@/webappxai/faq'
+import { findHelpDeskAnswer, isIncompletePilotReply, suggestHelpDeskQuestions } from '@/webappxai/faq'
+import modelPin from '@/webappxai/model-pin.json'
+import researchPin from '@/webappxai/local-research-pin.json'
 import { AppLink } from '@/components/navigation/AppLink'
+import { HelpDeskAnswer } from './HelpDeskAnswer'
 
 type Message = { role: 'user' | 'assistant'; content: string; parent?: number; faq?: true; sources?: { path: string; url: string }[] }
 type QuickAnswer = { question: string; answer: string }
@@ -34,19 +38,25 @@ async function loadWasm(signal: AbortSignal) {
   return response.arrayBuffer()
 }
 
-function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLoad: boolean; quickAnswers: QuickAnswer[]; access: React.ReactNode }) {
+function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { user?: User; canLoad: boolean; localResearch: boolean; quickAnswers: QuickAnswer[]; access: React.ReactNode }) {
   const sessionRef = useRef<Session | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
   const [status, setStatus] = useState('')
   const [prompt, setPrompt] = useState('')
+  const [completionIndex, setCompletionIndex] = useState(0)
+  const [dismissedCompletion, setDismissedCompletion] = useState<string>()
   const [messages, setMessages] = useState<Message[]>([])
   const [partial, setPartial] = useState('')
   const [replyTo, setReplyTo] = useState<number>()
-  const pendingQuestion = useRef<number | undefined>(undefined)
+  const pendingQuestion = useRef<{ index: number; prompt: string } | undefined>(undefined)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const followLatest = useRef(true)
   const streaming = phase === 'generating' || phase === 'stopping'
+  const completions = useMemo(() => streaming || prompt === dismissedCompletion
+    ? [] : suggestHelpDeskQuestions(prompt), [dismissedCompletion, prompt, streaming])
+  const chosenCompletion = completionIndex % Math.max(completions.length, 1)
+  const completion = completions[chosenCompletion]
   const loaded = phase === 'ready' || streaming
 
   useEffect(() => () => release(sessionRef), [])
@@ -75,8 +85,20 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
     setStatus(notice)
   }
 
+  function resetModel(notice: string) {
+    release(sessionRef)
+    pendingQuestion.current = undefined
+    setPartial('')
+    setPhase('idle')
+    setStatus(notice)
+  }
+
   async function loadModel() {
     if (!canLoad || sessionRef.current || (user && auth?.currentUser?.uid !== user.uid)) return
+    if (!user && !navigator.onLine) {
+      setStatus('Reconnect to load the model. The FAQ is still available offline.')
+      return
+    }
     if (!window.isSecureContext || !window.crypto.subtle || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') {
       setStatus('This browser needs a secure connection, Web Workers and WebAssembly to run the pilot.')
       return
@@ -89,14 +111,16 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
       const { loadPilotAssets, loadGuestPilotAssets } = await import('@/webappxai/assets')
       if (!isCurrent(session)) return
       const [{ model, tokenizer }, wasm] = await Promise.all([
-        user ? loadPilotAssets(user, session.controller.signal) : loadGuestPilotAssets(session.controller.signal),
+        user ? loadPilotAssets(user, session.controller.signal) : loadGuestPilotAssets(session.controller.signal, localResearch),
         loadWasm(session.controller.signal),
       ])
       if (!isCurrent(session)) return
-      const worker = createPilotWorker()
+      const worker = localResearch
+        ? new Worker('/webappxai/research-worker.js', { type: 'module', name: 'WebAppXai local research' })
+        : createPilotWorker()
       session.worker = worker
       const failed = () => {
-        if (isCurrent(session)) unload('The local model stopped. Load it again or use the FAQ.')
+        if (isCurrent(session)) resetModel('The local model stopped. Select Load model to retry, or use the FAQ.')
       }
       worker.onerror = failed
       worker.onmessageerror = failed
@@ -110,20 +134,31 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
           case 'chunk':
             setPartial(data.text)
             break
-          case 'done':
-            if (data.text) setMessages(previous => [...previous, { role: 'assistant', content: data.text, parent: pendingQuestion.current }])
+          case 'done': {
+            const question = pendingQuestion.current
+            pendingQuestion.current = undefined
+            const answer = data.text.trim()
+            const incomplete = isIncompletePilotReply(answer, question?.prompt ?? '')
+            if (answer && !incomplete) setMessages(previous => [...previous, { role: 'assistant', content: answer, parent: question?.index }])
             setPartial('')
             setPhase('ready')
-            setStatus(data.stopped ? 'Reply stopped.' : data.text ? 'Reply complete.' : 'The pilot returned an empty reply.')
+            setStatus(data.stopped ? 'Reply stopped.' : answer && !incomplete ? 'Reply complete.'
+              : 'The local model did not finish an answer. Try rephrasing, ask a FAQ, or contact support.')
             break
+          }
           case 'error':
             failed()
             break
         }
       }
-      worker.postMessage({ type: 'load', model, tokenizer, wasm }, [model, wasm])
+      worker.postMessage({
+        type: 'load', model, tokenizer, wasm,
+        ...(localResearch ? { generationProfile: researchPin.generationProfile, attentionCache: researchPin.attentionCache } : {}),
+      }, [model, wasm])
     } catch {
-      if (isCurrent(session)) unload('Could not load the pilot. Check your connection and model access, then try again.')
+      if (isCurrent(session)) resetModel(navigator.onLine
+        ? 'Could not load the model. Select Load model to retry, or use the FAQ.'
+        : 'Reconnect to load the model. The FAQ is still available offline.')
     }
   }
 
@@ -148,11 +183,12 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
     const session = sessionRef.current
     const content = prompt.trim()
     if (!content || streaming) return
-    const answer = replyTo === undefined ? findHelpDeskAnswer(content) : undefined
+    const answer = findHelpDeskAnswer(content)
     if (answer) {
       followLatest.current = true
-      setMessages(previous => [...previous, { role: 'user', content },
+      setMessages(previous => [...previous, { role: 'user', content, parent: replyTo },
         { role: 'assistant', ...answer, faq: true, parent: previous.length }])
+      setReplyTo(undefined)
       setPrompt('')
       setStatus('FAQ answer.')
       return
@@ -161,15 +197,13 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
       setStatus('Load the local model to ask a follow-up or a question outside the FAQ.')
       return
     }
-    let parent = replyTo ?? messages.length - 1
-    while (parent >= 0 && messages[parent].role !== 'assistant') parent--
-    const question: Message = { role: 'user', content, parent: parent >= 0 ? parent : undefined }
+    const question: Message = { role: 'user', content, parent: replyTo }
     const context = [question]
     for (let index = question.parent; index !== undefined && context.length < 8; index = messages[index].parent) {
       context.unshift(messages[index])
     }
     const next = [...messages, question]
-    pendingQuestion.current = messages.length
+    pendingQuestion.current = { index: messages.length, prompt: content }
     setReplyTo(undefined)
     followLatest.current = true
     setMessages(next)
@@ -190,45 +224,51 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
 
   return (
     <>
-      <div className="flex flex-wrap gap-2" aria-label="Suggested FAQ questions">
-        {quickAnswers.map(({ question, answer }) => (
-          <button key={question} type="button" className={button} disabled={streaming} onClick={() => {
-            followLatest.current = true
-            setMessages(previous => [...previous, { role: 'user', content: question },
-              { role: 'assistant', content: answer, parent: previous.length, faq: true }])
-          }}>{question}</button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+          <Cpu className="h-4 w-4 shrink-0 text-neutral-600" aria-hidden="true" />
+          {phase === 'loading' ? 'Loading local model…' : loaded ? 'Local model ready' : 'Local model'}
+        </div>
+        {canLoad && !loaded && (phase === 'loading'
+          ? <button type="button" className={button} onClick={() => resetModel('Loading canceled.')}>Cancel load</button>
+          : <button type="button" className={primaryButton} disabled={phase === 'deleting'} onClick={loadModel}>Load model</button>)}
+        {!canLoad && access}
+        {loaded && <button type="button" className={secondaryButton} onClick={() => unload('Model unloaded. Conversation cleared.')}>Unload model</button>}
       </div>
-      {!canLoad && access}
-      {canLoad && !loaded && (
-        <>
-          <p className="text-xs leading-relaxed text-neutral-600">
-            First load uses 20.85 MB for the model, 0.27 MB for its tokenizer and about 15 MB for the browser runtime.
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {phase === 'loading'
-              ? <button type="button" className={button} onClick={() => unload('Loading canceled.')}>Cancel load</button>
-              : <button type="button" className={primaryButton} disabled={phase === 'deleting'} onClick={loadModel}>Load model</button>}
-            {user && phase !== 'loading' && <button type="button" className={secondaryButton} disabled={phase === 'deleting'} onClick={deleteModel}>Delete downloaded model</button>}
+      {!loaded && phase !== 'loading' && canLoad && (
+        <p className="px-1 text-xs text-neutral-600">About {localResearch ? '79' : '36'} MB to load. Keep Help open to chat offline.</p>
+      )}
+      {user && phase !== 'loading' && <button type="button" className={secondaryButton} disabled={phase === 'deleting'} onClick={deleteModel}>Delete downloaded model</button>}
+      {!messages.length && (
+        <div className="space-y-2 py-2">
+          <p className="flex items-center gap-2 text-sm font-semibold"><BookOpen className="h-4 w-4" aria-hidden="true" /> Try a FAQ</p>
+          <div className="flex flex-wrap gap-2" aria-label="Suggested FAQ questions">
+            {quickAnswers.map(({ question, answer }) => (
+              <button key={question} type="button" className={button} disabled={streaming} onClick={() => {
+                followLatest.current = true
+                setMessages(previous => [...previous, { role: 'user', content: question },
+                  { role: 'assistant', content: answer, parent: previous.length, faq: true }])
+              }}>{question}</button>
+            ))}
           </div>
-        </>
+        </div>
       )}
       {(messages.length > 0 || loaded) && (
-        <div role="log" aria-label="Local conversation" ref={logRef}
+        <div role="log" aria-label="Local conversation" tabIndex={0} ref={logRef}
           onScroll={({ currentTarget: log }) => {
             followLatest.current = log.scrollHeight - log.clientHeight - log.scrollTop < 12
           }}
-          className="max-h-52 space-y-2 overflow-y-auto break-words text-sm">
+          className="max-h-[min(22rem,38dvh)] space-y-3 overflow-y-auto overscroll-contain px-1 py-2 text-sm [overflow-wrap:anywhere]">
           {messages.map((message, index) => {
             const parent = message.parent === undefined ? undefined : messages[message.parent]
             const quoted = message.role === 'user' ? parent : undefined
             const nested = quoted || (parent?.role === 'user' && parent.parent !== undefined)
             return (
-              <div key={index} className={nested ? 'ml-3 border-l-2 border-neutral-300 pl-2' : ''}>
-                {quoted && <span className="block text-xs text-neutral-600">Reply to · {quoted.content.slice(0, 80)}</span>}
-                <p className="whitespace-pre-wrap">
-                  <strong>{message.role === 'user' ? 'You' : message.sources ? 'Docs FAQ' : message.faq ? 'Approved FAQ' : 'WebAppXai'}</strong>{' · '}{message.content}
-                </p>
+              <article key={index} className={`max-w-full rounded-xl px-3 py-2 ${message.role === 'user' ? 'ml-auto w-fit bg-neutral-900 text-white' : 'border border-neutral-200 bg-neutral-50 text-neutral-900'} ${nested ? 'border-l-2 border-l-blue-400' : ''}`}>
+                {quoted && <span className="mb-1 block text-xs text-neutral-200">Reply to · {quoted.content.slice(0, 80)}</span>}
+                <p className="mb-1 text-xs font-semibold">{message.role === 'user' ? 'You' : message.sources ? 'Docs FAQ' : message.faq ? 'Approved FAQ' : 'WebAppXai · Research pilot'}</p>
+                {message.role === 'assistant' ? <HelpDeskAnswer text={message.content} />
+                  : <p className="whitespace-pre-wrap leading-relaxed">{message.content}</p>}
                 {message.sources?.map(source => (
                   <a key={source.path} href={source.url} target="_blank" rel="noreferrer"
                     className="block text-xs underline">Source · {source.path}</a>
@@ -237,45 +277,81 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
                   <button type="button" disabled={streaming} className={secondaryButton} onClick={() => {
                     setReplyTo(index)
                     inputRef.current?.focus({ preventScroll: true })
-                  }}>Reply to answer</button>
+                  }}><CornerUpLeft className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />Reply to answer</button>
                 )}
-              </div>
+              </article>
             )
           })}
           {partial && <p aria-hidden="true" className="whitespace-pre-wrap"><strong>WebAppXai</strong>{' · '}{partial}</p>}
         </div>
       )}
-      <form onSubmit={send} className="space-y-2">
-            {replyTo !== undefined && (
-              <div className="flex items-center gap-2 text-xs">
-                <span className="min-w-0 truncate">Replying to {messages[replyTo].content}</span>
-                <button type="button" className={secondaryButton} onClick={() => setReplyTo(undefined)}>Cancel reply</button>
-              </div>
-            )}
-            <label className="block text-sm font-medium" htmlFor="wtl-pilot-prompt">Message</label>
-            <textarea
-              ref={inputRef}
-              id="wtl-pilot-prompt"
-              rows={2}
-              maxLength={2000}
-              autoComplete="off"
-              spellCheck={false}
-              value={prompt}
-              onChange={event => setPrompt(event.target.value)}
-              className="block w-full resize-y rounded-lg border border-neutral-300 bg-white p-2 text-base focus-visible:outline-2"
-            />
-            <div className="flex flex-wrap items-center gap-2">
-              <button type="submit" disabled={streaming || !prompt.trim()} className={primaryButton}>Send locally</button>
-              {streaming && <button type="button" className={button} disabled={phase === 'stopping'} onClick={stop}>Stop</button>}
-              <button type="button" className={secondaryButton} disabled={streaming || (!prompt && !messages.length)} onClick={clearChat}>Clear chat</button>
-            </div>
-          </form>
-      {loaded && (
-          <div className="flex flex-wrap gap-x-3">
-            <button type="button" className={secondaryButton} onClick={() => unload('Model unloaded. Conversation cleared.')}>Unload model</button>
-            {user && <button type="button" className={secondaryButton} onClick={deleteModel}>Delete downloaded model</button>}
+      <form onSubmit={send} className="space-y-2 rounded-xl border border-neutral-300 bg-white p-2 focus-within:border-neutral-500">
+        {replyTo !== undefined && (
+          <div className="flex items-center gap-2 rounded-lg bg-blue-50 px-2 text-xs text-blue-950">
+            <span className="min-w-0 truncate">Replying to {messages[replyTo].content}</span>
+            <button type="button" className={secondaryButton} onClick={() => { setReplyTo(undefined); inputRef.current?.focus() }} aria-label="Cancel reply"><X className="h-4 w-4" aria-hidden="true" /></button>
           </div>
-      )}
+        )}
+        <label className="sr-only" htmlFor="wtl-pilot-prompt">Message</label>
+        <textarea
+          ref={inputRef}
+          id="wtl-pilot-prompt"
+          rows={2}
+          placeholder={replyTo !== undefined ? 'Ask a follow-up…' : 'Ask a question…'}
+          aria-describedby={completion ? 'wtl-pilot-completion-hint' : undefined}
+          onKeyDown={event => {
+            if (event.nativeEvent.isComposing) return
+            if (event.key === 'Escape' && completion) {
+              event.preventDefault()
+              event.stopPropagation()
+              setDismissedCompletion(prompt)
+              return
+            }
+            if (completion && completions.length > 1 && (event.key === 'ArrowDown' || event.key === 'ArrowUp') &&
+                event.currentTarget.selectionStart === prompt.length && event.currentTarget.selectionEnd === prompt.length) {
+              event.preventDefault()
+              setCompletionIndex((chosenCompletion + (event.key === 'ArrowDown' ? 1 : completions.length - 1)) % completions.length)
+              return
+            }
+            if (event.key === 'Tab' && !event.shiftKey && completion &&
+                event.currentTarget.selectionStart === prompt.length && event.currentTarget.selectionEnd === prompt.length) {
+              event.preventDefault()
+              setPrompt(completion)
+              return
+            }
+            if (event.key === 'Enter' && !event.shiftKey) {
+              event.preventDefault()
+              if (!streaming && prompt.trim()) event.currentTarget.form?.requestSubmit()
+            }
+          }}
+          maxLength={2000}
+          autoComplete="off"
+          spellCheck={false}
+          value={prompt}
+          onChange={event => { setDismissedCompletion(undefined); setCompletionIndex(0); setPrompt(event.target.value) }}
+          className="block max-h-32 w-full resize-y rounded-md bg-white p-2 text-base focus-visible:outline-2"
+        />
+        {completion && (
+          <div className="rounded-lg bg-neutral-50 p-1">
+            <span id="wtl-pilot-completion-hint" className="sr-only">
+              Suggested question: {completion}. Tab to complete. Use Up and Down to choose another suggestion.
+            </span>
+            {completions.map((suggestion, index) => (
+              <button key={suggestion} type="button" aria-current={index === chosenCompletion ? 'true' : undefined}
+                className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-neutral-200 ${index === chosenCompletion ? 'bg-neutral-200 text-neutral-950' : 'text-neutral-700'}`}
+                onClick={() => { setPrompt(suggestion); inputRef.current?.focus() }}>
+                <span>{suggestion}</span>
+                {index === chosenCompletion && <kbd className="hidden shrink-0 rounded border border-neutral-300 bg-white px-1.5 py-0.5 text-xs sm:inline">Tab</kbd>}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="submit" disabled={streaming || !prompt.trim()} className={primaryButton}><ArrowUp className="mr-1 h-4 w-4" aria-hidden="true" />Send locally</button>
+          {streaming && <button type="button" className={button} disabled={phase === 'stopping'} onClick={stop}>Stop</button>}
+          <button type="button" className={secondaryButton} disabled={streaming || (!prompt && !messages.length)} onClick={clearChat}><Trash2 className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />Clear chat</button>
+        </div>
+      </form>
       <p role="status" className="text-xs font-medium text-neutral-700 empty:hidden">{status}</p>
     </>
   )
@@ -283,18 +359,25 @@ function PilotChat({ user, canLoad, quickAnswers, access }: { user?: User; canLo
 
 export function WebAppXaiPanel({ closeHelp, quickAnswers }: { closeHelp: () => void; quickAnswers: QuickAnswer[] }) {
   const { user, loading } = useFirebaseAuth()
-  const guest = (!user || user.isAnonymous) && import.meta.env.DEV && import.meta.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
+  const local = import.meta.env.DEV && import.meta.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
     window.location.hostname === '127.0.0.1'
+  const localResearch = local && import.meta.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'true'
+  const guest = localResearch || (local && (!user || user.isAnonymous))
   return (
-    <section aria-label="WebAppXai" className="mt-3 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-neutral-950">
-      <div className="flex flex-wrap items-baseline gap-x-2">
-        <h3 className="font-semibold">WebAppXai</h3>
-        <span className="text-xs font-semibold text-neutral-600">Research pilot</span>
+    <section aria-label="WebAppXai" className="mt-3 space-y-2 text-neutral-950">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
+        <h3 className="text-sm font-semibold">WebAppXai <span className="ml-1 text-xs font-medium text-neutral-600">Research pilot</span></h3>
+        {guest && <span className="text-xs text-neutral-600">Runs on this device · 0 saved conversation records</span>}
       </div>
-      <p className="text-sm text-neutral-700">This pilot answered 3 of 32 Help desk questions correctly. Use the curated FAQ or contact support for guidance.</p>
-      {guest && <p className="text-xs text-neutral-600">Runs on this device · 0 saved conversation records</p>}
-      <PilotChat key={user?.uid ?? 'guest'} user={user && !user.isAnonymous ? user : undefined}
-        canLoad={guest || Boolean(user && !user.isAnonymous)} quickAnswers={quickAnswers}
+      <details className="px-1 text-xs leading-relaxed text-neutral-600">
+        <summary className="cursor-pointer">Model and privacy</summary>
+        <p className="mt-1">{localResearch
+          ? 'Local story checkpoint (' + researchPin.revision.slice(0, 7) + '). Tested on a short story and a follow-up. Other prompts are experimental.'
+          : 'Model: ' + modelPin.pilot + '. It answered 3 of 32 Help Desk questions correctly.'} Closing Help clears the conversation.</p>
+      </details>
+      <PilotChat key={user?.uid ?? 'guest'} user={!localResearch && user && !user.isAnonymous ? user : undefined} localResearch={localResearch}
+        canLoad={guest || Boolean(user && !user.isAnonymous)}
+        quickAnswers={quickAnswers}
         access={loading ? <p role="status" className="text-sm">Checking sign-in…</p>
           : <AppLink to="/login" onClick={closeHelp} className={button}>Sign in to load model</AppLink>} />
 

@@ -52,7 +52,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
   return (
     <div
       ref={panelRef}
-      className="group fixed bottom-3 left-3 z-40 sm:bottom-4 sm:left-4"
+      className="fixed bottom-3 left-3 z-40 sm:bottom-4 sm:left-4"
       data-wtl-control="help-desk"
       {...(import.meta.env.DEV
         ? {
@@ -66,7 +66,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
         <section
           id="wtl-help-desk-panel"
           aria-label="Self-service help desk"
-          className="mb-2 max-h-[calc(100dvh-5rem)] w-[min(25rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl"
+          className="mb-2 max-h-[calc(100dvh-5rem)] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-neutral-200 bg-white p-3 shadow-2xl sm:p-4"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
@@ -75,7 +75,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
               </span>
               <div>
                 <h2 className="font-bold text-neutral-950">Help desk</h2>
-                <p className="mt-0.5 text-sm text-neutral-600">Self-service help for this site.</p>
+                <p className="mt-0.5 text-sm text-neutral-600">Search the docs or chat on this device.</p>
               </div>
             </div>
             <button
@@ -91,11 +91,11 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
 
           <WebAppXaiPanel quickAnswers={quickAnswers} closeHelp={() => setOpen(false)} />
 
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-3">
+          <div className="mt-2 flex items-center border-t border-neutral-200 pt-1">
             <AppLink
               to="/contact"
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-md bg-neutral-950 px-3 text-sm font-semibold text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+              className="inline-flex min-h-10 items-center gap-2 rounded-md px-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
             >
               Contact support <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </AppLink>
@@ -110,12 +110,10 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
         aria-expanded={open}
         aria-label={open ? 'Close help desk' : 'Open help desk'}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex min-h-11 items-center justify-center gap-0 overflow-hidden rounded-full bg-neutral-950 px-3 text-sm font-semibold text-white shadow-lg transition hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 group-hover:gap-2 group-focus-within:gap-2"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neutral-950 px-3 text-sm font-semibold text-white shadow-lg transition hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
       >
         <CircleHelp className="h-5 w-5" aria-hidden="true" />
-        <span className={`max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:max-w-12 group-hover:opacity-100 group-focus-within:max-w-12 group-focus-within:opacity-100 ${open ? 'max-w-12 opacity-100' : ''}`}>
-          Help
-        </span>
+        <span>Help</span>
       </button>
     </div>
   )
