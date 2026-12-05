@@ -103,7 +103,8 @@ export function webappxaiModelPlugin() {
       const served = [config.root, ...config.server.fs.allow]
       if (config.publicDir) served.push(config.publicDir)
       const read = createLocalReader(settings.WEBAPPXAI_MODEL_DIR, served, settings.WEBAPPXAI_PREVIOUS_MODEL_DIR)
-      const localResearch = config.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'true'
+      const signedInResearch = config.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'signed-in'
+      const localResearch = config.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'true' || signedInResearch
       const prefix = '/api/webappxai/' + research.revision + '/'
       server.middlewares.use(async (request, response, next) => {
         const worker = request.url === '/webappxai/research-worker.js'
@@ -119,13 +120,20 @@ export function webappxaiModelPlugin() {
           const asset = Object.hasOwn(research.assets, name) ? research.assets[name] : null
           const allowed = localResearch && local && (worker
             ? request.headers['sec-fetch-dest'] === 'worker'
-            : guest && name !== 'research-worker.js')
+            : (signedInResearch || guest) && name !== 'research-worker.js')
           response.setHeader('Cache-Control', 'no-store')
           if (!allowed || !asset || request.method !== 'GET') {
             response.statusCode = 404
             return response.end()
           }
           try {
+            if (signedInResearch && !worker) {
+              const token = /^Bearer ([A-Za-z0-9._-]{1,8192})$/.exec(request.headers.authorization ?? '')?.[1]
+              if (!token || !(await authorize(token))) {
+                response.statusCode = 401
+                return response.end()
+              }
+            }
             const bytes = await readPrivateAsset(settings.WEBAPPXAI_RESEARCH_DIR, served, name, asset)
             if (createHash('sha256').update(bytes).digest('hex') !== asset.sha256) throw new Error('Wrong asset hash')
             if (worker) response.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'; worker-src 'none'")

@@ -99,6 +99,23 @@ export async function loadGuestPilotAssets(signal: AbortSignal, localResearch = 
   return { model, tokenizer }
 }
 
+export async function loadSignedInResearchAssets(user: User, signal: AbortSignal) {
+  const checkSession = () => {
+    signal.throwIfAborted()
+    if (auth?.currentUser !== user || user.isAnonymous || user.tenantId) {
+      throw new Error('Sign in again to load WebAppXai.')
+    }
+  }
+  checkSession()
+  const token = await user.getIdToken()
+  checkSession()
+  const model = await download('model.onnx', token, signal, researchPin)
+  checkSession()
+  const tokenizer = parseTokenizer(await download('tokenizer.json', token, signal, researchPin))
+  checkSession()
+  return { model, tokenizer }
+}
+
 export async function loadPilotAssets(user: User, signal: AbortSignal): Promise<{ model: ArrayBuffer; tokenizer: unknown }> {
   const generation = deleteGeneration
   function checkSession() {

@@ -40,6 +40,29 @@ keep Help open and set the browser offline. Ask **Write a short story about
 Jack the cat finding a bell.** Then select **Reply to answer** and ask **Where
 exactly did Jack find the bell?** Closing Help clears the in-memory conversation.
 
+### Require Firebase emulator sign-in locally
+
+After downloading the same pinned private files above, start a managed Vite and
+Firebase emulator session. Use the printed loopback app URL and Auth port.
+
+```sh
+VITE_FIREBASE_PROJECT_ID=demo-systemx VITE_WEBAPPXAI_LOCAL_RESEARCH=signed-in \
+  WEBAPPXAI_RESEARCH_DIR="$HOME/.local/share/webappxai/068509b" \
+  npm run dev:systemx
+```
+
+Open **Login** and choose **Create local account** for an emulator-only
+email/password account, or sign in with an existing local test account. Open
+**Help → Load model**. Once **Local model ready** appears, set Chrome offline
+without refreshing, then try the story and **Reply to answer** prompts above.
+
+Signed-in Chrome verification reproduced **40/40 original cases and 13/13
+fresh cases**, including both threaded follow-ups, with **zero network
+requests during offline inference**. The private model asset endpoint rejected
+a signed-out request with HTTP 401. The server and browser verify the pinned
+asset bytes. The model download stays in memory for this local research mode,
+and closing Help clears the chat.
+
 In Chromium, the guest pilot answered the smoke question with the browser
 offline and made **zero network requests** during generation. The storage check
 found **zero saved chat records**. IndexedDB, local storage, and session storage

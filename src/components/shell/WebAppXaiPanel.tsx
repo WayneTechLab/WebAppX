@@ -108,10 +108,12 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
     setPhase('loading')
     setStatus('Loading and verifying the model…')
     try {
-      const { loadPilotAssets, loadGuestPilotAssets } = await import('@/webappxai/assets')
+      const { loadPilotAssets, loadGuestPilotAssets, loadSignedInResearchAssets } = await import('@/webappxai/assets')
       if (!isCurrent(session)) return
       const [{ model, tokenizer }, wasm] = await Promise.all([
-        user ? loadPilotAssets(user, session.controller.signal) : loadGuestPilotAssets(session.controller.signal, localResearch),
+        user
+          ? (localResearch ? loadSignedInResearchAssets : loadPilotAssets)(user, session.controller.signal)
+          : loadGuestPilotAssets(session.controller.signal, localResearch),
         loadWasm(session.controller.signal),
       ])
       if (!isCurrent(session)) return
@@ -361,8 +363,9 @@ export function WebAppXaiPanel({ closeHelp, quickAnswers }: { closeHelp: () => v
   const { user, loading } = useFirebaseAuth()
   const local = import.meta.env.DEV && import.meta.env.VITE_SYSTEMX_LOCAL_SESSION === 'true' &&
     window.location.hostname === '127.0.0.1'
-  const localResearch = local && import.meta.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'true'
-  const guest = localResearch || (local && (!user || user.isAnonymous))
+  const signedInResearch = local && import.meta.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'signed-in'
+  const localResearch = signedInResearch || (local && import.meta.env.VITE_WEBAPPXAI_LOCAL_RESEARCH === 'true')
+  const guest = !signedInResearch && (localResearch || (local && (!user || user.isAnonymous)))
   return (
     <section aria-label="WebAppXai" className="mt-3 space-y-2 text-neutral-950">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
@@ -375,7 +378,7 @@ export function WebAppXaiPanel({ closeHelp, quickAnswers }: { closeHelp: () => v
           ? 'Local checkpoint (' + researchPin.revision.slice(0, 7) + '). Passed the 40-case and 13-case offline Chrome suites, including both threaded follow-ups.'
           : 'Model: ' + modelPin.pilot + '. It answered 3 of 32 Help Desk questions correctly.'} Closing Help clears the conversation.</p>
       </details>
-      <PilotChat key={user?.uid ?? 'guest'} user={!localResearch && user && !user.isAnonymous ? user : undefined} localResearch={localResearch}
+      <PilotChat key={user?.uid ?? 'guest'} user={(!localResearch || signedInResearch) && user && !user.isAnonymous ? user : undefined} localResearch={localResearch}
         canLoad={guest || Boolean(user && !user.isAnonymous)}
         quickAnswers={quickAnswers}
         access={loading ? <p role="status" className="text-sm">Checking sign-in…</p>
