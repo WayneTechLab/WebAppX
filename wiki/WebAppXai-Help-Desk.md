@@ -14,6 +14,107 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
+## Local commands without a model
+
+Open **Help** while connected. When **Dictionary ready** appears, you can
+take that tab offline. Guests can use all 20 commands without signing in or
+loading weights. Keep the tab open. A fresh page load may need a connection.
+
+Choose **Commands** or type `##`. Use the arrow keys and **Tab** to insert
+an editable example. Press **Enter** to send. For separate answers, put up
+to four commands on separate lines with **Shift+Enter**. To continue just
+one answer, select **Reply to answer** under it. A second reply to the
+same answer starts a separate branch.
+
+### Dictionary, thesaurus and conversions
+
+1. Ask `Define durable` or `##define durable`. Each entry shows up to four
+   senses. If there is no entry, try a base form or a different spelling.
+2. Select **Reply to answer** and send `##synonym`. Look for *long-lasting*
+   and *long-wearing* next to their respective meanings. Reply again with
+   `What does that mean?` to see the word's definitions.
+3. Send `##convert 10 km to mi`. Reply with `##convert to m` for 10,000
+   metres. The conversion reuses the unrounded quantity. Choose compatible
+   units of length, mass, volume, duration, speed or temperature.
+
+The 4.6 MB dictionary contains **127,311 normalized words and phrases**
+and **107,519 senses**. WebAppX adapts definitions and synonym groups from
+[Open English Wordnet 2025](https://en-word.net/) by the Open English
+Wordnet Community, derived from Princeton WordNet, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The dictionary is separate from the curated Help Desk answer count.
+
+### Work with text
+
+| Send | What to check |
+| --- | --- |
+| `##compare Basic plan 10 seats vs Pro plan 25 seats` | Read the side-by-side details, unique words and shared terms. |
+| `##extract Ana Reyes leads the review on Friday. Ben owns 12 tickets.` | Check the names, time and count against the original statements. |
+| Reply with `##summarize` | See up to two selected sentences from the notes. |
+| Reply to the summary with `##report` | Confirm that the report uses the original text, including facts omitted from the summary. |
+| `##classify I was charged twice for my subscription.` | See **Billing** and matching keywords. Ties show possible categories. |
+
+These commands use text patterns and the words you supplied. Review the
+result before using it. You can give any of them fresh text in a new message.
+
+### Keep a note for this chat
+
+1. Send `##remember launch = Friday`. Review the proposed note and select
+   **Approve for this chat**. Canceling leaves the notebook unchanged.
+2. Send `##recall launch`. Reply with `##correct Monday`. Check the old
+   and new values and approve the change.
+3. Send `##verify launch = Monday`. The check compares text after collapsing
+   whitespace. It can also compare an exact FAQ question and answer against
+   the cited catalog. It cannot independently establish a claim's truth.
+4. Send `##learn Where is the review? | Room 8`. Approve it, then ask
+   `Where is the review?`. This adds a question and answer to this chat.
+   The model stays unchanged. Built-in questions and commands take priority.
+
+Use `##recall` outside a thread to list the approved keys. The limit is
+50 notes and examples combined. **Clear chat**, closing Help or changing
+accounts discards the in-memory notebook. No chat history is saved.
+
+### Check a setting or run several steps
+
+- Send `##observe ###viewport ###network`. Review the fields and select
+  **Allow once** or **Cancel**. Other available fields are `###theme`,
+  `###motion` (reduced motion preference) and `###language`. No sensor
+  access, microphone, camera or device control is involved.
+- Send `##plan ##define durable >> ##synonym` and select **Run plan**.
+  The second step gets the word from the first. You can also try
+  `##plan ##extract Ben owns 12 tickets. >> ##report`. A plan accepts
+  two to four read-only steps. It stops for missing inputs and rejects
+  notebook edits, device observations and nested plans.
+
+### Original five commands
+
+| Command | Example |
+| --- | --- |
+| `##faq` | `##faq ###lan ###add ###page` returns the source-linked guide. |
+| `##calc` | Send `##calc 47 - 13`, reply with `Explain that`, then `Now add 6` for 40. |
+| `##brief` | Send `##brief ###vision Duplicate route`, then reply with `##brief ###control Add local page`. |
+| `##status` | `##status ###page ###network ###model` shows the current page, browser connectivity indicator and model state. |
+| `##help` | Show local command examples. |
+
+### Offline Chrome verification
+
+With Vite running, substitute its loopback URL in
+`node integrations/webappxai/benchmark/router.mjs http://127.0.0.1:55763`.
+Chrome 159 exercised all 15 additions at 390 × 650, including approval,
+cancellation, independent branches, clearing and reopening. The guest run
+made zero model downloads and zero offline requests. Local and session
+storage and the list of IndexedDB databases stayed unchanged.
+
+If **Dictionary unavailable** appears, reconnect with Help open. In the
+recovery test, FAQ and math still worked during a failed download. The
+dictionary retried on reconnect and worked offline after reopening Help.
+
+With the signed-in checkpoint below, all 20 local commands made zero
+generation calls. The separate regression replay matched 40/40 original
+and 13/13 fresh reference replies, plus both story and schedule follow-ups.
+There were no offline network requests. These checks cover the fixed
+prompts and selected interactions. They do not measure general accuracy.
+
 ## Chat locally
 
 The local research checkpoint at `068509b57631f9cb3090d10550da8995e782d9c9`

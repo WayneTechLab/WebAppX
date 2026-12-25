@@ -52,7 +52,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
   return (
     <div
       ref={panelRef}
-      className="fixed bottom-3 left-3 z-40 sm:bottom-4 sm:left-4"
+      className={`fixed bottom-3 left-3 sm:bottom-4 sm:left-4 ${open ? 'z-[73]' : 'z-40'}`}
       data-wtl-control="help-desk"
       {...(import.meta.env.DEV
         ? {
@@ -75,7 +75,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
               </span>
               <div>
                 <h2 className="font-bold text-neutral-950">Help desk</h2>
-                <p className="mt-0.5 text-sm text-neutral-600">Search the docs or chat on this device.</p>
+                <p className="mt-0.5 hidden text-sm text-neutral-600 sm:block">Search the docs or chat on this device.</p>
               </div>
             </div>
             <button

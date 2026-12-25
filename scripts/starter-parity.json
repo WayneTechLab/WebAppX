@@ -126,7 +126,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root documents the complete template, native portals, source policy and host swarm operations; the starter retains its standalone scaffold introduction.",
-      "rootSha256": "716ecd9054b82bcd7e720038806fad297466173b89f428c0f5bb3f735bf521f8",
+      "rootSha256": "ece500a2ca4c83433c3f910887964ce82268f1ed96aa77cfce775c1e30d4b46d",
       "starterSha256": "baf20c16fecb6fd11e47a5d60a2d5f70b208f21db55e06ae8d9415e721ca5c21"
     },
     {

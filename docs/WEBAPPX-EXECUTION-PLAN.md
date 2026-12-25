@@ -202,10 +202,12 @@ Implementation stages:
 - **Extensions:** optional provider adapters, locales, integrations and platform
   rehearsals, each with its own exact acceptance and activation boundary.
 
-## WebAppXai Help Desk answer catalog
+## WebAppXai Help Desk
 
-See the [Help Desk execution checkpoint](WEBAPPXAI-HELP-DESK-EXECUTION.md)
-for the 10,000-answer goal, current count, and offline verification.
+- [x] Catalog goal met with 10,003 distinct answers and 10,836 phrasings.
+- [x] Add 15 local operations to the original five, starting with the dictionary and thesaurus.
+- [x] Verify offline routing and threaded replies in Chrome, including the signed-in model replay.
+See the [execution checkpoint](WEBAPPXAI-HELP-DESK-EXECUTION.md) for scope and results.
 
 ## Next dependency-ready local candidates
 

@@ -1,6 +1,126 @@
 # WebAppXai Help Desk execution checkpoint
 
-**Current checkpoint** — 10,000 distinct answers in the working catalog. The 10,793 recognized question phrasings include aliases.
+## Goal and acceptance
+
+Extend the five local Help Desk commands to **20** while preserving the
+10,003 source-backed answers, the private model pin and the public template.
+All **15 of 15** additional operations passed the offline interaction check.
+
+- [x] Start with `##define` and `##synonym`. Preserve separate senses and
+  carry the selected word through replies.
+- [x] Add `##compare`, `##extract`, `##summarize`, `##report` and `##classify`.
+  Pass the original input between related text operations.
+- [x] Convert 28 supported units across six dimensions with `##convert`.
+  Reuse the original amount when changing the destination unit.
+- [x] Support `##remember`, `##recall`, `##correct`, `##verify` and `##learn`.
+  Preview changes, reject stale approvals and discard the notebook with
+  the chat. Compare text against a cited FAQ or approved entry.
+- [x] Ask for one-time approval with `##observe`. Preview two to four
+  read-only steps with `##plan`. Reject nested plans and side effects.
+- [x] Exercise guest commands and selected branches offline in Chrome.
+  Replay the signed-in reference replies with the existing private checkpoint.
+
+The [command guide](../wiki/WebAppXai-Help-Desk.md) has examples for every
+operation. The local notebook holds at most 50 approved notes and examples.
+`##learn` adds an exact question and answer for this chat only. It never
+trains or publishes a model. `##verify` compares text, and text analysis
+uses local heuristics. Review the source before relying on a result.
+
+### Rebuild the English reference data
+
+The first Help open loads the same-origin dictionary once for the document.
+Wait for **Dictionary ready** before going offline. The English data is
+independent of the private checkpoint and does not increase the FAQ count.
+The [notice](../public/wordnet-notice.txt) accompanies the public build.
+
+Download the [Open English Wordnet 2025 JSON archive](https://en-word.net/downloads/english-wordnet-2025-json.zip)
+outside the checkout. Run `python3 integrations/webappxai/build-lexicon.py /path/to/english-wordnet-2025-json.zip`.
+The [builder](../integrations/webappxai/build-lexicon.py) checks the archive
+digest before indexing 127,311 normalized words and phrases against 107,519
+senses. The 4,597,426-byte compressed asset includes source and adaptation
+credits. Repeat the tests below after regenerating it.
+
+## Local routing in the Help Desk
+
+Open **Help → Commands** or type `##`. Choose an example with the arrow
+keys and Tab, edit it and press Enter. To send a batch, use Shift+Enter
+between commands. Each of up to four commands gets its own reply.
+
+| Try this | What the Help Desk does |
+| --- | --- |
+| `How can I create a new page in .SYSTEMX?` | Returns the reviewed LAN instructions and their source links. |
+| `##faq ###lan ###add ###page` | Uses a reviewed short keyword set for the same instructions. |
+| `##faq payroll-period-length` or `###length ###payroll ###period` | Uses an exact topic ID or all its words in any order. If two IDs share a set of words, choose the exact ID from the reply. |
+| `##status ###page ###network ###model` | Reads the public page or section, browser connectivity indicator and current model state. It does not probe an external service. |
+| `##calc 47 - 13` | Returns the complete calculation. Use two integers of up to 18 digits each with `+`, `-` or `*`. |
+| `##brief ###vision Duplicate route ###sound Click` | Starts a local brief with the observations you supply. |
+| `##help` | Shows the examples and available fields. |
+
+Select **Reply to answer** on the calculation and ask *Explain the result
+in a sentence.* Reply to the explanation with *Now add 6* to get 40.
+These follow-ups use the selected calculation's operands and result.
+
+Select **Reply to answer** on the brief and send `##brief ###control Add local page`.
+Now the action and the message together identify a documented issue. The
+reply includes the matching FAQ guidance and source. Reply to the first
+brief again to try a different action without changing either prior reply.
+
+Briefs support `###vision`, `###sound`, `###motion`, `###feeling`, `###control`
+and `###data`. Each field accepts up to 240 characters. These are manual
+observations. No camera, microphone, emotion detection or device control
+is enabled. A brief can reuse the selected parent brief's fields and take a
+fresh reading of the app status. Clear chat or close Help to discard them.
+No conversations are saved for training.
+
+The [router](../src/webappxai/router.ts) checks the [FAQ index](../src/webappxai/faq.ts)
+first. It then handles explicit commands, reviewed shortcuts and simple
+calculations locally. Unknown commands request clarification. Other prose
+continues to the existing on-device model when loaded. A model follow-up
+sees at most eight turns from the selected branch, including only the
+selected command from a batch. A new story request following a calculation
+starts with fresh context unless it refers back to the math. Neither the
+model pin nor its weights change.
+
+The catalog contains **10,003 distinct answers** with **10,836 phrasings**.
+The router tests in `npm run webappxai:test` check every phrasing, ID and
+unordered topic signature. With Vite running locally, run
+`node integrations/webappxai/benchmark/router.mjs http://127.0.0.1:55763`
+using the actual local port. This Chrome check opens Help, goes offline
+without a model, and tests completion, citations, batches, branch edits,
+clearing and the fallback prompt. The signed-in research checkpoint has
+a separate offline regression suite.
+
+### Local verification
+
+Chrome 159 at 390 × 650 passed the offline command check against both
+Vite development mode and the public build preview. It exercised all
+15 additions, including dictionary follow-ups, a report made from the
+source behind a summary, a corrected note, a canceled note, a one-time
+observation and a two-step plan. It requested no model assets, made no
+offline network requests and left local storage, session storage and the
+IndexedDB database list unchanged. All 639 distinct catalog revision and
+path pairs resolved to Git files. When the dictionary request failed,
+the FAQ and calculator still worked. Reconnecting loaded the raw gzip data
+and the dictionary worked offline again, including after reopening Help.
+
+The local Firebase Auth emulator rejected signed-out access to the private
+weights. With checkpoint `068509b57631f9cb3090d10550da8995e782d9c9` loaded
+after sign-in, all 20 local commands triggered zero model calls.
+The regression replay included 35 model generation calls and matched
+40/40 original replies, 13/13 fresh replies and both follow-ups, including
+the bakery porch in Jack's story and the updated Heron and Lumen collection
+times. Chrome made no offline requests. The temporary test account was
+deleted. These are regression results for fixed inputs.
+
+In a separate signed-in check, a batch containing device status,
+`##calc 3 + 4` and a brief produced three replies without a generation
+request. Asking for an explanation returned “Adding 3 and 4 gives 7.”
+Starting a new Jack story from that calculation reproduced the reviewed
+story and the answer about the bakery porch.
+
+## Earlier catalog milestone
+
+At 10,000 distinct answers the catalog recognized 10,793 question phrasings including aliases.
 The lexical training corpus is outside this Help Desk count. The final batch covers portal persistence, integration defaults, and Firebase runtime configuration.
 The catalog test in `npm run webappxai:test` resolved all 10,793 phrasings to
 their expected answers and revision-pinned source URLs. Regression assertions
@@ -14,6 +134,8 @@ the transcript. Signed-in tests verified worker and asset digests, local
 generation, cache reuse, cross-tab sign-out, and account isolation. The test
 deleted its temporary emulator users.
 
+### Catalog maintenance
+
 1. Expand the [Help Desk catalog](../src/webappxai/helpdesk-faq.json) in batches
    from supported workflows, operator guides, and exercised application
    behavior. Prioritize common user tasks and failures. Link each answer to its
@@ -22,7 +144,7 @@ deleted its temporary emulator users.
    as aliases. Compare new entries with the existing catalog for semantic
    duplicates, and verify source paths and normalized question uniqueness.
    Update this checkpoint with each verified count.
-3. At 10,000 answers, run the browser check on the finished catalog. Verify
+3. Run the browser check on each release candidate. Verify
    exact FAQ lookup with the model unloaded, a pinned source link, and a
    threaded local model follow-up. Check network requests and saved guest
    conversation records with Chromium offline.

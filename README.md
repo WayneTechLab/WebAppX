@@ -1869,6 +1869,39 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
+### Use the 20 local commands
+
+Open **Help → Commands** or type `##`. Pick an example with **↑/↓** and
+**Tab**, then press **Enter**. No account or model download is needed.
+Open Help while connected and wait for **Dictionary ready** before going
+offline in the same tab. The first open loads about 4.6 MB of English data.
+
+| Try this | Select **Reply to answer** and send |
+| --- | --- |
+| `##define durable` | `##synonym` for alternatives grouped by meaning |
+| `##extract Ana Reyes leads the review on Friday. Ben owns 12 tickets.` | `##summarize` and then `##report` to reuse the original notes |
+| `##convert 10 km to mi` | `##convert to m` for 10,000 metres |
+| `##remember launch = Friday` and approve | `##correct Monday`, approve again, then `##verify Monday` |
+
+The 15 additions also include `##compare`, `##classify`, `##recall`,
+`##learn`, `##observe` and `##plan`. Try `##plan ##define durable >> ##synonym`
+and review the steps before choosing **Run plan**. Use **Shift+Enter** for
+up to four independent commands. The original `##faq`, `##calc`, `##status`,
+`##brief` and `##help` remain available.
+
+Approved notes and examples last for this chat only. **Clear chat** or
+closing Help removes them. `##learn` leaves model weights unchanged.
+`##observe` asks before reading selected browser settings. The dictionary
+uses normalized entries from [Open English Wordnet 2025](https://en-word.net/)
+by the Open English Wordnet Community, derived from Princeton WordNet
+([CC BY 4.0 and notices](public/wordnet-notice.txt)).
+
+Offline Chrome exercised all 15 additions without loading a model. With
+the signed-in local checkpoint loaded, the 40 original cases, 13 fresh cases
+and both follow-ups matched the reviewed replies. Both checks recorded zero
+offline requests. See the [execution plan](docs/WEBAPPXAI-HELP-DESK-EXECUTION.md)
+and [command guide](wiki/WebAppXai-Help-Desk.md) for examples and limits.
+
 ### Try the private checkpoint locally
 
 The local research checkpoint at `068509b57631f9cb3090d10550da8995e782d9c9`

@@ -1,4 +1,4 @@
-import catalog from './helpdesk-faq.json'
+import catalog from './helpdesk-faq.json' with { type: 'json' }
 
 function normalize(question: string) {
   return question.normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'")
@@ -31,8 +31,12 @@ const clientTopics = [
   "webappx-help-panel-faq-contact-route",
   "helpdesk-faq-access"
 ]
-const answers = new Map<string, typeof catalog.entries[number]>()
+type Entry = typeof catalog.entries[number]
+const answers = new Map<string, Entry>()
+const topics = new Map<string, Entry>()
 for (const entry of catalog.entries) {
+  if (topics.has(entry.id)) throw new Error('Duplicate Help desk topic: ' + entry.id)
+  topics.set(entry.id, entry)
   for (const question of entry.questions) {
     const key = normalize(question)
     if (answers.has(key)) throw new Error('Duplicate Help desk question: ' + question)
@@ -62,8 +66,7 @@ export function suggestHelpDeskQuestion(draft: string) {
   return suggestHelpDeskQuestions(draft)[0]
 }
 
-export function findHelpDeskAnswer(question: string) {
-  const entry = answers.get(normalize(question))
+function formatAnswer(entry?: Entry) {
   if (!entry) return
   return {
     content: entry.answer,
@@ -72,6 +75,31 @@ export function findHelpDeskAnswer(question: string) {
       url: `https://github.com/WayneTechLab/WebAppX/blob/${"revision" in entry ? entry.revision : catalog.revision}/${path}`,
     })),
   }
+}
+
+export function findHelpDeskAnswer(question: string) {
+  return formatAnswer(answers.get(normalize(question)))
+}
+
+export function findHelpDeskTopic(id: string) {
+  return formatAnswer(topics.get(id))
+}
+
+// Index unordered tags only when requested. Opposite meanings can share all
+// the same words, so preserve every candidate and let the caller disambiguate.
+const signatures = new Map<string, string[]>()
+const signature = (words: string[]) => words.slice().sort().join(' ')
+
+export function helpDeskTopicIds(words: string[]) {
+  if (!signatures.size) {
+    for (const id of topics.keys()) {
+      const key = signature(id.split(/[-_]/))
+      const matches = signatures.get(key)
+      if (matches) matches.push(id)
+      else signatures.set(key, [id])
+    }
+  }
+  return signatures.get(signature(words)) ?? []
 }
 
 function isPilotAcknowledgment(text: string) {
