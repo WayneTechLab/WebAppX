@@ -180,8 +180,8 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Separate reviewed lockfiles retain their own complete dependency trees; shared root metadata is checked without regenerating either lock.",
-      "rootSha256": "e1ec0d6f55da328a6adccde92bc474d036cb9e1f5fdc35c8f293f27c2f95d316",
-      "starterSha256": "84a7951f1ef31ce5c5f974cd8664005e27a96b43bbe9d91b24a7fcde1b6279bb"
+      "rootSha256": "2f211bd29b008ad2afac6c1c475cec6bd899d7b2666546a22deb4f1d61174f86",
+      "starterSha256": "7860c910eb969529094927a7da8057e65c1d40bf981b7f8d055719b6a1be36b0"
     },
     {
       "group": "dependency",
