@@ -355,7 +355,9 @@ test('runtime cleanup refuses symlink escapes before changing the config or sess
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
-test('CLI preview preserves a live fixture process, bound listener, session, token and runtime config byte for byte', { skip: process.platform === 'win32', timeout: 15000 }, async () => {
+// This exercises four serial CLIs plus repeated OS process and listener scans.
+// Allow time for the full fixture independently of the preview deadline below.
+test('CLI preview preserves a live fixture process, bound listener, session, token and runtime config byte for byte', { skip: process.platform === 'win32', timeout: 45000 }, async () => {
   const root = mkdtempSync(join(tmpdir(), 'systemx-preview-'))
   const lanRoot = join(root, '.SYSTEMX/LAN')
   const stateRoot = join(root, '.SYSTEMX/state')
