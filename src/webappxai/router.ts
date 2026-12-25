@@ -1,6 +1,7 @@
 import { findHelpDeskAnswer, findHelpDeskTopic, helpDeskTopicIds } from './faq.ts'
-import { wordOperations, wordQuestion, type Lexicon } from './lexicon.ts'
+import { wordOperations, type Lexicon } from './lexicon.ts'
 import { convertOperation } from './convert.ts'
+import { examples, parseEnglish, type EnglishStep } from './language.ts'
 import { textOperations } from './text-ops.ts'
 import { approveChange, checkChange, learnedAnswer, notebookOperations, type Change, type Notebook } from './notebook.ts'
 
@@ -14,6 +15,8 @@ type BranchData = {
 }
 
 export type LocalContext = BranchData & {
+  resultText?: string
+  textSources?: LocalAnswer['sources']
   notebook?: Notebook
   lexicon?: Lexicon
   pathname: string
@@ -45,8 +48,12 @@ export const routeLabels = {
   clarify: 'Check request',
 }
 
+type Pending = (Change | { type: 'observe'; fields: string[] } | { type: 'plan'; steps: string[] }) & {
+  continuation?: EnglishStep[]
+}
+
 export type LocalAnswer = BranchData & {
-  pending?: Change | { type: 'observe'; fields: string[] } | { type: 'plan'; steps: string[] }
+  pending?: Pending
   route: keyof typeof routeLabels
   content: string
   command?: string
@@ -238,9 +245,13 @@ function command(line: string, context: LocalContext): LocalAnswer {
   if (line.startsWith('###')) return faq(line)
   if (line === '##') return help()
   const opcode = line.split(/\s/, 1)[0]
-  const operation = operations.get(opcode.toLowerCase())
+  return operate(opcode.toLowerCase(), line.slice(opcode.length).trim(), context)
+}
+
+function operate(opcode: string, args: string, context: LocalContext): LocalAnswer {
+  const operation = operations.get(opcode)
   if (!operation) return clarify('Unknown command. Send `##help` to see the local commands.')
-  const answer = operation.run(line.slice(opcode.length).trim(), context)
+  const answer = operation.run(args, context)
   if (answer.pending && answer.pending.type !== 'observe' && answer.pending.type !== 'plan') {
     const error = checkChange(answer.pending, context, reserved)
     if (error) return clarify(error)
@@ -248,13 +259,77 @@ function command(line: string, context: LocalContext): LocalAnswer {
   return answer
 }
 
-const liveQuestions = new Map([
-  ['what page am i on', '###page'],
-  ['am i online', '###network'],
-  ['am i offline', '###network'],
-  ['is the model loaded', '###model'],
-  ['is the local model ready', '###model'],
-])
+const knownFAQ = (text: string) => Boolean(findHelpDeskAnswer(text) ?? shortcut(text))
+
+/** A step sees only its immediate predecessor's typed values. Neither a
+ * rendered answer nor text supplied by a tool is parsed as an instruction. */
+export function replyContext(answer?: BranchData & Pick<LocalAnswer, 'content' | 'sources'>) {
+  if (!answer) return {}
+  const { word, calculation, conversion, observations, noteKey, textInput } = answer
+  return { word, calculation, conversion, observations, noteKey, textInput: textInput ?? answer.content, textSources: answer.sources,
+    resultText: calculation?.result ?? (conversion ? conversion.value + ' ' + conversion.unit : answer.content) }
+}
+
+function nextContext(ctx: LocalContext, answer: LocalAnswer): LocalContext {
+  const { pathname, online, model, notebook, lexicon } = ctx
+  return { pathname, online, model, notebook, lexicon, ...replyContext(answer) }
+}
+
+function englishAnswer({ op, args, capture, value, target }: EnglishStep, ctx: LocalContext): LocalAnswer {
+  if (op === 'help') return {
+    route: 'help',
+    content: 'Join requests with “then”. Choose Reply to answer to continue one result. Try these examples.\n\n' +
+      Object.values(examples).map(example => '- ' + example).join('\n'),
+  }
+  if (op === 'calc' && /^[a-z]/i.test(args)) {
+    return calculationReply(args, ctx.calculation) ?? clarify('Start with a calculation or reply to a calculation result.')
+  }
+  if (target === 'all') return operate('##recall', '', { ...ctx, noteKey: undefined })
+  if (target === 'selected') {
+    if (!ctx.noteKey) return clarify('Name an entry or reply to a note first.')
+    args = ctx.noteKey
+  }
+  if (capture) {
+    if (!ctx.resultText || ctx.resultText.length > 600) {
+      return clarify('Choose a short name and reply to an answer of up to 600 characters.')
+    }
+    value = ctx.resultText
+  }
+  if (value !== undefined) {
+    if (!args.trim() || /[=|]/.test(args)) return clarify('Choose an entry name without = or |.')
+    args += (op === 'learn' ? ' | ' : ' = ') + value
+  }
+  const answer = operate('##' + op, args, ctx)
+  if (answer.route === 'clarify' && answer.content.includes('##')) {
+    return clarify('I need more detail for this step. Try “' + examples[op] + '”.')
+  }
+  return answer
+}
+
+function runEnglish(steps: EnglishStep[], ctx: LocalContext, chain = steps.length > 1): LocalAnswer[] {
+  if (steps[0].op === 'plan') {
+    const continuation = steps.slice(1)
+    const phrases = continuation.map(step => step.phrase)
+    return [{
+      route: 'plan', pending: { type: 'plan', steps: phrases, continuation },
+      content: 'Review these steps. Changes and browser readings require separate approval.\n\n' +
+        phrases.map((phrase, index) => (index + 1) + '. ' + phrase).join('\n'),
+    }]
+  }
+  const answers: LocalAnswer[] = []
+  for (const [index, step] of steps.entries()) {
+    const answer = englishAnswer(step, ctx)
+    if (chain) answer.command = step.phrase
+    answers.push(answer)
+    if (answer.route === 'clarify') break
+    if (answer.pending) {
+      if (index + 1 < steps.length) answer.pending.continuation = steps.slice(index + 1)
+      break
+    }
+    ctx = nextContext(ctx, answer)
+  }
+  return answers
+}
 
 /** One local answer per operation. Only unrecognized ordinary prose goes to generation. */
 export function routeHelpDesk(input: string, context: LocalContext): LocalAnswer[] | undefined {
@@ -268,12 +343,11 @@ export function routeHelpDesk(input: string, context: LocalContext): LocalAnswer
     }
     return lines.map(line => lines.length === 1 ? command(line, context) : { ...command(line, context), command: line })
   }
-  if (text.includes('\n')) return
-  const question = text.toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ')
-  const live = liveQuestions.get(question)
-  if (live) return [status(live, context)]
-  const local = wordQuestion(text, context) ?? calculationReply(question, context.calculation) ?? shortcut(question) ??
-    calculate(question.replace(/^(?:what is|calculate) /, '')) ?? learnedAnswer(text, context.notebook)
+  const parsed = parseEnglish(text, knownFAQ)
+  if (parsed && 'error' in parsed) return [clarify(parsed.error)]
+  if (parsed?.length === 1 && !context.calculation && parsed[0].op === 'calc' && /^[a-z]/i.test(parsed[0].args)) return
+  if (parsed) return runEnglish(parsed, context)
+  const local = learnedAnswer(text, context.notebook)
   if (local) return [local]
 }
 
@@ -299,9 +373,8 @@ export function modelThread(messages: readonly Turn[], question: Turn) {
 }
 
 function reserved(key: string) {
-  // Check against the built-in routes with an empty notebook. A learned
-  // example cannot change a curated answer or shadow an existing operation.
-  return key.startsWith('#') || Boolean(routeHelpDesk(key, { pathname: '/', online: false, model: 'not loaded' }))
+  // Parse only. Running a proposed "learn" question here would recurse.
+  return key.startsWith('#') || Boolean(parseEnglish(key, knownFAQ))
 }
 
 const observationFields = ['viewport', 'language', 'theme', 'motion', 'network']
@@ -331,9 +404,22 @@ function plan(args: string): LocalAnswer {
   }
 }
 
-type Decision = { answer: LocalAnswer; notebook?: Notebook }
+type Decision = { answer: LocalAnswer; notebook?: Notebook; more?: LocalAnswer[] }
 
-export function confirmAction(pending: NonNullable<LocalAnswer['pending']>, ctx: LocalContext, read: (key: string) => string): Decision {
+export function confirmAction(pending: Pending, ctx: LocalContext, read: (key: string) => string): Decision {
+  if (pending.type === 'plan' && pending.continuation) {
+    const [answer, ...more] = runEnglish(pending.continuation, ctx, true)
+    return { answer, more }
+  }
+  const result = confirmStep(pending, ctx, read)
+  if (pending.continuation && result.answer.route !== 'clarify') {
+    const next = nextContext({ ...ctx, notebook: result.notebook ?? ctx.notebook }, result.answer)
+    result.more = runEnglish(pending.continuation, next, true)
+  }
+  return result
+}
+
+function confirmStep(pending: Pending, ctx: LocalContext, read: (key: string) => string): Decision {
   if (pending.type === 'observe') {
     const readings = pending.fields.map(field => '- **' + field + '** ' + read(field))
     return { answer: { route: 'observe', content: readings.join('\n') } }

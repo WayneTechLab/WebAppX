@@ -5,6 +5,10 @@ import type { Operation } from './router.ts'
 type Unit = { symbol: string; dimension: string; scale: number; origin: number }
 const units = new Map<string, Unit>()
 
+export function unitSymbol(name: string) {
+  return units.get(name.toLowerCase())?.symbol
+}
+
 function unit(dimension: string, symbol: string, scale: number, names: string[], origin = 0) {
   const spec = { symbol, dimension, scale, origin }
   for (const name of [symbol, ...names]) units.set(name.toLowerCase(), spec)

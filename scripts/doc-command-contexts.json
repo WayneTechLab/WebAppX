@@ -21,7 +21,7 @@
       "context": "root",
       "reason": "This exact adoption/worktree example uses the reviewed WebAppX template manifest after its deliberately chosen directory change.",
       "sourceRevision": "89d03b4353dd4f4f28709216e69c7823c7cebaf2",
-      "documentSha256": "ece500a2ca4c83433c3f910887964ce82268f1ed96aa77cfce775c1e30d4b46d"
+      "documentSha256": "3d1487f9cebd4f7af4dc9c9626e5706f60e96e1824c9e324f69c14123ba71013"
     },
     {
       "path": "README.md",
@@ -32,7 +32,7 @@
       "context": "root",
       "reason": "This exact adoption/worktree example uses the reviewed WebAppX template manifest after its deliberately chosen directory change.",
       "sourceRevision": "89d03b4353dd4f4f28709216e69c7823c7cebaf2",
-      "documentSha256": "ece500a2ca4c83433c3f910887964ce82268f1ed96aa77cfce775c1e30d4b46d"
+      "documentSha256": "3d1487f9cebd4f7af4dc9c9626e5706f60e96e1824c9e324f69c14123ba71013"
     },
     {
       "path": "README.md",
@@ -43,7 +43,7 @@
       "context": "root",
       "reason": "This exact adoption/worktree example uses the reviewed WebAppX template manifest after its deliberately chosen directory change.",
       "sourceRevision": "89d03b4353dd4f4f28709216e69c7823c7cebaf2",
-      "documentSha256": "ece500a2ca4c83433c3f910887964ce82268f1ed96aa77cfce775c1e30d4b46d"
+      "documentSha256": "3d1487f9cebd4f7af4dc9c9626e5706f60e96e1824c9e324f69c14123ba71013"
     },
     {
       "path": "README.md",
@@ -54,7 +54,7 @@
       "context": "root",
       "reason": "This exact adoption/worktree example uses the reviewed WebAppX template manifest after its deliberately chosen directory change.",
       "sourceRevision": "89d03b4353dd4f4f28709216e69c7823c7cebaf2",
-      "documentSha256": "ece500a2ca4c83433c3f910887964ce82268f1ed96aa77cfce775c1e30d4b46d"
+      "documentSha256": "3d1487f9cebd4f7af4dc9c9626e5706f60e96e1824c9e324f69c14123ba71013"
     },
     {
       "path": "README.md",
@@ -65,7 +65,7 @@
       "context": "root",
       "reason": "This exact adoption/worktree example uses the reviewed WebAppX template manifest after its deliberately chosen directory change.",
       "sourceRevision": "89d03b4353dd4f4f28709216e69c7823c7cebaf2",
-      "documentSha256": "ece500a2ca4c83433c3f910887964ce82268f1ed96aa77cfce775c1e30d4b46d"
+      "documentSha256": "3d1487f9cebd4f7af4dc9c9626e5706f60e96e1824c9e324f69c14123ba71013"
     },
     {
       "path": "docs/GETTING-STARTED.md",

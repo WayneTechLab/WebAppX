@@ -5,8 +5,9 @@ import { createPilotWorker } from '@waynetechlab/webappxai'
 import { useFirebaseAuth } from '@/auth/useFirebaseAuth'
 import { auth } from '@/config/firebase'
 import { isIncompletePilotReply, suggestHelpDeskQuestions } from '@/webappxai/faq'
-import { commandExamples, commandLabel, confirmAction, modelThread, routeHelpDesk, routeLabels, type LocalAnswer, type LocalContext } from '@/webappxai/router'
+import { commandExamples, commandLabel, confirmAction, modelThread, replyContext, routeHelpDesk, routeLabels, type LocalAnswer, type LocalContext } from '@/webappxai/router'
 import type { Notebook } from '@/webappxai/notebook'
+import { examples } from '@/webappxai/language'
 import { useLexicon } from '@/webappxai/useLexicon'
 import modelPin from '@/webappxai/model-pin.json'
 import researchPin from '@/webappxai/local-research-pin.json'
@@ -77,7 +78,12 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
   const streaming = phase === 'generating' || phase === 'stopping'
   const completions = useMemo(() => {
     if (streaming || prompt === dismissedCompletion) return []
-    if (!prompt.startsWith('##')) return suggestHelpDeskQuestions(prompt)
+    if (!prompt.startsWith('##')) {
+      const questions = suggestHelpDeskQuestions(prompt)
+      const prefix = prompt.trimStart().toLowerCase()
+      if (questions.length || prefix.length < 3) return questions
+      return Object.values(examples).filter(text => text.length > prefix.length && text.toLowerCase().startsWith(prefix)).slice(0, 3)
+    }
     const prefix = prompt.toLowerCase()
     return commandExamples.filter(example => example.length > prompt.length && example.toLowerCase().startsWith(prefix))
   }, [dismissedCompletion, prompt, streaming])
@@ -223,8 +229,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
       pathname: window.location.pathname,
       online: navigator.onLine,
       model: loaded ? 'ready' : phase === 'loading' ? 'loading' : canLoad ? 'not loaded' : 'sign-in required',
-      observations: selected?.observations, calculation: selected?.calculation, conversion: selected?.conversion,
-      textInput: selected?.textInput, word: selected?.word, noteKey: selected?.noteKey,
+      ...replyContext(selected),
       notebook: notebook.current, lexicon: dictionary ?? undefined,
     }
   }
@@ -232,14 +237,20 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
   function decide(index: number, accept: boolean) {
     const message = messages[index]
     if (!message.pending || streaming) return
-    const result = accept
+    const result: ReturnType<typeof confirmAction> = accept
       ? confirmAction(message.pending, localContext(messages[message.parent!].parent), readSetting)
-      : { answer: { route: 'clarify' as const, content: 'Canceled. Nothing changed.' } }
+      : { answer: { route: 'clarify', content: 'Canceled. No further steps ran.' } }
     if (result.notebook) notebook.current = result.notebook
     firstLocalReply.current = index
-    setMessages(previous => previous.map((item, i) => i === index
-      ? { role: 'assistant', parent: item.parent, command: item.command, ...result.answer } : item))
-    setStatus(accept ? routeLabels[result.answer.route] + '.' : 'Canceled.')
+    // Keep existing reply indices stable even if another branch was opened
+    // while an approval was waiting. Resume only this card's remaining steps.
+    setMessages(previous => {
+      const next = previous.slice()
+      next[index] = { role: 'assistant', parent: message.parent, command: message.command, ...result.answer }
+      for (const answer of result.more ?? []) next.push({ role: 'assistant', parent: message.parent, ...answer })
+      return next
+    })
+    setStatus(accept ? routeLabels[result.more?.at(-1)?.route ?? result.answer.route] + '.' : 'Canceled.')
   }
 
   function send(event: FormEvent) {
@@ -314,6 +325,10 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
               }}>{question}</button>
             ))}
           </div>
+          <button type="button" className="block text-left text-sm text-neutral-700 underline underline-offset-2"
+            disabled={streaming} onClick={() => { setPrompt('Define durable then give me synonyms'); inputRef.current?.focus() }}>
+            Try a chain · Define durable then give me synonyms
+          </button>
         </div>
       )}
       {(messages.length > 0 || loaded) && (
@@ -321,7 +336,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
           onScroll={({ currentTarget: log }) => {
             followLatest.current = log.scrollHeight - log.clientHeight - log.scrollTop < 12
           }}
-          className="relative max-h-[min(22rem,34dvh)] space-y-3 overflow-y-auto overscroll-contain px-1 py-2 text-sm [overflow-wrap:anywhere]">
+          className="relative max-h-[min(22rem,34dvh)] space-y-3 overflow-y-auto overscroll-contain px-1 py-2 text-sm [overflow-wrap:anywhere] sm:max-h-[min(22rem,38dvh)]">
           {messages.map((message, index) => {
             const parent = message.parent === undefined ? undefined : messages[message.parent]
             const quoted = message.role === 'user' ? parent : undefined
@@ -338,6 +353,9 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
                 ))}
                 {message.pending ? (
                   <div className="mt-2 flex flex-wrap gap-3">
+                    {message.pending.type !== 'plan' && message.pending.continuation && (
+                      <p className="w-full text-xs text-neutral-600">Up next · {message.pending.continuation.map(item => item.phrase).join(' → ')}</p>
+                    )}
                     <button type="button" className={button} disabled={streaming} onClick={() => decide(index, true)}>
                       {message.pending.type === 'observe' ? 'Allow once' : message.pending.type === 'plan' ? 'Run plan' : 'Approve for this chat'}
                     </button>
@@ -367,7 +385,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
           ref={inputRef}
           id="wtl-pilot-prompt"
           rows={2}
-          placeholder={replyTo !== undefined ? 'Ask a follow-up…' : 'Ask a question…'}
+          placeholder={replyTo !== undefined ? 'Ask a follow-up…' : 'Ask a question or link steps with “then”…'}
           aria-describedby={completion ? 'wtl-pilot-completion-hint' : undefined}
           onKeyDown={event => {
             if (event.nativeEvent.isComposing) return

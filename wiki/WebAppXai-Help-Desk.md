@@ -14,13 +14,108 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
+## Chain requests in plain English
+
+Open **Help** and choose **Try a chain**, or type directly. For example,
+send **Define durable then give me synonyms**. You get one answer for the
+definition and another for the synonyms. Select **Reply to answer** under
+either one to continue that branch. You can do this without signing in.
+
+Open Help while connected. Wait for **Dictionary ready** before taking
+the tab offline. The dictionary loads when Help opens. Only open-ended
+model replies need **Load model**.
+
+### Try all 20 operations
+
+| Operation | What to type |
+| --- | --- |
+| Dictionary | What does durable mean? |
+| Thesaurus | Give me synonyms for quick. |
+| Calculate | Calculate 47 minus 13 then add 6. |
+| Convert | Convert 10 km to miles then convert that to meters. |
+| Compare | Compare Basic 10 seats vs Pro 25 seats. |
+| Extract | Extract the details from Ana owns 12 tickets. Ben will review them on Friday. |
+| Summarize | Summarize this: The launch is delayed. Repairs are due Friday. |
+| Report | Write a report from these notes: Testing is blocked. Ana will review 8 issues on Friday. |
+| Classify | Classify this: I was charged twice for my subscription. |
+| Remember | Remember that launch is Friday. |
+| Recall | Recall launch. |
+| Correct | Change launch to Monday. |
+| Verify | Verify that launch is Monday. |
+| Learn | Learn that when I ask "Where is the review?" answer "Room 8" |
+| Observe | Observe my viewport and language. |
+| Plan | Plan to define quick then give me synonyms. |
+| Issue brief | I saw Duplicate route then I clicked Add local page. |
+| Status | Show my status. |
+| FAQ | How do I add a page in .SYSTEMX? |
+| Help | Show help. |
+
+**Use “then” between steps.** The router also recognizes many combinations
+with “and” or commas. Type the start of an example such as *Calculate 47 m*
+and press **Tab** to complete it. English requests support up to 20
+operations in 2,000 characters. An optional **Plan to** preview counts as
+one operation. Start a new request to continue a longer workflow.
+
+### Work through a proposal
+
+Send this as one message.
+
+> Compare these two proposals, extract the important dates and prepare a report: Basic opens Friday with 10 seats vs Pro opens Monday with 25 seats
+
+You get a comparison, an extraction and a report. Each uses both original
+offers. Put the actions before the colon and the source at the end. The
+entire block after a text request's colon stays literal, even if it says
+“then recall” or “then observe.” You can also quote a phrase that contains a
+separator, as in *Remember that motto is "Pause, then listen" then recall it*.
+
+### Branch from an earlier answer
+
+1. Ask *Calculate 47 minus 13 then add 6*. You get 34 and 40.
+2. Reply to the **34** card with *Add 1*. You get 35.
+3. Reply to the **40** card with *Add 1*. You get 41.
+4. Reply to **41** with *Save the result as seats then recall it*.
+   Choose **Approve for this chat** and check the value in the next card.
+
+You can also ask *How do I add a page in .SYSTEMX? Then summarize the steps*.
+Both results link to the original source. Follow-up text operations reuse
+the source behind a summary so a report can include details it omitted.
+
+### Control what runs
+
+- **Plan to** previews the steps. **Run plan** starts the sequence.
+  Each proposed note, correction or learned example still needs its own
+  **Approve for this chat**. Each browser observation needs **Allow once**.
+- **Cancel** stops the pending action and all later steps. Completed
+  steps remain in the conversation. **Clear chat**, closing Help or changing
+  accounts discards the notebook and pending steps.
+- **Learn** stores a reviewed question and answer for this chat. It never
+  retrains the model. **Verify** compares text with an approved note or
+  cited FAQ. Text summaries and reports use local rules and supplied facts.
+- The router recognizes supported English phrases. If a step is unclear,
+  split the request or try a phrase from **Show help**. Free-form writing
+  and other unmatched questions use the local model when loaded.
+
+### Offline verification for English requests
+
+Chrome 159 ran a single plan with all 19 other operations, then replied to
+an earlier result with two more steps. Both the guest and signed-in runs
+completed with zero offline requests. With the private checkpoint loaded,
+the entire English plan and selected reply made zero model calls.
+The separate regression replay matched 40/40 original cases, 13/13 fresh
+cases and both model follow-ups. Those counts apply to the tested prompts.
+
+To repeat the guest test, start Vite and run
+`node integrations/webappxai/benchmark/natural.mjs http://127.0.0.1:55763`
+using your own loopback port. The check also exercises Tab, approvals,
+cancellation, citations, cleanup and the proposal example above.
+
 ## Local commands without a model
 
 Open **Help** while connected. When **Dictionary ready** appears, you can
 take that tab offline. Guests can use all 20 commands without signing in or
 loading weights. Keep the tab open. A fresh page load may need a connection.
 
-Choose **Commands** or type `##`. Use the arrow keys and **Tab** to insert
+For explicit syntax, choose **Commands** or type `##`. Use the arrow keys and **Tab** to insert
 an editable example. Press **Enter** to send. For separate answers, put up
 to four commands on separate lines with **Shift+Enter**. To continue just
 one answer, select **Reply to answer** under it. A second reply to the

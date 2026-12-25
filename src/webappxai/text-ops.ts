@@ -13,7 +13,7 @@ function textOperation(
     run(args, context) {
       const textInput = args.trim() || context.textInput?.trim()
       const content = textInput && textInput.length <= 2000 && render(textInput)
-      if (content) return { route, content, textInput }
+      if (content) return { route, content, textInput, ...(!args && context.textSources ? { sources: context.textSources } : {}) }
       const hint = route === 'compare' ? 'Separate two texts with | or vs.' : 'Supply text or reply to a text answer.'
       return { route: 'clarify', content: hint + ' Try ##' + route + ' ' + example }
     },
@@ -26,9 +26,14 @@ const list = (items: string[]) => items.length ? items.join(', ') : '—'
 const bullets = (items: string[]) => items.map(item => '- ' + item).join('\n')
 
 function sentences(source: string) {
-  const lines = typeof Intl.Segmenter === 'function'
-    ? Array.from(new Intl.Segmenter('en', { granularity: 'sentence' }).segment(source), s => s.segment)
-    : source.split(/(?<=[.!?])\s+/)
+  // Preserve whole list items and avoid treating headings or step numbers
+  // in a source-linked FAQ as independent summary sentences.
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('en', { granularity: 'sentence' }) : undefined
+  const lines = source.split(/\r?\n/).flatMap(line => {
+    if (/^#{1,6} /.test(line)) return []
+    if (/^(?:\d+\.|[-*]) /.test(line)) return [line.replace(/^(?:\d+\.|[-*]) /, '')]
+    return segmenter ? Array.from(segmenter.segment(line), s => s.segment) : line.split(/(?<=[.!?])\s+/)
+  })
   return unique(lines.map(line => line.trim()).filter(Boolean))
 }
 

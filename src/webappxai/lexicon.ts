@@ -40,12 +40,3 @@ export const wordOperations: Record<string, Operation> = {
   '##define': { label: 'Look up a meaning', example: 'durable', run: (args, context) => lookup('define', args, context) },
   '##synonym': { label: 'Find synonyms', example: 'quick', run: (args, context) => lookup('synonym', args, context) },
 }
-
-export function wordQuestion(text: string, context: LocalContext) {
-  const question = text.normalize('NFKC').replace(/\s+/g, ' ').replace(/[?.!]+$/, '').trim()
-  if (context.word && /^(?:synonyms?|another word|definition|what does that mean)$/i.test(question)) {
-    return lookup(/^(definition|what)/i.test(question) ? 'define' : 'synonym', '', context)
-  }
-  const match = /^(?:define (.+)|what does (.+) mean|(?:synonyms? for|give me (?:a synonym|another word) for) (.+))$/i.exec(question)
-  if (match) return lookup(match[3] ? 'synonym' : 'define', match[1] || match[2] || match[3], context)
-}

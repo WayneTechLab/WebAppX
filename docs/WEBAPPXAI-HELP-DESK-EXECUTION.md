@@ -1,6 +1,53 @@
 # WebAppXai Help Desk execution checkpoint
 
-## Goal and acceptance
+## Plain-English routing goal
+
+**Complete.** All 20 operations can run from English requests without
+command prefixes. The [parser](../src/webappxai/language.ts) recognizes
+supported phrases and [numeric expressions](../src/webappxai/numbers-language.ts).
+The [router](../src/webappxai/router.ts) passes the selected step's values
+to the existing operations. Only user instructions enter the parser.
+
+- [x] Keep exact FAQ matches first and retain citations on derived summaries.
+- [x] Support optional plan previews and up to 20 operations per message.
+- [x] Pause before each change or browser reading. Cancel the remaining
+  steps on refusal and stop when required input is missing or incompatible.
+- [x] Keep pasted source blocks literal. Bind a correction to the selected
+  key even when its value contains an equals sign. Ask for a key when
+  “recall it” has no selected note.
+- [x] Keep completed results individually selectable. Preserve original
+  text, amounts and word meanings in replies without mixing sibling prompts.
+- [x] Keep explicit commands, their four-line batches and read-only plans.
+- [x] Check guest and signed-in offline Chrome behavior. Replay the model
+  regression suites with the existing pinned weights.
+
+### Offline evidence
+
+The [shared Chrome check](../integrations/webappxai/benchmark/chain.mjs)
+submits one English plan covering the plan operation and 19 actions. It
+checks every result, including all four separate approvals after **Run plan**.
+It selects the earlier 52 − 17 result and asks *Add 4 then multiply by 2*.
+The branch gives 39 and 78. The same check ran as a guest and with the
+private checkpoint loaded through the local Firebase Auth emulator.
+
+Chrome 159 recorded zero offline requests. The signed-in trace recorded
+zero generation calls on the English chain and its selected reply. The
+independent 40 original cases, 13 fresh cases and two follow-ups matched
+their reviewed outputs with 35 model generation calls. These checks
+establish regression coverage for the tested prompts.
+
+Run `npm run webappxai:test` and, with Vite running, use
+`node integrations/webappxai/benchmark/natural.mjs http://127.0.0.1:55763`
+with your loopback port. This guest check also exercises Tab completion,
+a cited FAQ summary, a shared source for three actions, branch selection,
+approval, cancellation, clearing and storage cleanup. The signed-in
+regression replay requires separate access to the private checkpoint.
+
+The interpreter uses English patterns. Unsupported first requests can
+fall through to the loaded model. Ambiguous chains may need shorter steps.
+See the [guide](../wiki/WebAppXai-Help-Desk.md#chain-requests-in-plain-english).
+
+## Original local operation goal
 
 Extend the five local Help Desk commands to **20** while preserving the
 10,003 source-backed answers, the private model pin and the public template.

@@ -213,6 +213,8 @@ export function renderExecutionPlan(catalog) {
     '- [x] Catalog goal met with 10,003 distinct answers and 10,836 phrasings.',
     '- [x] Add 15 local operations to the original five, starting with the dictionary and thesaurus.',
     '- [x] Verify offline routing and threaded replies in Chrome, including the signed-in model replay.',
+    '- [x] Chain all 20 operations in plain English, preserving step approvals and selected replies.',
+    '- [x] Exercise a single 20-operation plan offline as a guest and with the private checkpoint loaded.', '',
     'See the [execution checkpoint](WEBAPPXAI-HELP-DESK-EXECUTION.md) for scope and results.', '',
     '## Next dependency-ready local candidates', '',
     'This is computed from current canonical statuses. It does not dispatch agents',

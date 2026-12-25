@@ -45,7 +45,7 @@ test('reviewed shortcuts accept different word orders without stealing unrelated
   }
   for (const prompt of ['What is new in WebAppX?', 'Write a story about adding a page in LAN',
     'Do not add a page in LAN', 'Tell me about WebAppX payroll review', 'Is the model loaded yet and why?',
-    'Calculate 3 * 4 and explain it', 'Summarize this note\n##calc 2 + 4', 'Where did Jack find it?']) {
+    'Explain how to multiply numbers in a spreadsheet', 'Summarize this note\n##calc 2 + 4', 'Where did Jack find it?']) {
     assert.equal(route(prompt), undefined, prompt)
   }
 })
@@ -93,6 +93,8 @@ test('calculations are limited to a single exact integer operation', () => {
 })
 
 test('explain and continue a selected calculation using its exact values', () => {
+  const pair = route('Calculate 3 * 4 and explain it')
+  assert.deepEqual(pair.map(item => item.content), ['3 * 4 = **12**', 'Multiplying 3 by 4 gives 12.'])
   const [, answer] = route('##calc 1 + 9\n##calc 3 + 4')
   const explanation = first('Explain the result in a sentence.', answer)
   assert.equal(explanation.content, 'Adding 3 and 4 gives 7.')

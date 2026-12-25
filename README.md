@@ -1869,9 +1869,37 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
-### Use the 20 local commands
+### Chain all 20 operations in plain English
 
-Open **Help → Commands** or type `##`. Pick an example with **↑/↓** and
+Open **Help** and select **Try a chain**, or type a request directly. Join
+steps with **then**. Each result gets its own **Reply to answer** button.
+The selected answer supplies the context for your next request. Guests can
+use the local operations without signing in or loading a model.
+
+| Try this | What happens |
+| --- | --- |
+| Define durable and give me synonyms | See definitions and alternatives grouped by meaning. |
+| Calculate 47 minus 13 then add 6 | The first card shows 34 and the second shows 40. Reply to either with *Add 1* to get 35 or 41. |
+| Calculate 85 minus 24 then save the result as seats then recall it | Review 61 before adding it to this chat. |
+| Compare these two proposals, extract the important dates and prepare a report: Basic opens Friday with 10 seats vs Pro opens Monday with 25 seats | Each step uses the same proposal details. |
+| Plan to observe my viewport then show my status | Review the steps, then allow or decline the browser reading. |
+
+Type **Show help** for examples or use **Tab** to complete a suggestion.
+Start with **Plan to** for a preview. A request can contain up to 20
+operations, including the plan. Each note, correction, learned example
+and browser reading needs its own approval. Cancel stops the remaining
+steps. Close Help or clear the chat to discard the notebook.
+
+Offline Chrome completed a single 20-operation request with both the guest
+template and the signed-in research checkpoint. The chain made zero model
+calls. Open-ended writing still uses the local model when loaded. See the
+[plain-English guide](wiki/WebAppXai-Help-Desk.md#chain-requests-in-plain-english)
+for supported phrases and the [test record](docs/WEBAPPXAI-HELP-DESK-EXECUTION.md)
+for scope and limitations.
+
+### Use explicit commands
+
+You can also open **Help → Commands** or type `##`. Pick an example with **↑/↓** and
 **Tab**, then press **Enter**. No account or model download is needed.
 Open Help while connected and wait for **Dictionary ready** before going
 offline in the same tab. The first open loads about 4.6 MB of English data.
