@@ -43,4 +43,7 @@ export function numberRequest(text: string): NumberRequest | undefined {
   if (follow) return conversion('', follow[1])
   const forward = /^(.+) (?:to|into|in|as) (.+)$/.exec(request)
   if (forward) return conversion(forward[1], forward[2])
+  const partial = /^convert ([+-]?(?:\d+(?:\.\d+)?|\.\d+)) *([a-z°/ ]+)$/.exec(input)
+  const unit = partial && unitSymbol(partial[2])
+  if (partial && unit) return { op: 'convert', args: partial[1] + ' ' + unit }
 }

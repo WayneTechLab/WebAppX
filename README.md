@@ -1869,6 +1869,26 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
+### Get a checked answer in a thread
+
+Open **Help** and choose **Compare two proposals and draft a client report**.
+Send the prompt. Under **Details needed**, choose **Reply to answer** and
+paste both quotes. No sign-in or model download is needed.
+
+> Atlas: $12,000, completion 2027-04-15, warranty 2 years. Beacon: $10,500, completion 2027-05-01.
+
+Reply with *3 years* when asked about Beacon’s warranty. Choose **Reply to
+answer** on the comparison and send *Price matters most*. Beacon saves
+$1,500. Reply to the same comparison with *Earliest completion* to see
+why Atlas finishes 16 days sooner. Both reports stay in view.
+
+You can also send *Write a client report* and supply your notes when asked.
+Each **Checked** label says what the app verified locally, such as the
+price difference, a reverse unit conversion or wording in your notes.
+The app cannot confirm that a contractor’s quote is accurate. See the
+[planner guide](wiki/WebAppXai-Help-Desk.md#plan-a-decision-in-a-thread)
+for supported inputs, corrections and offline Chrome results.
+
 ### Chain all 20 operations in plain English
 
 Open **Help** and select **Try a chain**, or type a request directly. Join

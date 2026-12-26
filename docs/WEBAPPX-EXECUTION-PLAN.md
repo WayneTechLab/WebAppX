@@ -209,6 +209,10 @@ Implementation stages:
 - [x] Verify offline routing and threaded replies in Chrome, including the signed-in model replay.
 - [x] Chain all 20 operations in plain English, preserving step approvals and selected replies.
 - [x] Exercise a single 20-operation plan offline as a guest and with the private checkpoint loaded.
+- [x] Infer a two-proposal decision, collect missing terms and branch by client priority.
+- [x] Resume incomplete text, word and conversion steps with literal replies and separate approvals.
+- [x] Check arithmetic, conversions, proposal differences, rankings and extractive wording locally.
+- [x] Replay corrections, sibling branches and threaded answers offline in Chrome.
 
 See the [execution checkpoint](WEBAPPXAI-HELP-DESK-EXECUTION.md) for scope and results.
 

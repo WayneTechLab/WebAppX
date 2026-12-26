@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react'
-import { ArrowUp, BookOpen, CornerUpLeft, Cpu, Terminal, Trash2, X } from 'lucide-react'
+import { ArrowUp, BookOpen, CircleCheck, CornerUpLeft, Cpu, Terminal, Trash2, X } from 'lucide-react'
 import type { User } from 'firebase/auth'
 import { createPilotWorker } from '@waynetechlab/webappxai'
 import { useFirebaseAuth } from '@/auth/useFirebaseAuth'
@@ -76,8 +76,10 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
   const followLatest = useRef(true)
   const firstLocalReply = useRef<number | null>(null)
   const streaming = phase === 'generating' || phase === 'stopping'
+  const selectedPlan = replyTo === undefined ? undefined : messages[replyTo]?.planning
+  const supplyingDetails = selectedPlan !== undefined && !selectedPlan.complete
   const completions = useMemo(() => {
-    if (streaming || prompt === dismissedCompletion) return []
+    if (streaming || supplyingDetails || prompt === dismissedCompletion) return []
     if (!prompt.startsWith('##')) {
       const questions = suggestHelpDeskQuestions(prompt)
       const prefix = prompt.trimStart().toLowerCase()
@@ -86,7 +88,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
     }
     const prefix = prompt.toLowerCase()
     return commandExamples.filter(example => example.length > prompt.length && example.toLowerCase().startsWith(prefix))
-  }, [dismissedCompletion, prompt, streaming])
+  }, [dismissedCompletion, prompt, streaming, supplyingDetails])
   const chosenCompletion = completionIndex % Math.max(completions.length, 1)
   const completion = completions[chosenCompletion]
   const loaded = phase === 'ready' || streaming
@@ -267,7 +269,9 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
         ...answers.map((answer): Message => ({ role: 'assistant', ...answer, parent: previous.length }))])
       setReplyTo(undefined)
       setPrompt('')
-      setStatus(answers.length > 1 ? answers.length + ' local replies.' :
+      const last = answers.at(-1)
+      setStatus(last?.planning && !last.planning.complete ? 'Choose Reply to answer to add details, or start a new question.' :
+        answers.length > 1 ? answers.length + ' local replies.' :
         answers[0].route === 'faq' ? 'FAQ answer.' : routeLabels[answers[0].route] + '.')
       return
     }
@@ -329,6 +333,10 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
             disabled={streaming} onClick={() => { setPrompt('Define durable then give me synonyms'); inputRef.current?.focus() }}>
             Try a chain · Define durable then give me synonyms
           </button>
+          <button type="button" className="block text-left text-sm text-neutral-700 underline underline-offset-2"
+            disabled={streaming} onClick={() => { setPrompt('Compare two contractor proposals and prepare a client report.'); inputRef.current?.focus() }}>
+            Compare two proposals and draft a client report
+          </button>
         </div>
       )}
       {(messages.length > 0 || loaded) && (
@@ -344,9 +352,15 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
             return (
               <article key={index} className={`max-w-full rounded-xl px-3 py-2 ${message.role === 'user' ? 'ml-auto w-fit bg-neutral-900 text-white' : 'border border-neutral-200 bg-neutral-50 text-neutral-900'} ${nested ? 'border-l-2 border-l-blue-400' : ''}`}>
                 {quoted && <span className="mb-1 block text-xs text-neutral-200">Reply to · {quoted.content.slice(0, 80)}</span>}
-                <p className="mb-1 text-xs font-semibold">{message.role === 'user' ? 'You' : message.route === 'approved' ? 'Approved FAQ' : message.route ? routeLabels[message.route] : 'WebAppXai · Research pilot'}</p>
+                <p className="mb-1 text-xs font-semibold">{message.role === 'user' ? 'You' : message.route === 'approved' ? 'Approved FAQ' : message.planning && !message.planning.complete ? 'Details needed' : message.route ? routeLabels[message.route] : 'WebAppXai · Research pilot'}</p>
                 {message.role === 'assistant' && !message.pending && !message.noteKey ? <HelpDeskAnswer text={message.content} />
                   : <p className="whitespace-pre-wrap leading-relaxed">{message.content}</p>}
+                {message.planning?.kind === 'input' && message.planning.steps.length > 1 && (
+                  <span className="mt-2 block text-xs text-neutral-600">Up next · {message.planning.steps.slice(1).map(step => step.phrase).join(' → ')}</span>
+                )}
+                {message.checked && <span className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-emerald-800">
+                  <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{' ' + message.checked}
+                </span>}
                 {message.sources?.map(source => (
                   <a key={source.path} href={source.url} target="_blank" rel="noreferrer"
                     className="block text-xs underline">Source · {source.path}</a>
@@ -361,7 +375,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
                     </button>
                     <button type="button" className={secondaryButton} disabled={streaming} onClick={() => decide(index, false)}>Cancel</button>
                   </div>
-                ) : message.role === 'assistant' && message.route !== 'clarify' && (
+                ) : message.role === 'assistant' && (message.route !== 'clarify' || message.planning) && (
                   <button type="button" disabled={streaming} className={secondaryButton} onClick={() => {
                     setReplyTo(index)
                     inputRef.current?.focus({ preventScroll: true })
@@ -385,7 +399,7 @@ function PilotChat({ user, canLoad, localResearch, quickAnswers, access }: { use
           ref={inputRef}
           id="wtl-pilot-prompt"
           rows={2}
-          placeholder={replyTo !== undefined ? 'Ask a follow-up…' : 'Ask a question or link steps with “then”…'}
+          placeholder={supplyingDetails ? 'Add the missing details or type “cancel”…' : replyTo !== undefined ? 'Ask a follow-up…' : 'Ask a question or link steps with “then”…'}
           aria-describedby={completion ? 'wtl-pilot-completion-hint' : undefined}
           onKeyDown={event => {
             if (event.nativeEvent.isComposing) return

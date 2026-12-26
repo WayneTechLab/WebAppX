@@ -3,9 +3,14 @@ import { wordOperations, type Lexicon } from './lexicon.ts'
 import { convertOperation } from './convert.ts'
 import { examples, parseEnglish, type EnglishStep } from './language.ts'
 import { textOperations } from './text-ops.ts'
+import { missingInput, supplyInput, type PlanningState } from './planner.ts'
+import { planProposals, proposalRequest } from './proposals.ts'
+import { checkNumericResult } from './result-checks.ts'
 import { approveChange, checkChange, learnedAnswer, notebookOperations, type Change, type Notebook } from './notebook.ts'
 
 type BranchData = {
+  planning?: PlanningState
+  userSource?: string
   noteKey?: string
   word?: string
   conversion?: { value: number; unit: string }
@@ -53,6 +58,7 @@ type Pending = (Change | { type: 'observe'; fields: string[] } | { type: 'plan';
 }
 
 export type LocalAnswer = BranchData & {
+  checked?: string
   pending?: Pending
   route: keyof typeof routeLabels
   content: string
@@ -248,10 +254,17 @@ function command(line: string, context: LocalContext): LocalAnswer {
   return operate(opcode.toLowerCase(), line.slice(opcode.length).trim(), context)
 }
 
+function checked(answer: LocalAnswer): LocalAnswer {
+  if (answer.route !== 'calc' && answer.route !== 'convert') return answer
+  const receipt = checkNumericResult(answer)
+  return receipt ? { ...answer, checked: receipt } : clarify('I couldn’t verify this number. Check the inputs and try again.')
+}
+
 function operate(opcode: string, args: string, context: LocalContext): LocalAnswer {
   const operation = operations.get(opcode)
   if (!operation) return clarify('Unknown command. Send `##help` to see the local commands.')
-  const answer = operation.run(args, context)
+  const answer = checked(operation.run(args, context))
+  if (answer.textInput) answer.userSource = args ? answer.textInput : context.userSource
   if (answer.pending && answer.pending.type !== 'observe' && answer.pending.type !== 'plan') {
     const error = checkChange(answer.pending, context, reserved)
     if (error) return clarify(error)
@@ -265,8 +278,9 @@ const knownFAQ = (text: string) => Boolean(findHelpDeskAnswer(text) ?? shortcut(
  * rendered answer nor text supplied by a tool is parsed as an instruction. */
 export function replyContext(answer?: BranchData & Pick<LocalAnswer, 'content' | 'sources'>) {
   if (!answer) return {}
-  const { word, calculation, conversion, observations, noteKey, textInput } = answer
-  return { word, calculation, conversion, observations, noteKey, textInput: textInput ?? answer.content, textSources: answer.sources,
+  const { word, calculation, conversion, observations, noteKey, textInput, userSource, planning } = answer
+  if (planning && !planning.complete) return { planning }
+  return { word, calculation, conversion, observations, noteKey, planning, userSource, textInput: textInput ?? answer.content, textSources: answer.sources,
     resultText: calculation?.result ?? (conversion ? conversion.value + ' ' + conversion.unit : answer.content) }
 }
 
@@ -282,7 +296,7 @@ function englishAnswer({ op, args, capture, value, target }: EnglishStep, ctx: L
       Object.values(examples).map(example => '- ' + example).join('\n'),
   }
   if (op === 'calc' && /^[a-z]/i.test(args)) {
-    return calculationReply(args, ctx.calculation) ?? clarify('Start with a calculation or reply to a calculation result.')
+    return checked(calculationReply(args, ctx.calculation) ?? clarify('Start with a calculation or reply to a calculation result.'))
   }
   if (target === 'all') return operate('##recall', '', { ...ctx, noteKey: undefined })
   if (target === 'selected') {
@@ -318,7 +332,7 @@ function runEnglish(steps: EnglishStep[], ctx: LocalContext, chain = steps.lengt
   }
   const answers: LocalAnswer[] = []
   for (const [index, step] of steps.entries()) {
-    const answer = englishAnswer(step, ctx)
+    const answer = missingInput(steps.slice(index), ctx) ?? englishAnswer(step, ctx)
     if (chain) answer.command = step.phrase
     answers.push(answer)
     if (answer.route === 'clarify') break
@@ -334,6 +348,17 @@ function runEnglish(steps: EnglishStep[], ctx: LocalContext, chain = steps.lengt
 /** One local answer per operation. Only unrecognized ordinary prose goes to generation. */
 export function routeHelpDesk(input: string, context: LocalContext): LocalAnswer[] | undefined {
   const text = input.trim()
+  const plan = context.planning
+  if (plan && (plan.kind === 'input' || !plan.complete)) {
+    if (/^(?:cancel|stop|never mind|nevermind)[.!]?$/i.test(text)) return [clarify('Canceled. No further steps ran.')]
+    if (!text || text.length > 2000) return [{ ...clarify('Please use 1–2,000 characters.'), planning: plan }]
+    if (plan.kind === 'proposals') return [planProposals(text, plan)!]
+    const steps = supplyInput(plan, text)
+    if (!steps) return [{ ...clarify('Which destination unit should I use? Try “miles” or “meters”.'), planning: plan }]
+    const answers = runEnglish(steps, { ...context, planning: undefined })
+    if (answers[0].route === 'clarify') answers[0].planning = plan
+    return answers
+  }
   const exact = docs(findHelpDeskAnswer(text))
   if (exact) return [exact]
   if (text.startsWith('##')) {
@@ -344,6 +369,11 @@ export function routeHelpDesk(input: string, context: LocalContext): LocalAnswer
     return lines.map(line => lines.length === 1 ? command(line, context) : { ...command(line, context), command: line })
   }
   const parsed = parseEnglish(text, knownFAQ)
+  // An explicit sequence has its own steps and approval boundaries. Only
+  // infer a workflow for a goal that has no such sequence.
+  if (Array.isArray(parsed) && parsed.length > 1) return runEnglish(parsed, context)
+  const proposal = planProposals(text, plan, context.userSource)
+  if (proposal) return [proposal]
   if (parsed && 'error' in parsed) return [clarify(parsed.error)]
   if (parsed?.length === 1 && !context.calculation && parsed[0].op === 'calc' && /^[a-z]/i.test(parsed[0].args)) return
   if (parsed) return runEnglish(parsed, context)
@@ -374,7 +404,7 @@ export function modelThread(messages: readonly Turn[], question: Turn) {
 
 function reserved(key: string) {
   // Parse only. Running a proposed "learn" question here would recurse.
-  return key.startsWith('#') || Boolean(parseEnglish(key, knownFAQ))
+  return key.startsWith('#') || proposalRequest(key) || Boolean(parseEnglish(key, knownFAQ))
 }
 
 const observationFields = ['viewport', 'language', 'theme', 'motion', 'network']
@@ -439,7 +469,7 @@ function confirmStep(pending: Pending, ctx: LocalContext, read: (key: string) =>
   }
   const links = results.flatMap(answer => answer.sources ?? [])
   return { answer: {
-    ...results.at(-1), route: 'plan',
+    ...results.at(-1), route: 'plan', checked: undefined,
     content: results.map((answer, i) => '### ' + (i + 1) + '. ' + routeLabels[answer.route] + '\n\n' + answer.content).join('\n\n'),
     sources: [...new Map(links.map(source => [source.url, source])).values()],
   } }

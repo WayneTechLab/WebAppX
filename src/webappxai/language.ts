@@ -41,7 +41,7 @@ const polite = (s: string) => s.trim().replace(/^(?:(?:can|could|would) you )?(?
 const reference = /^(?:it|that|this|them|those|the result|the same word)$/i
 
 function vocabulary(text: string) {
-  if (/^(?:what does (?:that|it) mean|definition|define (?:that|it))$/i.test(text)) return request('define')
+  if (/^(?:what does (?:that|it) mean|definition|define(?: (?:that|it))?)$/i.test(text)) return request('define')
   const definition = /^(?:define (.+)|what does (.+) mean|(?:what is |what['’]s |give me |show me |tell me )?(?:the )?(?:meaning|definition) of (.+))$/i.exec(text)
   if (definition) return request('define', unquote(definition[1] || definition[2] || definition[3]))
   const synonyms = /^(?:(?:give(?: me)?|show(?: me)?|list|find|suggest|what are|what is|what['’]s) )?(?:(?:its|some|a|the) )?(?:synonyms?|another word|alternatives)(?: for (.+))?$/i.exec(text)
@@ -116,7 +116,7 @@ function textWork(text: string) {
   if (extract) return request('extract', unquote(extract[1] ?? ''))
   const summarize = /^(?:summari[sz]e|give me a summary of)(?: (?:it|that|this|them|these notes|the (?:results|details|text|steps|following)))?(?:\s*:\s*(.+))?$/i.exec(text)
   if (summarize) return request('summarize', unquote(summarize[1] ?? ''))
-  const report = /^(?:(?:write|create|prepare|draft|make|generate) (?:a |the )?(?:short )?report|turn (?:that|this|it|them) into a report)(?: (?:from|on|using) (?:it|that|this|them|these notes|the results))?(?:\s*:\s*(.+))?$/i.exec(text)
+  const report = /^(?:(?:write|create|prepare|draft|make|generate) (?:me )?(?:a |the )?(?:short |professional )?(?:client |project |status )?report|turn (?:that|this|it|them|these notes) into a (?:client )?report)(?: for (?:the |my |a )?client)?(?: (?:from|on|using) (?:it|that|this|them|(?:these |my )?notes|the results))?(?:\s*:\s*(.+))?$/i.exec(text)
   if (report) return request('report', unquote(report[1] ?? ''))
   const classify = /^(?:classify|categorize)(?: (?:this|that|it|them)(?: (?:message|request|ticket))?)?(?:\s*:\s*(.+))?$/i.exec(text)
   if (classify) return request('classify', unquote(classify[1] ?? ''))

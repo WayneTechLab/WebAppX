@@ -13,7 +13,13 @@ function textOperation(
     run(args, context) {
       const textInput = args.trim() || context.textInput?.trim()
       const content = textInput && textInput.length <= 2000 && render(textInput)
-      if (content) return { route, content, textInput, ...(!args && context.textSources ? { sources: context.textSources } : {}) }
+      if (content && textInput) {
+        const answer = { route, content, textInput, ...(!args && context.textSources ? { sources: context.textSources } : {}) }
+        if (route !== 'report' && route !== 'summarize') return answer
+        return checkSourceText(route, content, textInput)
+          ? { ...answer, checked: 'Checked wording against the supplied text' }
+          : { route: 'clarify', content: 'I couldn’t trace the statements to your text. Please send the notes as plain sentences.' }
+      }
       const hint = route === 'compare' ? 'Separate two texts with | or vs.' : 'Supply text or reply to a text answer.'
       return { route: 'clarify', content: hint + ' Try ##' + route + ' ' + example }
     },
@@ -97,14 +103,41 @@ function summarize(source: string) {
 
 function report(source: string) {
   const lines = sentences(source)
+  if (!lines.length) return
   const risks = lines.filter(line => concern.test(line))
   const next = lines.filter(line => action.test(line))
+  const { details, linked } = facts(source)
   return [
     '### Summary', summarize(source),
-    '### Details from your notes', facts(source).details,
+    '### Details from your notes', details,
+    ...(linked.length ? ['### Linked statements', bullets(linked)] : []),
     ...(risks.length ? ['### Items to review', bullets(risks)] : []),
     '### Next steps', next.length ? bullets(next) : 'No explicit next step found. Confirm the action, owner and deadline.',
   ].join('\n\n')
+}
+
+// Check the actual rendered text. A number appearing somewhere in the notes
+// is insufficient evidence for an attribution to a different person.
+export function checkSourceText(route: 'report' | 'summarize', content: string, source: string) {
+  const lines = sentences(source)
+  const blocks = content.split('\n\n')
+  if (route === 'report' && blocks.shift() !== '### Summary') return false
+  const summary = blocks.shift()
+  if (!summary || !lines.some((line, i) => summary === line ||
+    (summary.startsWith(line + ' ') && lines.indexOf(summary.slice(line.length + 1)) > i))) return false
+  if (route === 'summarize') return !blocks.length
+  if (blocks.shift() !== '### Details from your notes' || blocks.shift() !== facts(source).details) return false
+  while (blocks.length) {
+    const heading = blocks.shift()
+    const body = blocks.shift()
+    if (!body || !['### Linked statements', '### Items to review', '### Next steps'].includes(heading!)) return false
+    const last = heading === '### Next steps'
+    if (last && blocks.length) return false
+    if (last && body === 'No explicit next step found. Confirm the action, owner and deadline.') return !lines.some(line => action.test(line))
+    if (!body.split('\n').every(row => row.startsWith('- ') && lines.includes(row.slice(2)))) return false
+    if (last) return true
+  }
+  return false
 }
 
 function compare(source: string) {

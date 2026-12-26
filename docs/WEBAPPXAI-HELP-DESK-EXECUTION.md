@@ -1,5 +1,55 @@
 # WebAppXai Help Desk execution checkpoint
 
+## Context-aware planning and verification
+
+**Local goal complete.** A user can ask for a decision, supply missing facts
+in a reply, and see exactly which checks ran before the result was shown.
+This work runs in the WebAppX Help Desk. The private model pin is unchanged.
+
+- [x] Infer the terms to collect for a two-quote decision. Compare USD
+  prices, dates and warranty lengths. Ask about tradeoffs and explain
+  ties without inventing a preference. Keep corrections branch-local.
+- [x] Pause missing text, word or conversion inputs and resume the saved
+  steps. Keep supplied text literal and preserve approval boundaries.
+- [x] Verify arithmetic by inversion, conversions by reverse scaling, and
+  differences and recommendations by reconstructing the inputs and checking
+  the ordering. Check extracted wording against the original notes.
+- [x] Reject altered calculations, invalid dates, conflicting labels,
+  unsupported currencies, wrong-field replies and swapped attributions.
+- [x] Test offline with the guest template and a signed-in emulator user.
+
+### Acceptance evidence
+
+The [shared Chrome flow](../integrations/webappxai/benchmark/planner-flow.mjs)
+asked for missing warranty information and rejected a price supplied instead.
+With that gap filled, the price branch chose Beacon ($1,500 less) and the
+completion branch chose Atlas (16 days earlier). Correcting Atlas to $9,950
+made it $550 cheaper on a new branch. The initial report stayed unchanged.
+The flow also checked a report from notes, 54 − 12 → 42 → 48, a conversion
+through miles back to 8,000 meters, and a literal “then observe” in a report.
+
+Chrome 159 completed the guest and signed-in runs with zero offline requests.
+The signed-in local planner and English chain triggered zero generation calls.
+With the same private checkpoint, the separate replay matched 40/40 original
+cases, 13/13 fresh cases and both model follow-ups (35 generation calls).
+The disposable emulator account was deleted. These are regression checks
+for the specified workflows. They do not measure general model accuracy.
+
+Run `npm run webappxai:test` for the local suites. With Vite running, run
+`node integrations/webappxai/benchmark/planner.mjs http://127.0.0.1:55763`
+using the active loopback port. The guest harness requires Google Chrome
+and no weights. See [the walkthrough](../wiki/WebAppXai-Help-Desk.md#plan-a-decision-in-a-thread).
+
+### Scope
+
+The [planner](../src/webappxai/planner.ts) stores unfinished steps on the
+selected answer. The [proposal workflow](../src/webappxai/proposals.ts)
+accepts two named bids with comparable terms. The
+[numeric checks](../src/webappxai/result-checks.ts) and
+[text checks](../src/webappxai/text-ops.ts) verify consistency against
+local inputs. External accuracy, unstructured model replies, extra decision
+criteria and real-world vendor selection remain outside these checks.
+
 ## Plain-English routing goal
 
 **Complete.** All 20 operations can run from English requests without
@@ -11,7 +61,7 @@ to the existing operations. Only user instructions enter the parser.
 - [x] Keep exact FAQ matches first and retain citations on derived summaries.
 - [x] Support optional plan previews and up to 20 operations per message.
 - [x] Pause before each change or browser reading. Cancel the remaining
-  steps on refusal and stop when required input is missing or incompatible.
+  steps on refusal and pause when required input is missing or incompatible.
 - [x] Keep pasted source blocks literal. Bind a correction to the selected
   key even when its value contains an equals sign. Ask for a key when
   “recall it” has no selected note.

@@ -14,6 +14,81 @@ the input, **Enter** to send, or **Esc** to dismiss. Tapping a suggestion
 also completes the input. Answers can show headings, steps, tables, code
 and pinned source links. The FAQ is available without a model download.
 
+## Plan a decision in a thread
+
+Open **Help** and send *Compare two contractor proposals and prepare a
+client report*. The local planner asks for the terms it needs. Use
+**Reply to answer** on the card you want to continue. An unthreaded
+message starts a new question. You can try this as a guest.
+
+1. Reply to **Details needed** with the two lines below. Use **Shift+Enter**
+   between lines if typing.
+
+   > Atlas: $12,000, completion 2027-04-15, warranty 2 years.
+   >
+   > Beacon: $10,500, completion 2027-05-01.
+
+2. Reply *3 years* when the planner asks for Beacon’s warranty. A price
+   in that slot leaves the existing price alone.
+3. On the comparison, reply *Price matters most*. Beacon costs $1,500
+   less and offers another year of coverage.
+4. On that same comparison, reply *Earliest completion*. Atlas finishes
+   16 days earlier. The first report stays unchanged.
+5. On the **price** report, reply *Atlas: $9,950*. The revised report
+   recommends Atlas and shows the new $550 saving. The original quote
+   still appears on the other branches.
+
+Use two distinct names followed by a colon, positive dollar amounts in
+USD, exact dates in YYYY-MM-DD format and whole years or months of warranty.
+Use *no warranty* for zero coverage. If several fields are missing, name
+the contractor on each line. The planner checks calendar dates, compares
+prices in cents and converts warranties to months. It asks which term
+matters most when the offers trade advantages. An offer that matches or
+beats the other on every term and leads on at least one can win directly.
+Identical terms produce a tie. Review scope, fees and exclusions yourself.
+
+### Resume a missing step
+
+| Send | Reply on the question | Expected result |
+| --- | --- | --- |
+| Write a professional report for my client | Ana owns 12 tickets. Ben will review them on Friday. | A report with both statements and the next step |
+| Convert 8 km then convert it to meters | miles | About 4.971 miles, then 8,000 meters |
+| Define then give me synonyms | durable | A definition and related words grouped by meaning |
+| Summarize this then write a client report | A block of project notes | Both results use the original notes |
+
+Text supplied to a missing step stays literal. Words such as “then observe”
+inside your notes cannot add a browser reading. Previously requested
+readings and notebook changes still need separate approvals. Reply *cancel*
+to stop that continuation. **Clear chat**, closing Help or changing accounts
+discards the in-memory conversation and unfinished steps.
+
+### What Checked means
+
+The receipt describes a specific test. Arithmetic runs through an inverse
+operation. Unit conversions use separate scales to convert back within
+rounding tolerance. The proposal planner reconstructs both quotes from the
+differences and checks the ranking. Summaries and reports match selected
+sentences to the source text. A failed check stops that step.
+
+These checks establish consistency with the inputs. They cannot establish
+whether the original statements are true. Open-ended model replies have no
+automatic verification label.
+
+### Test the planner offline
+
+With the WebAppX Vite server running, use
+`node integrations/webappxai/benchmark/planner.mjs http://127.0.0.1:55763`
+and substitute your loopback port. The test opens Chrome, loads Help and
+takes the tab offline. It exercises missing values, alternative priorities,
+a corrected quote, a literal source, chained conversions, calculations and
+clearing. The guest check also closes and reopens Help with an unfinished
+reply and checks the browser storage snapshot.
+
+Chrome 159 completed the flow as a guest and with the private model loaded
+through the local Auth emulator. There were zero offline requests. The
+planner used zero generation calls. The separate model replay matched
+40/40 original cases, 13/13 fresh cases and two threaded follow-ups.
+
 ## Chain requests in plain English
 
 Open **Help** and choose **Try a chain**, or type directly. For example,
