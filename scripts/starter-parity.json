@@ -325,7 +325,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root styling includes native workspace/accessibility surfaces; the starter stylesheet remains the smaller standalone scaffold.",
-      "rootSha256": "637556275f5ac480798236cf4fb3857f54dada809c5cb0ed0cf9ed721155e0e6",
+      "rootSha256": "262d4ce2d169734b005fa496b7b25265ade2fe641c87e76c9b7e27379ea10e24",
       "starterSha256": "8977350cb6cef892bfeb9d921f9c036eb283fc1c3132572f2a375dd3d9c7a865"
     },
     {

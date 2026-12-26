@@ -36,6 +36,11 @@ html {
   overflow-wrap: anywhere;
 }
 
+/* A scrollable report can grow to keep whole words together in its columns. */
+.portal-focus.overflow-x-auto > table {
+  overflow-wrap: normal;
+}
+
 html[data-wtl-line-spacing='relaxed'] #content :where(p, li, dd, dt, blockquote) {
   line-height: 1.9 !important;
 }

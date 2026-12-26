@@ -46,6 +46,18 @@ try {
       await page.setViewportSize({width,height})
       const overflow = await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-window.innerWidth))
       data.layout.push({path,width,height,overflow})
+      if (path==='/hr/demo/admin/reports' && width===320) {
+        const table = page.getByRole('region',{name:'Workforce report table'})
+        const heading = table.getByRole('columnheader',{name:'Department'})
+        assert.equal(await heading.evaluate(el=>{
+          const range=document.createRange()
+          range.selectNodeContents(el)
+          return range.getClientRects().length
+        }),1,'Department heading must stay on one line inside the scrollable report')
+        await table.focus()
+        await page.keyboard.press('ArrowRight')
+        await page.waitForFunction(()=>document.activeElement.scrollLeft>0,undefined,{timeout:2000})
+      }
       if (['/','/contact','/portals'].includes(path) && width===390) await page.screenshot({path:dir+'/'+(path.slice(1)||'home')+'-mobile.png'})
     }
     if (data.routes.length%20===0) console.log('Routes checked',data.routes.length)
