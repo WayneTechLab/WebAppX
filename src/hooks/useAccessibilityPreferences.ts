@@ -1,3 +1,4 @@
+import { loadDisplay, saveDisplay, onLocalChoice } from '@/lib/display-storage'
 import { useEffect, useState } from 'react'
 
 export type TextScale = 'default' | 'large' | 'x-large'
@@ -13,8 +14,6 @@ export type AccessibilityPreferences = {
   motion: Motion
 }
 
-const STORAGE_KEY = 'sfwa-wtl:accessibility-preferences'
-
 export const defaultAccessibilityPreferences: AccessibilityPreferences = {
   textScale: 'default',
   lineSpacing: 'default',
@@ -25,7 +24,7 @@ export const defaultAccessibilityPreferences: AccessibilityPreferences = {
 
 function readPreferences(): AccessibilityPreferences {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
+    const saved = loadDisplay()
     if (!saved) return defaultAccessibilityPreferences
 
     const parsed = JSON.parse(saved) as Partial<AccessibilityPreferences>
@@ -49,12 +48,9 @@ export function useAccessibilityPreferences() {
 
   useEffect(() => {
     applyPreferences(preferences)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences))
-    } catch {
-      // Private browsing or a locked-down browser can reject local storage.
-      // The preferences still apply for the active session.
-    }
+    const persist = () => saveDisplay(JSON.stringify(preferences))
+    persist()
+    return onLocalChoice(persist)
   }, [preferences])
 
   function updatePreference<Key extends keyof AccessibilityPreferences>(

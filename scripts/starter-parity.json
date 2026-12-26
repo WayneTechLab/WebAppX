@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "reviewed-starter-parity",
   "review": {
-    "sourceBase": "89d03b4353dd4f4f28709216e69c7823c7cebaf2",
-    "reviewedOn": "2026-11-27"
+    "sourceBase": "76f6bac9f706d052ebbe414c1a487652b444e8d5",
+    "reviewedOn": "2026-12-26"
   },
   "starterDirectory": ".SYSTEMX/Template/starter",
   "publicRoots": [
@@ -146,7 +146,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root Hosting routes signed-in model asset requests to a private Functions endpoint and applies a worker-specific inference policy. The starter serves its standalone app.",
-      "rootSha256": "315636e62f92dec89f7adac05309abf04ebd6efaff5cf088f58d354fe5aa55b6",
+      "rootSha256": "78d806d1e2682a76432c837a0ddaae00edd9d547eb2faed11568d88d919ba61f",
       "starterSha256": "f5cbf9d99d5cc271b000d493982ae9f1481aa1ed4c92d4f35dc4ecbe8b9c48eb"
     },
     {
@@ -170,7 +170,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root application title and description identify the full template; the starter keeps independently reviewed scaffold metadata.",
-      "rootSha256": "15c4b21da48c9f9b040e901867dcb6c075c783dbf6e9313b175e3e1e4bcbd862",
+      "rootSha256": "808dcf1d19f27d5599d2c79a85ef4bcb76434327bac7e89bf727492b19eb7f27",
       "starterSha256": "2d675d2b14f064775b433688c3ce8e9589f09a7cf40a92aa916e1680ac1459e9"
     },
     {
@@ -180,7 +180,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Separate reviewed lockfiles retain their own complete dependency trees; shared root metadata is checked without regenerating either lock.",
-      "rootSha256": "2f211bd29b008ad2afac6c1c475cec6bd899d7b2666546a22deb4f1d61174f86",
+      "rootSha256": "6c1c26a0071d5cd13e618b0cbc462aff98388de791eab3479104e9b53fe8da3f",
       "starterSha256": "7860c910eb969529094927a7da8057e65c1d40bf981b7f8d055719b6a1be36b0"
     },
     {
@@ -245,7 +245,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root footer links the expanded native portal/documentation surfaces; the starter retains its smaller standalone navigation.",
-      "rootSha256": "08ae07d1d39657afb6e0eccf288048e0f3e87d3e8e9722844bc2601b68935d60",
+      "rootSha256": "dff8c9efefa9d9679a1cb3f2d6b8d69e44873037bbf68f59190ee5840841265c",
       "starterSha256": "1f8644e358b2b2eabb7c036eb8c278b2ef4a77fb391f364f5459d586b1b9f9b0"
     },
     {
@@ -265,7 +265,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root navigation includes the native portals and host product surfaces; the starter keeps only base scaffold destinations.",
-      "rootSha256": "d197b3e8b34142612a4d30408e8f49d24cea265297ef6b1aa08af2743536e41b",
+      "rootSha256": "0ce4bdec407f17f9f0823fa3681302d329fdda9fd777a2e24eec83c4af6d8dda",
       "starterSha256": "3971145de31c1601c2fc0915844021a007cd6086e01a2ec9b07002029ef41ea8"
     },
     {
@@ -315,7 +315,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root supports its expanded accessibility and motion controls; the starter keeps its separately reviewed standalone preference implementation.",
-      "rootSha256": "a7c4f2aedca7f6209dfd76c77aabd8bca989130c4132b993a3baee2fe4fbf4c3",
+      "rootSha256": "dabc53ca22b56b0c0d0802407fd3be8973ddf2e617d10863e11fc4a40fabbffc",
       "starterSha256": "ba058f5ea2dcd67c002b481bf60945e67fe8ec90f029b9460b1afcd8d7cd42b2"
     },
     {
@@ -325,7 +325,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root styling includes native workspace/accessibility surfaces; the starter stylesheet remains the smaller standalone scaffold.",
-      "rootSha256": "0f0f9ad6a7f8e91699dfdb0216528023f8ca322205893369aa39415a59896b20",
+      "rootSha256": "637556275f5ac480798236cf4fb3857f54dada809c5cb0ed0cf9ed721155e0e6",
       "starterSha256": "8977350cb6cef892bfeb9d921f9c036eb283fc1c3132572f2a375dd3d9c7a865"
     },
     {
@@ -367,7 +367,7 @@
       "hashMode": "utf8-lf-sha256",
       "reason": "The full template links to foundation walkthrough and portal setup guides. The starter keeps its standalone onboarding examples.",
       "starterSha256": "e0ebc8421fcfb9780640327cd982e61f4a3050ba04f8f16b4dc09d283fad09ce",
-      "rootSha256": "cfdf920c387c59535d5eef541aec1f6d31d7ac1e2e9c0c255d0cf0133e589dee"
+      "rootSha256": "1a71cb65a82d9739e237972d0f3312677f2e59f2c9dc6412e3e810d2f43a0bee"
     },
     {
       "group": "app",
@@ -376,7 +376,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root home introduces the full WebAppX template and portal entry points; starter home describes its standalone scaffold.",
-      "rootSha256": "cf753da247db7e2a66b667510ed211d879a39b77a6c122d672a97ee609a25aa6",
+      "rootSha256": "417afb093d84a2ebde811a044bce2ea432efc983d13557d0cfeaa83c32ae6d43",
       "starterSha256": "949e2a8d23073387cc65512e42687a65ba50a467069418373676f14671e67f3d"
     },
     {
@@ -410,7 +410,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root routes mount native HR/CMS/CRM and retained workspace providers; starter router includes only its finite scaffold routes.",
-      "rootSha256": "c7d7458003ed602b8796577e8e8749885153e0c71eab3a844373c91f0d7949b4",
+      "rootSha256": "a58ee9783674426bc6c48c726e3647214aa058e397c05a4bddec8bb9b3021170",
       "starterSha256": "93007f3aa051fe08b9e63dfa5c1fbb2b6e6a175501e324532115fc552362b180"
     },
     {
@@ -444,7 +444,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root Vite registers Gusto mock endpoints, the authenticated local model gateway and browser inference assets, and emits a data-only Help Desk catalog chunk. The starter has a standalone Vite configuration.",
-      "rootSha256": "8dcab839165066456f0333cc9f507d44d6b6f9afe87fb1bbec2102704e01bf91",
+      "rootSha256": "b448af0306febc48b28a48d038ccf12c0e7bf3c08d21a83facd39e6f317d8108",
       "starterSha256": "a0222387726fb212a8e54a4206c8f9c2671372ef65b61493795ffc1096517c5d"
     }
   ]

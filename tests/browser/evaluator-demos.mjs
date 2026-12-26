@@ -18,7 +18,6 @@ const recovery = {
   lead: 'Browser Smoke Fiction', email: 'browser-smoke@fixture.invalid', company: 'Fictional Browser Smoke Studio',
 }
 const modules = ['hr', 'cms', 'crm']
-const auxiliaryKey = 'sfwa-wtl:accessibility-preferences'
 const historyKey = 'webappx.demo.restore-points'
 
 async function exportAll(page, artifactDir, label) {
@@ -55,7 +54,7 @@ async function initial(page, context, origin, artifactDir, seed, label) {
   const exported = await exportAll(page, artifactDir, label)
   assert.deepEqual(exported.workspaces, seed.workspaces, 'The entire fresh native state equals the validated named seed')
   const records = await saves(context, origin)
-  assert.deepEqual(records.map(item => item.name), [auxiliaryKey], 'A fresh owned context has no domain saves or restore history')
+  assert.deepEqual(records.map(item => item.name), [], 'A fresh owned context has no domain saves or restore history')
   return { ...exported, auxiliary: records }
 }
 

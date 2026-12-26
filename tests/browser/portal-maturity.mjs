@@ -217,7 +217,7 @@ async function hrJourney({ page, context, origin, artifactDir, seed, checks }) {
   assert.deepEqual(await snapshot(page, artifactDir, 'hr-06-confirmed-deletion-refreshed'), expected)
   const saved = await slots(context, origin)
   assert.deepEqual(JSON.parse(saved['webappx.demo.hr']), { schemaVersion: 1, module: 'hr', data: expected.hr })
-  assert.deepEqual(Object.keys(saved).sort(), ['sfwa-wtl:accessibility-preferences', 'webappx.demo.hr'])
+  assert.deepEqual(Object.keys(saved).sort(), ['webappx.demo.hr'])
   checks.push('WX-0157/WX-0158: an owner edits only an unpaid draft; submitted/paid rows expose no edit/delete controls, and confirmed draft deletion preserves every approved/consumed entry and frozen receipt after reload')
   return { expectedPayroll: maturePayroll, finalWorkflow: workflow, literalPeriod: maturePayroll.period, ratesCents: { avery: 2500, morgan: 4000, futureAvery: 3500 } }
 }

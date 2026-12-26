@@ -1,8 +1,25 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { CircleHelp, ExternalLink, MessageCircle, X } from 'lucide-react'
 import { AppLink } from '@/components/navigation/AppLink'
 import type { HelpDeskMode } from '@/config/siteControls'
-import { WebAppXaiPanel } from './WebAppXaiPanel'
+
+const WebAppXaiPanel = lazy(() => import('./WebAppXaiPanel')
+  .then(({ WebAppXaiPanel }) => ({ default: WebAppXaiPanel }))
+  .catch(() => ({ default: QuickHelp })))
+
+function QuickHelp() {
+  return (
+    <div className="my-3 text-sm">
+      <p role="status">Chat could not load. Reconnect and refresh to try again.</p>
+      {quickAnswers.map(({ question, answer }) => (
+        <details key={question} className="py-2">
+          <summary className="cursor-pointer font-semibold">{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
 
 const quickAnswers = [
   {
@@ -37,7 +54,7 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
       if (panelRef.current && !panelRef.current.contains(event.target as Node)) setOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') dismiss()
+      if (event.key === 'Escape' && !event.defaultPrevented) dismiss()
     }
     document.addEventListener('mousedown', closeOnOutsideClick)
     document.addEventListener('keydown', closeOnEscape)
@@ -89,7 +106,9 @@ export function HelpDeskChat({ mode }: { mode: HelpDeskMode }) {
             </button>
           </div>
 
-          <WebAppXaiPanel quickAnswers={quickAnswers} closeHelp={() => setOpen(false)} />
+          <Suspense fallback={<p role="status" className="my-3 text-sm">Loading help…</p>}>
+            <WebAppXaiPanel quickAnswers={quickAnswers} closeHelp={() => setOpen(false)} />
+          </Suspense>
 
           <div className="mt-2 flex items-center border-t border-neutral-200 pt-1">
             <AppLink

@@ -55,7 +55,7 @@ async function baseline(page, context, origin, artifactDir, seed, label) {
   await expect(page.getByRole('heading', { name: 'Choose a portal.', exact: true })).toBeVisible()
   assert.deepEqual(await exportWorkspaces(page, artifactDir, label), seed.workspaces, 'Fresh native defaults must equal the complete reviewed named synthetic seed')
   const saves = await savedState(context, origin)
-  assert.deepEqual(saves.map(item => item.name), ['sfwa-wtl:accessibility-preferences'], 'A fresh context must have no native workspace saves or restore history')
+  assert.deepEqual(saves.map(item => item.name), [], 'A fresh context must have no native workspace saves or restore history')
   return saves
 }
 

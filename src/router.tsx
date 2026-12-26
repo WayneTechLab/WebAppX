@@ -1,3 +1,4 @@
+import { updatePageMetadata } from '@/lib/page-metadata'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Layout } from '@/components/layout/Layout'
 import { NAVIGATION_EVENT, getNavigationCommit, normalizePath, subscribeNavigationCommits } from '@/lib/navigation'
@@ -28,7 +29,7 @@ const portalRuntime = createPortalRuntime(
 )
 
 function getPathname() {
-  return normalizePath(window.location.pathname)
+  return normalizePath(window.location.pathname.replace(/\/index\.html$/, ''))
 }
 
 function renderPage(pathname: string) {
@@ -75,6 +76,7 @@ function renderPage(pathname: string) {
 
 function RoutedContent() {
   const [pathname, setPathname] = useState(getPathname)
+  useEffect(() => updatePageMetadata(pathname), [pathname])
   const commit = useSyncExternalStore(subscribeNavigationCommits, getNavigationCommit, () => null)
   // A store notification can precede the router's pathname update. Focus only
   // after this render contains the accepted destination, including same-path hashes.

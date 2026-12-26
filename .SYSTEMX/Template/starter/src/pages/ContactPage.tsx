@@ -1,95 +1,87 @@
 import { useState, type FormEvent } from 'react'
-import { Mail, MapPin, Send } from 'lucide-react'
+import { Eye } from 'lucide-react'
+
+type Preview = { name: string; email: string; message: string }
+
+const field = 'mt-1 min-h-11 w-full rounded-md border border-neutral-500 px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950'
 
 export function ContactPage() {
-  const [sent, setSent] = useState(false)
+  const [preview, setPreview] = useState<Preview | null>(null)
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setSent(true)
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    setPreview({
+      name: String(data.get('name')).trim(),
+      email: String(data.get('email')).trim(),
+      message: String(data.get('message')).trim(),
+    })
   }
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
+      <p className="text-sm font-semibold uppercase tracking-wide text-neutral-600">
         Contact
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-        A basic contact page.
+        Preview a contact message
       </h1>
-      <p className="mt-5 text-lg leading-8 text-neutral-600">
-        This placeholder form is ready to connect to a backend or email service.
+      <p id="contact-instructions" className="mt-5 max-w-2xl text-lg leading-8 text-neutral-600">
+        Try this demo with fictional details. All fields are required. The form
+        shows a preview in this tab and never sends a message.
       </p>
 
       <div className="mt-10 grid gap-10 md:grid-cols-2">
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          aria-label="Contact demo"
+          aria-describedby="contact-instructions"
+          onSubmit={handleSubmit}
+          onInput={() => setPreview(null)}
+          onReset={() => setPreview(null)}
+          className="space-y-4"
+        >
           <div>
-            <label htmlFor="name" className="block text-sm font-medium">
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              required
-              className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
-            />
+            <label htmlFor="name" className="block text-sm font-medium">Name</label>
+            <input id="name" name="name" autoComplete="name" required maxLength={120} pattern=".*\S.*" title="Enter a name." className={field} />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
-            />
+            <label htmlFor="email" className="block text-sm font-medium">Email</label>
+            <input id="email" name="email" type="email" autoComplete="email" required maxLength={254} className={field} />
           </div>
           <div>
-            <label htmlFor="message" className="block text-sm font-medium">
-              Message
-            </label>
+            <label htmlFor="message" className="block text-sm font-medium">Message</label>
             <textarea
               id="message"
               name="message"
               rows={4}
               required
-              className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
+              maxLength={2000}
+              onChange={({ currentTarget }) => currentTarget.setCustomValidity(
+                currentTarget.value && !currentTarget.value.trim() ? 'Enter a message.' : '',
+              )}
+              className={field}
             />
           </div>
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
-          >
-            <Send className="h-4 w-4" /> Send message
-          </button>
-          {sent && (
-            <p className="text-sm font-medium text-neutral-700">
-              Thanks. This demo form is not connected yet.
-            </p>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800">
+              <Eye aria-hidden="true" className="h-4 w-4" /> Preview message
+            </button>
+            <button type="reset" className="min-h-11 px-2 text-sm font-semibold underline underline-offset-4">Clear form</button>
+          </div>
         </form>
 
-        <div className="space-y-6">
-          <div className="flex items-start gap-3">
-            <Mail className="mt-1 h-5 w-5 text-neutral-700" />
-            <div>
-              <h3 className="font-semibold">Email</h3>
-              <p className="text-sm text-neutral-600">
-                hello@example.com
-              </p>
+        <div className="min-w-0 self-start rounded-lg border border-neutral-200 bg-neutral-50 p-5 [overflow-wrap:anywhere]">
+          <h2 className="font-semibold">Message preview</h2>
+          <p role="status" className="mt-2 text-sm text-neutral-700">
+            {preview ? 'Preview ready. No message was sent.' : 'Select Preview message to review your details here.'}
+          </p>
+          {preview && (
+            <div className="mt-5 space-y-3 border-t border-neutral-300 pt-5">
+              <p className="font-semibold">{preview.name}</p>
+              <p>{preview.email}</p>
+              <p className="whitespace-pre-wrap">{preview.message}</p>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <MapPin className="mt-1 h-5 w-5 text-neutral-700" />
-            <div>
-              <h3 className="font-semibold">Location</h3>
-              <p className="text-sm text-neutral-600">
-                Anywhere on the web
-              </p>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

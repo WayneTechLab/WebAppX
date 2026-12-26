@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#4f46e5"/>
-  <path d="M17.5 5 9 18h6l-1.5 9L23 13h-6z" fill="#fff"/>
+  <title>WebAppX</title>
+  <style>@media (prefers-color-scheme: dark) { rect { fill: white } path { fill: #0a0a0a } }</style>
+  <rect width="32" height="32" rx="4" fill="#0a0a0a"/>
+  <path d="M5 8h3.6l3 11.7L14.5 8h3l2.9 11.7 3-11.7H27l-4.7 16h-3.6L16 13.6 13.3 24H9.7Z" fill="white"/>
 </svg>

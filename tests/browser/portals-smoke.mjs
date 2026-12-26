@@ -137,7 +137,7 @@ export async function runPortalSmoke({ browser, origin, artifactDir, seed }) {
     const baselineStorage = await context.storageState()
     assert.deepEqual(baselineStorage.cookies, [])
     const auxiliarySaves = baselineStorage.origins.find(item => item.origin === origin)?.localStorage ?? []
-    assert.deepEqual(auxiliarySaves.map(item => item.name), ['sfwa-wtl:accessibility-preferences'], 'A fresh app may save only its default accessibility preference before a domain action')
+    assert.deepEqual(auxiliarySaves.map(item => item.name), [], 'A fresh app must avoid storage until a user choice or domain action')
     checks.push('Fresh browser context exports the complete reviewed named seed')
 
     await openPortal(page, 'People & HR')

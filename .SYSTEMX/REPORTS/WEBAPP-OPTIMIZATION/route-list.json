@@ -1,0 +1,817 @@
+[
+  {
+    "path": "/",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/about",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/services",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/docs",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/login",
+    "classification": "authentication",
+    "indexable": false
+  },
+  {
+    "path": "/admin",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/contact",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/social",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/features",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/faq",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/support",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/security",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/accessibility",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/privacy",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/terms",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/changelog",
+    "classification": "public",
+    "indexable": true
+  },
+  {
+    "path": "/403",
+    "classification": "error",
+    "indexable": false
+  },
+  {
+    "path": "/500",
+    "classification": "error",
+    "indexable": false
+  },
+  {
+    "path": "/offline",
+    "classification": "state",
+    "indexable": false
+  },
+  {
+    "path": "/portals",
+    "classification": "public-directory",
+    "indexable": false
+  },
+  {
+    "path": "/hr",
+    "classification": "public-directory",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo",
+    "classification": "demo-alias",
+    "indexable": false
+  },
+  {
+    "path": "/cms/demo",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/crm/demo",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/sdk",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/company",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/company",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/company/locations",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/company/locations",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/company/taxes",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/company/taxes",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/company/banking",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/company/banking",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/company/pay-schedules",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/company/pay-schedules",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/employees",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/employees",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/employees/employee-001",
+    "classification": "demo-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/employees/employee-001",
+    "classification": "administrative-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/employees/employee-001/onboarding",
+    "classification": "demo-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/employees/employee-001/onboarding",
+    "classification": "administrative-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/employees/employee-001/compensation",
+    "classification": "demo-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/employees/employee-001/compensation",
+    "classification": "administrative-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/contractors",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/contractors",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/contractors/contractor-001",
+    "classification": "demo-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/contractors/contractor-001",
+    "classification": "administrative-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/contractors/contractor-001/onboarding",
+    "classification": "demo-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/contractors/contractor-001/onboarding",
+    "classification": "administrative-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/payroll",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/payroll",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/payroll/payroll-001",
+    "classification": "demo-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/payroll/payroll-001",
+    "classification": "administrative-dynamic",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/payroll/history",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/payroll/history",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/contractor-payments",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/contractor-payments",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/benefits",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/benefits",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/time",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/time",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/time-off",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/time-off",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/documents",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/documents",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/reports",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/reports",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/recruiting",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/recruiting",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/organization",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/organization",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/tasks",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/tasks",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/policies",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/policies",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/assets",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/assets",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/access",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/access",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/training",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/training",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/performance",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/performance",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/cases",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/cases",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/surveys",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/surveys",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/automation",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/automation",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/integrations/gusto",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/integrations/gusto",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/profile",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/profile",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/onboarding",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/onboarding",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/pay",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/pay",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/paystubs",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/paystubs",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/tax-documents",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/tax-documents",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/benefits",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/benefits",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/time",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/time",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/time-off",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/time-off",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/documents",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/documents",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/tasks",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/tasks",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/training",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/training",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/performance",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/performance",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/team",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/team",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/time",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/time",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/time-off",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/time-off",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/tasks",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/tasks",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/performance",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/performance",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/assets",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/assets",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/contractor",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/contractor",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/contractor/profile",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/contractor/profile",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/contractor/onboarding",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/contractor/onboarding",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/contractor/payments",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/contractor/payments",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/contractor/documents",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/contractor/documents",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/contractor/tasks",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/contractor/tasks",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/policies",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/policies",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/assets",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/assets",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/surveys",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/surveys",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/training",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/training",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/requests",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/requests",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/requests",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/requests",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/admin/activity",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/admin/hr/activity",
+    "classification": "administrative",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/employee/activity",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/employee/activity",
+    "classification": "authenticated",
+    "indexable": false
+  },
+  {
+    "path": "/hr/demo/manager/activity",
+    "classification": "demo",
+    "indexable": false
+  },
+  {
+    "path": "/manager/hr/activity",
+    "classification": "authenticated",
+    "indexable": false
+  }
+]

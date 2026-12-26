@@ -4,7 +4,7 @@
 /* SYSTEMX FONT IMPORT END */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --wtl-font-scale: 100%;
   --wtl-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
@@ -32,6 +32,8 @@ html[data-wtl-text-scale='x-large'] {
 
 html {
   font-size: var(--wtl-font-scale);
+  scroll-padding-block: calc(5rem + env(safe-area-inset-top)) calc(5rem + env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
 }
 
 html[data-wtl-line-spacing='relaxed'] #content :where(p, li, dd, dt, blockquote) {
@@ -42,13 +44,95 @@ html[data-wtl-letter-spacing='relaxed'] #content :where(p, li, a, button, input,
   letter-spacing: 0.035em;
 }
 
-html[data-wtl-contrast='high'] #root {
-  filter: contrast(1.18);
+/* A filter on #root makes fixed controls scroll with the document. */
+html[data-wtl-contrast='high'] {
+  --color-neutral-500: #333;
+  --color-neutral-600: #222;
+  --color-neutral-700: #111;
+  --color-neutral-800: #000;
+  --color-neutral-900: #000;
+  --color-neutral-950: #000;
+  --portal-emphasis-quiet: #222;
 }
 
-html[data-wtl-contrast='high'] #root :focus-visible {
-  outline: 3px solid currentColor !important;
-  outline-offset: 3px !important;
+html[data-wtl-contrast='high'] :is(input, textarea, select, button, a).border {
+  border-color: currentColor;
+}
+
+html[data-wtl-contrast='high'] a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible,
+html[data-wtl-contrast='high'] :focus-visible {
+  outline: 3px solid #171717;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px white;
+}
+
+#root a[href='#content']:focus + header nav[aria-label='Brand'] {
+  opacity: 0;
+}
+
+#root header:has(nav[aria-label='Brand']) {
+  padding-top: env(safe-area-inset-top);
+}
+
+[aria-controls='wtl-site-navigation'], [data-wtl-control='page-snap'] {
+  top: calc(.625rem + env(safe-area-inset-top));
+}
+
+[aria-controls='wtl-site-navigation'] { right: calc(16px + env(safe-area-inset-right)); }
+
+#root:has([data-wtl-control='page-snap']) nav[aria-label='Brand'] {
+  padding-left: calc(4.75rem + env(safe-area-inset-left));
+}
+
+#wtl-site-navigation {
+  scroll-padding-block: 5rem 1rem;
+  padding: env(safe-area-inset-top) calc(1.25rem + env(safe-area-inset-right))
+    calc(1.5rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
+}
+
+[data-wtl-control] {
+  --safe-width: calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  --safe-height: calc(100dvh - 5.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+[data-wtl-control='accessibility'], [data-wtl-control='help-desk'] {
+  bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+[data-wtl-control='accessibility'] { right: calc(16px + env(safe-area-inset-right)); }
+[data-wtl-control='help-desk'], [data-wtl-control='page-snap'] { left: calc(16px + env(safe-area-inset-left)); }
+
+#wtl-accessibility-panel, #wtl-page-snap-panel, #wtl-help-desk-panel {
+  max-width: var(--safe-width);
+  max-height: var(--safe-height);
+  scroll-padding-block: .5rem;
+}
+
+@media (max-width: 30rem) {
+  [data-wtl-control] button[aria-controls],
+  [aria-controls='wtl-site-navigation'],
+  #wtl-site-navigation button,
+  [data-wtl-control='accessibility'] button[aria-label] {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  #wtl-help-desk-panel > div:first-child > div > span { display: none; }
+  #wtl-help-desk-panel, #wtl-accessibility-panel { padding: 12px; }
+  #wtl-page-snap-panel { max-height: calc(var(--safe-height) - 4rem); }
+  #root:has([data-wtl-control='page-snap']) nav[aria-label='Brand'] {
+    padding-inline: calc(72px + env(safe-area-inset-left)) calc(72px + env(safe-area-inset-right));
+  }
+  #root:has(#wtl-accessibility-panel) [data-wtl-control='help-desk'] { visibility: hidden; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -25,6 +25,7 @@ export function PageSnapMenu({ pathname }: PageSnapMenuProps) {
   const [open, setOpen] = useState(false)
   const [points, setPoints] = useState<SnapPoint[]>([])
   const [activeId, setActiveId] = useState('')
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
   const scanSections = useCallback(() => {
@@ -97,7 +98,10 @@ export function PageSnapMenu({ pathname }: PageSnapMenuProps) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) setOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus({ preventScroll: true })
+      }
     }
     document.addEventListener('mousedown', closeOnOutsideClick)
     document.addEventListener('keydown', closeOnEscape)
@@ -111,8 +115,13 @@ export function PageSnapMenu({ pathname }: PageSnapMenuProps) {
     const section = document.getElementById(id)
     if (!section) return
 
-    const reducedMotion = document.documentElement.dataset.wtlMotion === 'reduced'
+    const reducedMotion = document.documentElement.dataset.wtlMotion === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+    if (!section.hasAttribute('tabindex')) {
+      section.tabIndex = -1
+      section.addEventListener('blur', () => section.removeAttribute('tabindex'), { once: true })
+    }
+    section.focus({ preventScroll: true })
     replaceNavigationHash(id)
     setActiveId(id)
     setOpen(false)
@@ -123,7 +132,10 @@ export function PageSnapMenu({ pathname }: PageSnapMenuProps) {
   return (
     <div
       ref={menuRef}
-      className="fixed left-3 top-20 z-40 sm:left-4"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      className="fixed left-3 top-2.5 z-40 sm:left-4"
       data-wtl-control="page-snap"
       {...(import.meta.env.DEV
         ? {
@@ -135,6 +147,7 @@ export function PageSnapMenu({ pathname }: PageSnapMenuProps) {
     >
       <button
         type="button"
+        ref={toggleRef}
         aria-controls="wtl-page-snap-panel"
         aria-expanded={open}
         aria-label={open ? 'Close page sections menu' : 'Open page sections menu'}
@@ -142,29 +155,23 @@ export function PageSnapMenu({ pathname }: PageSnapMenuProps) {
         className="inline-flex min-h-11 min-w-11 items-center justify-center gap-0 overflow-hidden rounded-full border border-neutral-300 bg-white px-3 text-sm font-semibold text-neutral-900 shadow-lg transition hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
       >
         {open ? <X className="h-5 w-5" aria-hidden="true" /> : <List className="h-5 w-5" aria-hidden="true" />}
-        <span
-          className={`max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 ${
-            open ? 'ml-2 max-w-24 opacity-100' : ''
-          }`}
-        >
-          On this page
-        </span>
       </button>
 
       {open && (
         <nav
           id="wtl-page-snap-panel"
           aria-label="On this page"
-          className="mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl"
+          className="mt-2 w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl"
         >
           <p className="px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
             Jump to section
           </p>
-          <ul className="max-h-[60vh] space-y-1 overflow-y-auto">
+          <ul className="space-y-1">
             {points.map((point) => (
               <li key={point.id}>
                 <button
                   type="button"
+                  aria-current={activeId === point.id ? 'location' : undefined}
                   onClick={() => jumpTo(point.id)}
                   className={`w-full rounded-lg px-3 py-2 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 ${
                     activeId === point.id

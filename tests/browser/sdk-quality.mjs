@@ -280,7 +280,7 @@ export async function runSdkQuality({ browser, origin, artifactDir }) {
     await page.goto(`${origin}/hr/demo/sdk`)
     await expect(page.getByRole('status').filter({ hasText: 'Starting an isolated synthetic SDK session…' })).toBeVisible()
     initialStorage = await storage(context, origin)
-    assert.deepEqual(initialStorage, { 'sfwa-wtl:accessibility-preferences': '{"textScale":"default","lineSpacing":"default","letterSpacing":"default","contrast":"default","motion":"system"}' }, 'Only the app default accessibility preference may initialize; native workspace slots stay absent')
+    assert.deepEqual(initialStorage, {}, 'No default accessibility preference or workspace data before a choice')
     await capture('session-starting', 'Actual UI while the local session response is deliberately held')
     releaseSession()
     await expect(page.getByRole('status').filter({ hasText: 'Isolated fictional records are ready.' })).toBeVisible()

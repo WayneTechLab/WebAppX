@@ -40,7 +40,7 @@ const standardPageContent: Record<StandardPageKey, StandardPageContent> = {
       },
       {
         heading: 'SYSTEMX operating layer',
-        body: 'The local SYSTEMX and LAN tooling provides setup, diagnostics, source inspection, quality gates, and evidence without becoming part of the public application build.',
+        body: 'Use SYSTEMX and LAN locally to inspect source files and run checks. The public build excludes the local builder.',
       },
     ],
   },
@@ -48,7 +48,7 @@ const standardPageContent: Record<StandardPageKey, StandardPageContent> = {
     eyebrow: 'FAQ',
     title: 'Common questions before you start.',
     description:
-      'These answers describe the generic template contract. Replace them with project-specific guidance as your application becomes defined.',
+      'Learn what the template includes, what to set up first and how the local builder fits into the workflow.',
     sections: [
       {
         heading: 'Is this a finished product?',
@@ -95,7 +95,7 @@ const standardPageContent: Record<StandardPageKey, StandardPageContent> = {
   },
   security: {
     eyebrow: 'Security',
-    title: 'Security is part of the build, not a final checkbox.',
+    title: 'Security checks for your project',
     description:
       'This page is a starter security overview. It does not certify an application and must be updated for the deployed project, data, users, providers, and applicable laws.',
     sections: [
@@ -143,13 +143,21 @@ const standardPageContent: Record<StandardPageKey, StandardPageContent> = {
   },
   privacy: {
     eyebrow: 'Legal starter',
-    title: 'Privacy notice placeholder.',
+    title: 'Privacy and browser storage',
     description:
-      'This is a template starting point, not a completed privacy policy or legal advice. Replace it with a reviewed notice that accurately describes your project.',
+      'This overview describes the WebAppX template. Each project needs a reviewed privacy notice that reflects its own data practices.',
     sections: [
       {
-        heading: 'Describe your data practices',
-        body: 'Document what information the project collects, why it is collected, how long it is retained, who can access it, and which providers process it.',
+        heading: 'Cookies and preferences',
+        body: 'The base template includes no advertising or analytics trackers. Use the privacy controls in the footer to choose whether this browser remembers your display settings.',
+      },
+      {
+        heading: 'Local demos',
+        body: 'The contact form only previews a message. Demo portals can save records and restore points in this browser. Use fictional details and clear the demo data before sharing a device.',
+      },
+      {
+        heading: 'Accounts and downloads',
+        body: 'When configured, Firebase handles sign-in. The Help desk can store downloaded resources on this device. Clear site data in your browser to remove local copies. This also removes saved demo workspaces.',
       },
       {
         heading: 'Document user choices',
@@ -163,7 +171,7 @@ const standardPageContent: Record<StandardPageKey, StandardPageContent> = {
   },
   terms: {
     eyebrow: 'Legal starter',
-    title: 'Terms of use placeholder.',
+    title: 'Preparing your terms of use',
     description:
       'This starter page is not a finished agreement. Replace it with terms reviewed for the project, service, users, jurisdiction, and risk profile.',
     sections: [
@@ -183,21 +191,21 @@ const standardPageContent: Record<StandardPageKey, StandardPageContent> = {
   },
   changelog: {
     eyebrow: 'Changelog',
-    title: 'A place for project-visible change history.',
+    title: 'WebAppX changes',
     description:
-      'Keep release notes and meaningful user-facing changes here. Use the repository CHANGELOG.md and Wiki update log for the authoritative project history.',
+      'Review the repository history and project wiki for individual changes and setup guidance.',
     sections: [
       {
         heading: 'Template baseline',
-        body: 'The G1 template includes a public application shell, Firebase-ready boundaries, unified navigation, local SYSTEMX tooling, and a LAN control surface.',
+        body: 'WebAppX includes public pages, optional Firebase sign-in and local SYSTEMX tools.',
       },
       {
-        heading: 'Project releases',
-        body: 'Replace this section with dated releases, migration notes, compatibility changes, known issues, and links to the relevant documentation.',
+        heading: 'Demo workspaces',
+        body: 'Explore HR, CMS and CRM workflows with fictional records, local backups and selective restore.',
       },
       {
-        heading: 'Daily-change notice',
-        body: 'The template and its tooling may change frequently. Review the repository history and update log before adopting a new revision.',
+        heading: 'Before updating',
+        body: 'Back up local workspaces and review changes to dependencies and configuration before adopting a new revision.',
       },
     ],
   },
@@ -213,7 +221,7 @@ export function StandardPage({ page }: StandardPageProps) {
   return (
     <section data-snap-label={content.eyebrow} className="mx-auto max-w-5xl px-4 py-16 sm:py-20">
       <div className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
+        <p className="text-sm font-semibold uppercase tracking-wide text-neutral-600">
           {content.eyebrow}
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
@@ -251,7 +259,7 @@ export function StandardPage({ page }: StandardPageProps) {
           to="/contact"
           className="rounded-md border border-neutral-300 px-5 py-3 text-sm font-semibold text-neutral-800 hover:bg-neutral-100"
         >
-          Contact the project
+          Try the contact demo
         </AppLink>
       </div>
     </section>

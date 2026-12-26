@@ -48,7 +48,7 @@ function PreferenceGroup<Key extends keyof AccessibilityPreferences>({
   ) => void
 }) {
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="text-sm font-semibold text-neutral-900">{label}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map((option) => {
@@ -79,21 +79,22 @@ export function AccessibilityPageControl({ showPageTravel }: { showPageTravel: b
   const panelRef = useRef<HTMLDivElement>(null)
   const { preferences, resetPreferences, updatePreference } = useAccessibilityPreferences()
 
-  // Vite preserves component state during a hot update. Reset this purely
-  // visual dock when its module refreshes so the local preview shows the
-  // default single-cog state after a control-layout change.
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setOpen(false))
-    return () => window.cancelAnimationFrame(frame)
-  }, [])
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  function dismiss() {
+    setOpen(false)
+    toggleRef.current?.focus({ preventScroll: true })
+  }
 
   useEffect(() => {
     if (!open) return
+    closeRef.current?.focus({ preventScroll: true })
     const closeOnOutsideClick = (event: MouseEvent) => {
       if (panelRef.current && !panelRef.current.contains(event.target as Node)) setOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') dismiss()
     }
     document.addEventListener('mousedown', closeOnOutsideClick)
     document.addEventListener('keydown', closeOnEscape)
@@ -104,7 +105,7 @@ export function AccessibilityPageControl({ showPageTravel }: { showPageTravel: b
   }, [open])
 
   function scrollToPosition(position: 'top' | 'bottom') {
-    const reducedMotion = document.documentElement.dataset.wtlMotion === 'reduced'
+    const reducedMotion = document.documentElement.dataset.wtlMotion === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({
       top: position === 'top' ? 0 : document.documentElement.scrollHeight,
       behavior: reducedMotion ? 'auto' : 'smooth',
@@ -114,7 +115,10 @@ export function AccessibilityPageControl({ showPageTravel }: { showPageTravel: b
   return (
     <div
       ref={panelRef}
-      className="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2 sm:bottom-4 sm:right-4"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      className={`fixed bottom-3 right-3 flex flex-col items-end gap-2 sm:bottom-4 sm:right-4 ${open ? 'z-[73]' : 'z-40'}`}
       data-wtl-control="accessibility"
       {...(import.meta.env.DEV
         ? {
@@ -128,18 +132,19 @@ export function AccessibilityPageControl({ showPageTravel }: { showPageTravel: b
         <section
           id="wtl-accessibility-panel"
           aria-label="Accessibility and page controls"
-          className="w-[min(23rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl"
+          className="w-[min(23rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-neutral-950">Accessibility</h2>
               <p className="mt-1 text-sm leading-5 text-neutral-600">
-                Save reading preferences on this device.
+                To keep these settings after a refresh, allow display storage in the footer.
               </p>
             </div>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              ref={closeRef}
+              onClick={dismiss}
               aria-label="Close accessibility controls"
               className="grid min-h-10 min-w-10 place-items-center rounded-full text-neutral-700 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
             >
@@ -196,14 +201,8 @@ export function AccessibilityPageControl({ showPageTravel }: { showPageTravel: b
       )}
 
       <div className="flex items-center gap-2">
-        {showPageTravel && (
-          <div
-            className={`flex min-w-0 items-center gap-2 overflow-hidden transition-all duration-200 ${
-              open
-                ? 'w-24 opacity-100'
-                : 'pointer-events-none w-0 opacity-0'
-            }`}
-          >
+        {showPageTravel && open && (
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => scrollToPosition('top')}
@@ -224,6 +223,7 @@ export function AccessibilityPageControl({ showPageTravel }: { showPageTravel: b
         )}
         <button
           type="button"
+          ref={toggleRef}
           aria-controls="wtl-accessibility-panel"
           aria-expanded={open}
           aria-label={open ? 'Close accessibility controls' : 'Open accessibility controls'}

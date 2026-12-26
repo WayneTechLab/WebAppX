@@ -1,10 +1,12 @@
+import { StorageChoices } from './StorageChoices'
+import { InstallApp } from '@/components/shell/InstallApp'
 import { AppLink } from '@/components/navigation/AppLink'
 
 export function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer
-      className="border-t border-neutral-200 bg-neutral-50"
+      className="border-t border-neutral-200 bg-neutral-50 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-20"
       {...(import.meta.env.DEV
         ? {
             'data-systemx-component': 'Site Footer',
@@ -13,7 +15,7 @@ export function Footer() {
           }
         : {})}
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-neutral-500 sm:flex-row">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-neutral-600 lg:flex-row">
         <p>&copy; {year} WebAppX. Template provided by Wayne Tech Lab LLC.</p>
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:justify-end">
           <AppLink to="/about" className="hover:text-neutral-950">
@@ -44,6 +46,10 @@ export function Footer() {
             Changelog
           </AppLink>
         </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 border-t border-neutral-200 px-4 pt-5">
+        <StorageChoices />
+        <InstallApp />
       </div>
     </footer>
   )

@@ -203,7 +203,7 @@ export async function runPayrollLifecycle({ browser, origin, artifactDir, seed }
     await page.goto(`${origin}/portals`)
     assert.deepEqual(await exportWorkspaces(page, artifactDir, '00-baseline-workspaces'), seed.workspaces)
     const auxiliarySaves = (await context.storageState()).origins.find(item => item.origin === origin)?.localStorage ?? []
-    assert.deepEqual(auxiliarySaves.map(item => item.name), ['sfwa-wtl:accessibility-preferences'])
+    assert.deepEqual(auxiliarySaves.map(item => item.name), [])
     checks.push('A fresh account-free context exports the exact named seed without saved domain records')
 
     await openHr(page)
