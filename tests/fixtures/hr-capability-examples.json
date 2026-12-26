@@ -4,7 +4,7 @@
   "review": {
     "proposalId": "WX-0908",
     "criterion": "A documentation generator derives the HR role examples from reviewed capability fixtures, links the canonical cross-portal matrix and fails its consistency check when documented actions drift from the fixture definitions.",
-    "sourceRevision": "9b7555671289d1af7d54dfcb6e533dbb7d990148",
+    "sourceRevision": "48dcc2b2b81f8a8aeb860207f28f2e3b1e64a646",
     "canonicalDocument": "docs/PORTAL-CAPABILITIES.md",
     "reviewedSources": [
       {
@@ -49,7 +49,7 @@
       },
       {
         "path": "src/hr/components/HrWorkspace.tsx",
-        "sha256": "fefca0ec535d5096a68795f921498877248d8e0c72010b250ddbd34dafc2ed35"
+        "sha256": "1fc5085b94f87d80404e2796a8bfc2e344c072651d31044c8f75b2843464ea63"
       },
       {
         "path": ".SYSTEMX/GUSTO/mock/fixtures/demo-company.json",
@@ -65,11 +65,11 @@
       },
       {
         "path": "src/lib/navigation.ts",
-        "sha256": "484de4b24bb55a2c310f1e2654477922ce9be5bf232d8aa604a5beb4d15a8da4"
+        "sha256": "918cfbba5de5ee22dddf2c6a8d41bee7fa06eb92aa362291fb9e054c8823b79b"
       },
       {
         "path": "src/router.tsx",
-        "sha256": "c7d7458003ed602b8796577e8e8749885153e0c71eab3a844373c91f0d7949b4"
+        "sha256": "a58ee9783674426bc6c48c726e3647214aa058e397c05a4bddec8bb9b3021170"
       },
       {
         "path": "src/hr/components/useHrFormDraft.ts",
@@ -337,7 +337,7 @@
       },
       {
         "path": "src/hr/components/HrInsights.tsx",
-        "sha256": "923fd14fbee0f903b547f0e5a036166dad705aa5363e6b951e05e87c84c5b876"
+        "sha256": "9c976647a8c0117a70725aa9bdcd09f7c3a3abd7aa7a413ec7f1b3228514e58e"
       },
       {
         "path": "src/crm/types.ts",

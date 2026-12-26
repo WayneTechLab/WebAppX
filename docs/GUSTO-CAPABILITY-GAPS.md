@@ -5,8 +5,8 @@ This matrix addresses WX-0909 and maps every capability in the
 [portable catalog](../.SYSTEMX/GUSTO/CAPABILITIES.json) to current native mock
 behavior, selected SDK coverage, specific adopter-owned work and evidence scope.
 
-Source review: **2026-11-26**. Integration baseline supplied by Agent 0:
-**`9b7555671289d1af7d54dfcb6e533dbb7d990148`**. This revision identifies the integration base.
+Source review: **2026-12-26**. Integration baseline supplied by Agent 0:
+**`48dcc2b2b81f8a8aeb860207f28f2e3b1e64a646`**. This revision identifies the integration base.
 The fingerprints below identify the reviewed runtime and SDK source files.
 The October 15 CRM review recorded 145 application files in the [runtime source manifest](evidence/crm-merge-runtime-2026-10-15.json); its SHA-256 is `f1588c3ed32d5c198aa74f7a673ebdd32422eacc659d754e73fac03bc68e4d7e`.
 The current 93-file inventory includes nine storage and navigation dependencies reviewed for the foundation walkthrough. The matrix covers the same 33 capabilities and selected SDK exports. The [role examples](HR-ROLE-EXAMPLES.md) include CRM-specific sources.
@@ -101,8 +101,8 @@ the checker never refreshes fingerprints or accepts capability work.
 | [integrations/gusto/schema.json](../integrations/gusto/schema.json) | utf8-lf-sha256 | `71ea8baf9933cf0db8532b81a8313ef1766cf948005c20db1eddbcf148115079` |
 | [integrations/gusto/sdk-onboarding.mjs](../integrations/gusto/sdk-onboarding.mjs) | utf8-lf-sha256 | `f5c811c92da4b264a561eea980a3dce87c936377c4cb5dbbd5379cae41733ca9` |
 | [integrations/gusto/sdk-payroll.mjs](../integrations/gusto/sdk-payroll.mjs) | utf8-lf-sha256 | `135258d7805b981c4539c31aa80f4013611713fd8da8506d3bf72d1b8b0b41ae` |
-| [src/hr/components/HrWorkspace.tsx](../src/hr/components/HrWorkspace.tsx) | utf8-lf-sha256 | `fefca0ec535d5096a68795f921498877248d8e0c72010b250ddbd34dafc2ed35` |
-| [src/hr/components/HrInsights.tsx](../src/hr/components/HrInsights.tsx) | utf8-lf-sha256 | `923fd14fbee0f903b547f0e5a036166dad705aa5363e6b951e05e87c84c5b876` |
+| [src/hr/components/HrWorkspace.tsx](../src/hr/components/HrWorkspace.tsx) | utf8-lf-sha256 | `1fc5085b94f87d80404e2796a8bfc2e344c072651d31044c8f75b2843464ea63` |
+| [src/hr/components/HrInsights.tsx](../src/hr/components/HrInsights.tsx) | utf8-lf-sha256 | `9c976647a8c0117a70725aa9bdcd09f7c3a3abd7aa7a413ec7f1b3228514e58e` |
 | [src/hr/gusto/GustoSdkPreview.tsx](../src/hr/gusto/GustoSdkPreview.tsx) | utf8-lf-sha256 | `2997c3af94e9d89225ee670c439241de5b65adf68c75cc5cf198c16f495978cd` |
 | [src/hr/insights.ts](../src/hr/insights.ts) | utf8-lf-sha256 | `2ce6ac351fdc5c8a9447e05ef485650a945bcb7bcf88be2ab8a33d5819f957c3` |
 | [src/hr/mock-workflows.ts](../src/hr/mock-workflows.ts) | utf8-lf-sha256 | `ab87d8c22e622785196d083ed40036ad5c1853dcd4fbfc96fa551410f78546db` |
@@ -116,8 +116,8 @@ the checker never refreshes fingerprints or accepts capability work.
 | [src/pages/HrPage.tsx](../src/pages/HrPage.tsx) | utf8-lf-sha256 | `daf6bf5bbc0325c253ea6d9802e76ee867b60a3ff608312c67911a18453b4292` |
 | [src/portals/unsaved-work-core.ts](../src/portals/unsaved-work-core.ts) | utf8-lf-sha256 | `f5f7db3ae4ff9c70edb4c3dfd7052075c0b5f3fe3e7c36333ebf311ff0623e14` |
 | [src/portals/unsaved-work.tsx](../src/portals/unsaved-work.tsx) | utf8-lf-sha256 | `e61a71817437fc8cc8712006ae0b27196427969fc2c2ee3c6380a17d621a652a` |
-| [src/lib/navigation.ts](../src/lib/navigation.ts) | utf8-lf-sha256 | `484de4b24bb55a2c310f1e2654477922ce9be5bf232d8aa604a5beb4d15a8da4` |
-| [src/router.tsx](../src/router.tsx) | utf8-lf-sha256 | `c7d7458003ed602b8796577e8e8749885153e0c71eab3a844373c91f0d7949b4` |
+| [src/lib/navigation.ts](../src/lib/navigation.ts) | utf8-lf-sha256 | `918cfbba5de5ee22dddf2c6a8d41bee7fa06eb92aa362291fb9e054c8823b79b` |
+| [src/router.tsx](../src/router.tsx) | utf8-lf-sha256 | `a58ee9783674426bc6c48c726e3647214aa058e397c05a4bddec8bb9b3021170` |
 | [src/hr/components/useHrFormDraft.ts](../src/hr/components/useHrFormDraft.ts) | utf8-lf-sha256 | `d93f943cad287eb323ea80799d9f807d1e537aaf1dd9032b51a6e6c50c9265e7` |
 | [src/hr/components/PeopleOperations.tsx](../src/hr/components/PeopleOperations.tsx) | utf8-lf-sha256 | `a6f6ade235d7c4ce8dec497cbc5a4c6fbf9fe6553efb71f5e30f6b99683e3d0b` |
 | [src/hr/components/HrServiceDesk.tsx](../src/hr/components/HrServiceDesk.tsx) | utf8-lf-sha256 | `584ce87da135d5bdc04c56fd9c4789d5e8269c42e7a9f8308ef42adaf8ba1267` |

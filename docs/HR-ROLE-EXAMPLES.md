@@ -4,7 +4,7 @@ These are concrete synthetic examples from the reviewed fixture. Use the
 [canonical cross-portal capability matrix](PORTAL-CAPABILITIES.md) for the complete vocabulary, role scopes and provider boundary.
 A role example is an actor, resource, action and current state; opening a route does not establish permission for its domain transitions.
 
-Review basis: ` 9b7555671289d1af7d54dfcb6e533dbb7d990148 ` and proposal ` WX-0908 `.
+Review basis: ` 48dcc2b2b81f8a8aeb860207f28f2e3b1e64a646 ` and proposal ` WX-0908 `.
 Original criterion: A documentation generator derives the HR role examples from reviewed capability fixtures, links the canonical cross-portal matrix and fails its consistency check when documented actions drift from the fixture definitions.
 
 The revision above identifies the integration base. The source fingerprints include the foundation walkthrough, storage and navigation changes reviewed on November 26, 2026.
@@ -366,12 +366,12 @@ These fingerprints bind the examples to reviewed local source bytes. They are re
 | [src/portals/combined-backup.ts](../src/portals/combined-backup.ts) | ` 186c9b29a0ce2d74b81bacba0713675ea85713bc452d1ee6a5dc26927b96a726 ` |
 | [src/portals/DemoWorkspaceBackup.tsx](../src/portals/DemoWorkspaceBackup.tsx) | ` 637945c53e417984eb56a8589bff16523ce9c13dec9d0feda25b12d1dca8b02e ` |
 | [src/portals/CombinedWorkspaceBackup.tsx](../src/portals/CombinedWorkspaceBackup.tsx) | ` 33aa5df00df9374666d4401eacc130f66ba0a9ea4abcd994b21a276bb297a55e ` |
-| [src/hr/components/HrWorkspace.tsx](../src/hr/components/HrWorkspace.tsx) | ` fefca0ec535d5096a68795f921498877248d8e0c72010b250ddbd34dafc2ed35 ` |
+| [src/hr/components/HrWorkspace.tsx](../src/hr/components/HrWorkspace.tsx) | ` 1fc5085b94f87d80404e2796a8bfc2e344c072651d31044c8f75b2843464ea63 ` |
 | [.SYSTEMX/GUSTO/mock/fixtures/demo-company.json](../.SYSTEMX/GUSTO/mock/fixtures/demo-company.json) | ` 14cd9ed231dedfaca1fd9c10395c652d469fb89beae6ed7850994bda93acb1c3 ` |
 | [src/portals/unsaved-work-core.ts](../src/portals/unsaved-work-core.ts) | ` f5f7db3ae4ff9c70edb4c3dfd7052075c0b5f3fe3e7c36333ebf311ff0623e14 ` |
 | [src/portals/unsaved-work.tsx](../src/portals/unsaved-work.tsx) | ` e61a71817437fc8cc8712006ae0b27196427969fc2c2ee3c6380a17d621a652a ` |
-| [src/lib/navigation.ts](../src/lib/navigation.ts) | ` 484de4b24bb55a2c310f1e2654477922ce9be5bf232d8aa604a5beb4d15a8da4 ` |
-| [src/router.tsx](../src/router.tsx) | ` c7d7458003ed602b8796577e8e8749885153e0c71eab3a844373c91f0d7949b4 ` |
+| [src/lib/navigation.ts](../src/lib/navigation.ts) | ` 918cfbba5de5ee22dddf2c6a8d41bee7fa06eb92aa362291fb9e054c8823b79b ` |
+| [src/router.tsx](../src/router.tsx) | ` a58ee9783674426bc6c48c726e3647214aa058e397c05a4bddec8bb9b3021170 ` |
 | [src/hr/components/useHrFormDraft.ts](../src/hr/components/useHrFormDraft.ts) | ` d93f943cad287eb323ea80799d9f807d1e537aaf1dd9032b51a6e6c50c9265e7 ` |
 | [src/hr/components/PeopleOperations.tsx](../src/hr/components/PeopleOperations.tsx) | ` a6f6ade235d7c4ce8dec497cbc5a4c6fbf9fe6553efb71f5e30f6b99683e3d0b ` |
 | [src/hr/components/HrServiceDesk.tsx](../src/hr/components/HrServiceDesk.tsx) | ` 584ce87da135d5bdc04c56fd9c4789d5e8269c42e7a9f8308ef42adaf8ba1267 ` |
@@ -438,7 +438,7 @@ These fingerprints bind the examples to reviewed local source bytes. They are re
 | [src/hr/payroll-control-host.ts](../src/hr/payroll-control-host.ts) | ` 13771680bcb323fc58a9ffa20fd3b159d79cd305316bbce1108fd5bf387e97e6 ` |
 | [src/hr/components/HrPayrollControl.tsx](../src/hr/components/HrPayrollControl.tsx) | ` cc089b5d3a77db56d9697da8c3c33d97696dc0a65cb6663669bb7a5303238a4d ` |
 | [src/hr/components/HrPayrollControlHost.tsx](../src/hr/components/HrPayrollControlHost.tsx) | ` 57e81d72dc665fa24fcb9893c19c755f1634e61e5320f9fa559a9591ce0dde3b ` |
-| [src/hr/components/HrInsights.tsx](../src/hr/components/HrInsights.tsx) | ` 923fd14fbee0f903b547f0e5a036166dad705aa5363e6b951e05e87c84c5b876 ` |
+| [src/hr/components/HrInsights.tsx](../src/hr/components/HrInsights.tsx) | ` 9c976647a8c0117a70725aa9bdcd09f7c3a3abd7aa7a413ec7f1b3228514e58e ` |
 | [src/crm/types.ts](../src/crm/types.ts) | ` 45548840eb64ccb52f20e018a38d5d458696dd18e5f6d16788f6fc4625511e0b ` |
 | [src/crm/kernel.ts](../src/crm/kernel.ts) | ` 6572c0e1911faf2c23d6f9dc6f0e780062f1b68f6a89ae5d8eeed36f0803f001 ` |
 | [src/crm/legacy-validation.ts](../src/crm/legacy-validation.ts) | ` e5053318849c3b7c4f8568f15a85c6b8ea408a36543242fc23a7cfdcc3736afd ` |
