@@ -386,7 +386,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root sign-in UI exposes local-stack readiness and account-free boundaries; starter sign-in remains standalone Firebase scaffolding.",
-      "rootSha256": "f78d5d54a2ef508587476ca6d89e6e6d0c44c46d230f735b5d38132e468a91f8",
+      "rootSha256": "ad1d1f5c07c87811d754d40c2cea44542b2c8be3c9a80e5adf5a763337db5b4b",
       "starterSha256": "f34077b8abaf7ff7ae8e48190721090af91f17d9edfb1824526e1741a8a0e9f2"
     },
     {

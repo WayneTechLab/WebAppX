@@ -31,7 +31,7 @@ export function LoginPage() {
         setMessage('Local Firebase account created and signed in.')
       } else {
         await signInWithEmailPassword(email, password)
-        setMessage('Signed in through the local Firebase Auth emulator.')
+        setMessage(firebaseRuntime.useEmulators ? 'Signed in through the local Firebase Auth emulator.' : 'Signed in.')
       }
       setPassword('')
     } catch (nextError) {
@@ -44,8 +44,18 @@ export function LoginPage() {
   async function handleSignOut() {
     setError('')
     setMessage('')
-    await signOut()
-    setMessage('Signed out of the local Firebase session.')
+    setSubmitting(true)
+    try {
+      await signOut()
+      setMode('sign-in')
+      setEmail('')
+      setPassword('')
+      setMessage('Signed out.')
+    } catch {
+      setError('Sign-out failed. Check your connection and try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -118,11 +128,13 @@ export function LoginPage() {
                 )}
                 <button
                   type="button"
+                  disabled={submitting}
                   onClick={() => void handleSignOut()}
                   className="rounded-md border border-neutral-300 px-4 py-3 text-sm font-semibold text-neutral-950 hover:bg-neutral-100"
                 >
-                  Sign out
+                  {submitting ? 'Signing out…' : 'Sign out'}
                 </button>
+                {error && <p role="alert">{error}</p>}
               </div>
             </div>
           ) : (
@@ -136,7 +148,7 @@ export function LoginPage() {
                     Firebase email + password
                   </h2>
                 </div>
-                <button
+                {firebaseRuntime.useEmulators && <button
                   type="button"
                   onClick={() => {
                     setMode(mode === 'create' ? 'sign-in' : 'create')
@@ -146,7 +158,7 @@ export function LoginPage() {
                   className="text-sm font-semibold text-neutral-700 underline underline-offset-4 hover:text-neutral-950"
                 >
                   {mode === 'create' ? 'I already have an account' : 'Create local account'}
-                </button>
+                </button>}
               </div>
 
               <div className="mt-7 grid gap-5">
@@ -158,7 +170,7 @@ export function LoginPage() {
                     autoComplete="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="min-h-12 rounded-md border border-neutral-300 px-3 text-base text-neutral-950 outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
+                    className="min-h-12 min-w-0 rounded-md border border-neutral-500 px-3 text-base text-neutral-950 outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
                   />
                 </label>
                 <label className="grid gap-2 text-sm font-medium text-neutral-800">
@@ -170,7 +182,7 @@ export function LoginPage() {
                     autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    className="min-h-12 rounded-md border border-neutral-300 px-3 text-base text-neutral-950 outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
+                    className="min-h-12 min-w-0 rounded-md border border-neutral-500 px-3 text-base text-neutral-950 outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
                   />
                 </label>
               </div>

@@ -12091,14 +12091,15 @@
     },
     {
       "id": "a11y-where-stored",
-      "answer": "They are saved in localStorage under sfwa-wtl:accessibility-preferences for that browser origin.",
+      "answer": "After you opt in under Cookie and storage choices, the browser keeps your settings in localStorage under sfwa-wtl:accessibility-preferences for this origin. Otherwise they last only in the open page.",
       "questions": [
         "Where do WebAppX accessibility preferences stay after refresh?"
       ],
       "sources": [
-        "src/hooks/useAccessibilityPreferences.ts"
+        "src/hooks/useAccessibilityPreferences.ts",
+        "src/lib/display-storage.ts"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "a11y-missing-storage",
@@ -26064,26 +26065,28 @@
     },
     {
       "id": "webappx-accessibility-help-reset-save",
-      "answer": "Reset applies the default preferences in the current page. The preferences hook writes those default values back to the same browser storage key when storage is available.",
+      "answer": "Reset applies the default settings now. If you allowed display storage, it saves those defaults. Use Reject all in the footer to remove the saved settings.",
       "questions": [
         "Does Reset preferences reload WebAppX or delete the browser’s accessibility settings key?",
         "Does Reset accessibility preferences delete the stored preferences entry?"
       ],
       "sources": [
-        "src/hooks/useAccessibilityPreferences.ts"
+        "src/hooks/useAccessibilityPreferences.ts",
+        "src/lib/display-storage.ts"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "webappx-accessibility-help-tab-live-sync",
-      "answer": "The preference hook reads the saved settings when it starts and writes changes from the current tab. It does not subscribe to storage changes. Reload the other tab on the same origin to pick up the saved preferences.",
+      "answer": "Storage permission changes apply across open tabs. To pick up another tab’s saved text size or contrast, refresh this page after allowing display storage.",
       "questions": [
         "Will changing reading preferences in one tab immediately update another WebAppX tab that is already open?"
       ],
       "sources": [
-        "src/hooks/useAccessibilityPreferences.ts"
+        "src/hooks/useAccessibilityPreferences.ts",
+        "src/lib/display-storage.ts"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "webappx-accessibility-help-screen-reader-selection",
@@ -31851,14 +31854,14 @@
     },
     {
       "id": "webappx-nav-drawer-help-primary-labels",
-      "answer": "Hover over a primary icon or focus it with the keyboard to reveal its label. Each link also has an accessible name that includes its description.",
+      "answer": "Each primary link displays its label below the icon. The accessible name includes both the label and the description.",
       "questions": [
         "How do I read the labels for icon-only Home, About, Contact, and Social links in the WebAppX menu?"
       ],
       "sources": [
         "src/components/layout/Navbar.tsx"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "webappx-nav-drawer-help-current-marker",
@@ -31895,14 +31898,14 @@
     },
     {
       "id": "webappx-nav-drawer-help-drawer-backdrop",
-      "answer": "Yes. Click the dimmed backdrop outside the drawer, use the menu toggle, or press Escape.",
+      "answer": "Yes. Select the dimmed area outside the drawer, press Escape or use Close site navigation.",
       "questions": [
         "Can I dismiss the main site navigation without selecting another page?"
       ],
       "sources": [
         "src/components/layout/Navbar.tsx"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "webappx-route-state-help-offline-page-direct",
@@ -58479,14 +58482,15 @@
     },
     {
       "id": "webappx-site-controls-support-helpdesk-storage-origin",
-      "answer": "The app reads these preferences from local storage for the current browser origin. Another browser or origin starts with its own stored choices or defaults.",
+      "answer": "With display storage enabled, preferences apply to the current browser origin. Another browser or origin has separate settings and a separate storage choice.",
       "questions": [
         "Will my WebAppX reading preferences transfer to a different browser or site origin automatically?"
       ],
       "sources": [
-        "src/hooks/useAccessibilityPreferences.ts"
+        "src/hooks/useAccessibilityPreferences.ts",
+        "src/lib/display-storage.ts"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "webappx-site-controls-support-helpdesk-route-after-observer",
@@ -59120,14 +59124,14 @@
     },
     {
       "id": "public-template-page-helpdesk-delivery",
-      "answer": "The starter form only shows a confirmation in the browser. Connect a backend or email service to enable delivery.",
+      "answer": "The Contact page previews a message in this tab. It does not send email. Delivery requires a separate backend or email service.",
       "questions": [
         "Does Send message on the WebAppX demo Contact page deliver an email?"
       ],
       "sources": [
         "src/pages/ContactPage.tsx"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "public-template-page-helpdesk-required",
@@ -59143,14 +59147,14 @@
     },
     {
       "id": "public-template-page-helpdesk-recipient",
-      "answer": "Edit the Email section in ContactPage.tsx and replace hello@example.com with the app’s support address. The display text is separate from any delivery service you connect.",
+      "answer": "The Contact demo no longer displays a sample support address. Add an approved address to ContactPage.tsx when you connect your support channel.",
       "questions": [
         "Where do I replace the example email shown beside the WebAppX Contact form?"
       ],
       "sources": [
         "src/pages/ContactPage.tsx"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "public-template-page-helpdesk-services",
@@ -59177,7 +59181,7 @@
     },
     {
       "id": "public-template-page-helpdesk-social-wiki",
-      "answer": "The starter card points to the wiki directory under the WebAppX main branch. To send users to a different documentation site, update that card’s destination in SocialPage.tsx.",
+      "answer": "Template Wiki now opens the GitHub wiki directly. To choose a different documentation site, update its destination in SocialPage.tsx.",
       "questions": [
         "Why does Template Wiki on the WebAppX Social page open a GitHub directory?",
         "Why does the Template Wiki card on the WebAppX Social page open a folder inside GitHub?"
@@ -59185,7 +59189,7 @@
       "sources": [
         "src/pages/SocialPage.tsx"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "public-template-page-helpdesk-social-private",
@@ -72915,14 +72919,14 @@
     },
     {
       "id": "accessibility-settings-behavior-faq-closed-travel-keyboard",
-      "answer": "When page travel is enabled, the closed dock collapses the arrow container visually and suppresses pointer events. The buttons stay mounted and can still receive keyboard focus.",
+      "answer": "The closed panel now removes its page travel buttons from the tab order. Open the accessibility controls to reach them.",
       "questions": [
         "Why can keyboard focus reach page travel buttons when the accessibility dock is closed?"
       ],
       "sources": [
         "src/components/shell/AccessibilityPageControl.tsx"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "accessibility-settings-behavior-faq-travel-disabled-removal",
@@ -72948,14 +72952,15 @@
     },
     {
       "id": "accessibility-settings-behavior-faq-initial-local-default-write",
-      "answer": "When the accessibility control mounts, the hook applies and attempts to save the initial preference state. If there was no saved entry, that state contains the defaults.",
+      "answer": "No. A fresh visit applies the default reading settings without creating a saved preference. Enable display storage in the footer to remember changes.",
       "questions": [
         "Does opening WebAppX create an accessibility preferences entry before I choose any settings?"
       ],
       "sources": [
-        "src/hooks/useAccessibilityPreferences.ts"
+        "src/hooks/useAccessibilityPreferences.ts",
+        "src/lib/display-storage.ts"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "portal-route-support-faq-registry-sdk-family",
@@ -97194,14 +97199,14 @@
     },
     {
       "id": "payroll-browser-lifecycle-support-persistence-scope",
-      "answer": "The payroll scenario writes the HR saved envelope under webappx.demo.hr. The test verifies that other storage entries remain equal to the original accessibility preference array, so no CMS or CRM saves are created.",
+      "answer": "The payroll scenario writes the HR envelope under webappx.demo.hr. It checks that every other slot matches the empty starting state, including CMS and CRM.",
       "questions": [
         "Which workspace storage changes are allowed in the payroll-only browser journey?"
       ],
       "sources": [
         "tests/browser/payroll-lifecycle.mjs"
       ],
-      "revision": "917a49129918ca3cf55cc9cc794741ea3c42a6f7"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "payroll-browser-lifecycle-support-refusal-evidence",
@@ -103211,14 +103216,14 @@
     },
     {
       "id": "portal-recovery-evaluator-helpdesk-retained-preference",
-      "answer": "It compares the auxiliary local storage records with the starting state. In the fresh evaluator context the auxiliary record is sfwa-wtl:accessibility-preferences.",
+      "answer": "The evaluator compares auxiliary local storage with the starting state. A fresh profile now starts without a saved accessibility entry.",
       "questions": [
         "What non-workspace browser setting does the one-module recovery evaluator preserve across restore and Undo?"
       ],
       "sources": [
         "tests/browser/evaluator-demos.mjs"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "portal-recovery-evaluator-helpdesk-undo-source-id",
@@ -105488,14 +105493,14 @@
     },
     {
       "id": "portal-smoke-evidence-helpdesk-baseline-preference",
-      "answer": "The app initializes its default sfwa-wtl:accessibility-preferences entry. The fresh-context check allows that entry and expects no workspace save keys or cookies.",
+      "answer": "A fresh smoke test now requires zero saved keys and zero cookies. Display preferences are optional and no longer written on initial load.",
       "questions": [
         "Why can the browser smoke baseline have an accessibility preference even though it has no saved workspace data?"
       ],
       "sources": [
         "tests/browser/portals-smoke.mjs"
       ],
-      "revision": "6bd8d6f9f1f7455bd85c7588680988056c4917a3"
+      "revision": "35b2a6a21ff413d30dd1efc7fcf5a16d4fb9d6da"
     },
     {
       "id": "portal-fixture-maintenance-helpdesk-goal-witness",
