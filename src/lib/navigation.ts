@@ -188,6 +188,10 @@ function scrollToLocation(location: string) {
  * using navigate without importing portal/domain code or installing a guard. */
 export function installNavigationGuard(guard: NavigationGuard) {
   const nativeNavigation = (window as Window & { navigation?: { currentEntry?: { index?: number } } }).navigation
+  // This guard restores semantic focus on Back/Forward. Native scroll restoration
+  // runs after popstate and can hide a fallback heading when a record disappeared.
+  const previousScrollRestoration = window.history.scrollRestoration
+  window.history.scrollRestoration = 'manual'
   const originalPush = window.history.pushState
   const originalReplace = window.history.replaceState
   const nativePush = originalPush.bind(window.history)
@@ -229,7 +233,10 @@ export function installNavigationGuard(guard: NavigationGuard) {
     window.removeEventListener('hashchange', onHash)
     if (window.history.pushState === wrappedPush) window.history.pushState = originalPush
     if (window.history.replaceState === wrappedReplace) window.history.replaceState = originalReplace
-    if (activeDriver === driver) activeDriver = null
+    if (activeDriver === driver) {
+      if (window.history.scrollRestoration === 'manual') window.history.scrollRestoration = previousScrollRestoration
+      activeDriver = null
+    }
     focus.dispose()
     if (activeFocus === focus) activeFocus = null
   }

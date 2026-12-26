@@ -8,7 +8,7 @@ const routes = JSON.parse(await readFile('.SYSTEMX/REPORTS/WEBAPP-OPTIMIZATION/r
 const kit = await readFile('.SYSTEMX/KIT/WebApp-OPT/MASTER-PROMPT.md','utf8')
 const sizes = [...kit.split('## 12.01')[0].matchAll(/^\| [^|]+ \| (\d+) × (\d+) \|$/gm)].map(m => [+m[1],+m[2]])
 assert.equal(sizes.length,31)
-for (const w of [360,640,768,1024,1280,1536]) for (const d of [-1,0,1]) sizes.push([w+d,800])
+for (const w of [360,380,640,768,1024,1280,1536]) for (const d of [-1,0,1]) sizes.push([w+d,800])
 sizes.push([844,390],[932,430],[320,256])
 const data = {sizes, routes:[], layout:[], errors:[], external:[]}
 await mkdir(dir,{recursive:true})

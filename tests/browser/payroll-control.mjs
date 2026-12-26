@@ -5,7 +5,7 @@ import { join, relative } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { expect } from '@playwright/test'
 import { newIsolatedContext } from './portals-smoke.mjs'
-import { assertRetainedControl, auditStatusCoverage, auditVisibleControls } from './portal-quality.mjs'
+import { assertRetainedControl, auditStatusCoverage, auditVisibleControls, enableDisplayStorage } from './portal-quality.mjs'
 import { payrollStatusInventory, payrollStatusSources, payrollStatusFamilies } from './payroll-control-status-inventory.mjs'
 import { createKeyboardDriver } from './keyboard-driver.mjs'
 import { runPayrollLifecycle } from './payroll-lifecycle.mjs'
@@ -61,6 +61,7 @@ async function employee(page, expected, id, title) {
 }
 async function extraLarge(page) {
   await page.setViewportSize({ width: 390, height: 844 })
+  await enableDisplayStorage(page)
   await button(page, 'Open accessibility controls').click()
   await button(page.getByRole('group', { name: 'Text size', exact: true }), 'Extra large').click()
   await button(region(page, 'Accessibility and page controls'), 'Close accessibility controls').click()

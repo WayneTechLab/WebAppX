@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { expect } from '@playwright/test'
 import { newIsolatedContext } from './portals-smoke.mjs'
-import { auditVisibleControls, assertRetainedControl, auditStatusCoverage } from './portal-quality.mjs'
+import { auditVisibleControls, assertRetainedControl, auditStatusCoverage, enableDisplayStorage } from './portal-quality.mjs'
 import { createKeyboardDriver } from './keyboard-driver.mjs'
 import { crmMergeStatusInventory as statuses, crmMergeStatusFamilies, crmMergeStatusSources } from './crm-merge-status-inventory.mjs'
 import * as E from './crm-merge-expected.mjs'
@@ -57,6 +57,7 @@ async function identity(page, id, discard) {
 }
 async function extraLarge(page) {
   await page.setViewportSize({ width: 390, height: 844 })
+  await enableDisplayStorage(page)
   await button(page, 'Open accessibility controls').click()
   await button(page.getByRole('group', { name: 'Text size', exact: true }), 'Extra large').click()
   await button(region(page, 'Accessibility and page controls'), 'Close accessibility controls').click()

@@ -5,7 +5,7 @@ import { join, relative } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { expect } from '@playwright/test'
 import { newIsolatedContext } from './portals-smoke.mjs'
-import { assertRetainedControl, auditStatusCoverage, auditVisibleControls } from './portal-quality.mjs'
+import { assertRetainedControl, auditStatusCoverage, auditVisibleControls, enableDisplayStorage } from './portal-quality.mjs'
 
 // This is a new, literal ledger for this wave. The legacy 151-state suite is
 // separate. These meanings are witnessed only through actual native journeys;
@@ -26,6 +26,7 @@ const qualityRecords = new WeakMap()
 function recordFor(page) { if (!qualityRecords.has(page)) qualityRecords.set(page, { statuses: [], controls: [], measurements: [] }); return qualityRecords.get(page) }
 async function extraLarge(page) {
   await page.setViewportSize({ width: 390, height: 844 })
+  await enableDisplayStorage(page)
   await button(page, 'Open accessibility controls').click()
   await button(page.getByRole('group', { name: 'Text size', exact: true }), 'Extra large').click()
   await button(page.getByRole('region', { name: 'Accessibility and page controls', exact: true }), 'Close accessibility controls').click()

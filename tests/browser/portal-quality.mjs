@@ -244,9 +244,18 @@ async function captureTextWitness(page, artifactDir, name, scope, text, selector
   return `${name}-monochrome.png`
 }
 
+// These journeys explicitly require the selected scale to survive a full reload.
+export async function enableDisplayStorage(page) {
+  const choices = page.getByRole('region', { name: 'Cookie and storage choices' })
+  await choices.getByRole('button', { name: 'Accept all', exact: true }).click()
+  await expect(choices).toContainText('Optional display storage is on')
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+}
+
 async function nativeJourney({ page, context, origin, artifactDir, seed, checks }) {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${origin}/portals`)
+  await enableDisplayStorage(page)
   await button(page, 'Open accessibility controls').click()
   await page.getByRole('group', { name: 'Text size', exact: true }).getByRole('button', { name: 'Extra large', exact: true }).click()
   await page.getByRole('region', { name: 'Accessibility and page controls', exact: true }).getByRole('button', { name: 'Close accessibility controls', exact: true }).click()

@@ -335,7 +335,7 @@
       "relation": "intentional",
       "hashMode": "utf8-lf-sha256",
       "reason": "Root navigation coordinates portal transitions and motion preferences; the starter preserves the simpler standalone route event contract.",
-      "rootSha256": "484de4b24bb55a2c310f1e2654477922ce9be5bf232d8aa604a5beb4d15a8da4",
+      "rootSha256": "918cfbba5de5ee22dddf2c6a8d41bee7fa06eb92aa362291fb9e054c8823b79b",
       "starterSha256": "cbd97f26c2a045e6cabaea12df9919964448a260de35b6791a3a6407343fb92b"
     },
     {
