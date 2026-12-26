@@ -293,7 +293,7 @@ export function Navbar({ currentPath }: NavbarProps) {
           ref={triggerRef}
           type="button"
           className="fixed right-3 top-2.5 z-[72] inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-neutral-950 text-white shadow-lg transition hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 sm:right-4"
-          aria-controls="wtl-site-navigation"
+          aria-controls={open ? 'wtl-site-navigation' : undefined}
           aria-expanded={open}
           aria-haspopup="dialog"
           aria-label="Open site navigation"

@@ -6,6 +6,7 @@
 - [Unified Template 3.4.0](Unified-Template-Guide.md)
 - [Managed SYSTEMX Integration](SYSTEMX-Standalone-Integration.md)
 - [WebAppX Roadmap — 1,000 TODOs](WebAppX-Roadmap.md)
+- [WebApp-OPT audit and replay](WebApp-Optimization.md)
 - [Quick Start](Quick-Start.md)
 - [WebAppXai Help desk](WebAppXai-Help-Desk.md)
 - [Developer Setup Contracts](Developer-Setup-Contracts.md)

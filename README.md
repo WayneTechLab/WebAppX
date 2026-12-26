@@ -9,6 +9,23 @@ solely by [WayneTechLab](https://github.com/WayneTechLab), with a fresh reposito
 history based on the reviewed SFWA-WTL-TEMPLATE release. See the
 [WebAppX provenance and ownership record](docs/WEBAPPX.md).
 
+## WebApp-OPT local audit
+
+[Read the audit](.SYSTEMX/REPORTS/WEBAPP-OPTIMIZATION/00-EXECUTIVE-SUMMARY.md) · [Scorecard](.SYSTEMX/REPORTS/WEBAPP-OPTIMIZATION/SCORECARD.md) · [Run it locally](wiki/WebApp-Optimization.md) · [Reusable kit](.SYSTEMX/KIT/WebApp-OPT/SYSTEMX-KIT-INDEX.md)
+
+The December 26, 2026 check covered 163 route examples in Google Chrome, including the
+account-free portals and protected entry screens. It exercised 1,386 layouts and
+verified route metadata against local Vite and Firebase Hosting emulators. Two narrow
+HR pages now fit at 320 CSS pixels. The Help desk loads its FAQ bundle on demand.
+
+- Use **Privacy and cookies** in the footer for display storage. Settings work in memory until you opt in. Demo workspaces, requested downloads and account sessions have separate lifecycles.
+- Try **Contact** to preview a message locally. The template has no delivery service.
+- Run `npm run build` and `npm run preview -- --host 127.0.0.1` to test the install controls and public offline notice. The development server does not register the app worker.
+- Leave `WEBAPPX_PUBLIC_ORIGIN` unset for this template. All pages default to `noindex`. Set it at build time only for an approved public HTTPS origin after reviewing the 14 eligible pages, policies, links and branding. The build then generates absolute metadata and advertises the public sitemap.
+
+The audit used local builds and synthetic data. No site was deployed. See the [remaining checks](.SYSTEMX/REPORTS/WEBAPP-OPTIMIZATION/17-REMAINING-ISSUES.md) before adopting the template for production.
+
+
 ```bash
 npm run doctor         # read-only local prerequisite report; no dependencies needed
 npm ci

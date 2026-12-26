@@ -58,6 +58,12 @@ try {
   assert.deepEqual(data.errors,[])
   assert.deepEqual(data.external,[])
   assert.deepEqual(data.routes.filter(r=>!r.main || r.status!==200).map(r=>r.path),[])
+  assert.deepEqual(data.routes.filter(r=>r.path!==r.requested).map(r=>r.requested),[])
+  if (axe) {
+    const scanned=data.routes.filter(r=>r.axe)
+    assert.equal(scanned.length,20)
+    assert.deepEqual(scanned.filter(r=>r.axe.issues.length).map(r=>r.path),[])
+  }
   assert.deepEqual(data.layout.filter(r=>r.overflow),[])
   const pages=data.routes.filter(r=>routes.find(t=>t.path===r.requested).indexable)
   for(const key of ['title','description']) assert.equal(new Set(pages.map(p=>p[key])).size,pages.length)
