@@ -91,8 +91,9 @@ test('all expected helpers preserve the immutable named fixture bytes and contai
   assert.equal(/transitionMockHr|qualifyPayroll|createPayrollControl|projectPayroll|loadMockModel/.test(source), false)
 })
 
-test('browser composition retains the original eight-check regression bytes and binds the actual runner', () => {
-  assert.equal(hash(readFileSync(new URL('./payroll-lifecycle.mjs', import.meta.url))), '2ff6f6e0aa4bf2bd9bc6fea2aa14a23827b40a38727138378c6ab6072e2f2ca9')
+test('browser composition pins the eight-check regression with opt-in storage and binds the actual runner', () => {
+  // Only the first-visit storage expectation changed. All eight payroll checks remain pinned.
+  assert.equal(hash(readFileSync(new URL('./payroll-lifecycle.mjs', import.meta.url))), 'ab2a5f5eaa9c1e6fc5f1232ccbb21273395107bcff81156533a2dcb6be28d2b6')
   const runner = readFileSync(new URL('../../scripts/browser-payroll.mjs', import.meta.url), 'utf8')
   assert.match(runner, /runChecks: runPayrollSuite/)
   const harness = readFileSync(new URL('./payroll-control.mjs', import.meta.url), 'utf8')
