@@ -1,0 +1,175 @@
+WebAppX 3.4.0  |  2026-12-26  |  Local test log extracts
+Only summaries retained. Omitted transient machine paths, account identifiers and raw traces.
+
+BASELINE 76f6bac9f706d052ebbe414c1a487652b444e8d5
+REPAIRED APPLICATION 414eef91492903b2bd480a12447deacfb4d2735b
+
+CHROME 159.0.8154.113  ·  loopback, clean profiles
+reviewed-proof.log
+Routes checked 20
+Routes checked 40
+Routes checked 60
+Routes checked 80
+Routes checked 100
+Routes checked 120
+Routes checked 140
+Routes checked 160
+{
+  version: '159.0.8154.113',
+  routes: 163,
+  errors: [],
+  layouts: 1386,
+  overflow: 0,
+  unknown: 404
+}
+reviewed-proof-shell.log
+PASS Chrome shell • skip link, modal, sections, accessibility, persistence and deferred Help
+reviewed-proof-editorial.log
+PASS local contact validation, preview, reflow, edit and reset
+PASS public repository link via Clipboard API
+PASS simulated Web Share payload and cancellation, manual copy fallback
+reviewed-proof-metadata.log
+{"chrome":"159.0.8154.113","rawDocuments":163,"publicCards":14,"sitemapEntries":0,"missing404":3}
+rc-metadata.log
+{"chrome":"159.0.8154.113","rawDocuments":163,"publicCards":14,"sitemapEntries":14,"missing404":3}
+reviewed-proof-pwa.log
+Chrome 159.0.8154.113 manifest and installability checks passed, scope /, 4 icons decoded
+Browser offered installation. Simulated dismissal restored keyboard focus.
+14 offline public fallbacks, four bypasses, no Cache Storage entries and retry to /docs passed
+auth-flow3.log
+PASS Chrome local emulator create, refresh, staff denial, sign out, gate restored, sign in, sign out. Nonlocal page requests blocked 0
+reviewed-proof-status
+matrix 0
+shell 0
+editorial 0
+pwa 0
+metadata 0
+privacy 0
+mobile 0
+extras 0
+lighthouse 0
+Privacy assertions
+PASS US display settings are temporary before consent
+PASS Accept all saves extra-large text across navigation and refresh
+PASS Same disposable profile retains opt-in and text after Chrome exits and restarts
+PASS Withdraw removes saved preferences and prevents further writes from another tab
+PASS EU locale and GPC default off, equivalent keyboard access to reject
+PASS Customize via Tab, Space and Enter, opt-in and withdrawal, focus restoration
+PASS Simulated localStorage denial gives feedback and leaves reading controls usable
+PASS An existing tab cannot overwrite the chosen scale on opt-in
+PASS An open customization panel cannot restore a withdrawn choice
+PASS No external page HTTP requests or uncaught errors in any session
+
+REPOSITORY  ·  stage exit status
+npm run ci:all (initial pass up to the reviewed HR source check)
+PASS development:check
+PASS development:test
+PASS scripts:check
+PASS docs:commands:check
+PASS fixtures:check
+PASS source:shell:check
+PASS setup:contracts:test
+PASS environment:check
+PASS environment:test
+PASS repository:identity:test
+PASS dev:mock:test
+PASS systemx:session:test
+PASS ci:plan:test
+PASS backlog:plan:check
+PASS backlog:plan:test
+PASS backlog:evidence:check
+PASS backlog:evidence:test
+PASS backlog:impact:test
+PASS docs:freshness:test
+PASS systemx:work-status:test
+PASS doctor
+PASS doctor:test
+PASS browser:smoke:test
+PASS browser:keyboard:test
+PASS backlog:check
+PASS backlog:test
+PASS kit:inc:check
+PASS template:check
+PASS systemx:status
+PASS systemx:validate
+PASS sync:system:check
+PASS research:validate
+PASS systemx:tools:test
+PASS systemx:integration:test
+PASS security:controls:test
+PASS ci:lint
+PASS ci:typecheck
+PASS ci:test
+PASS lan:identity:test
+PASS lan:graph:test
+PASS lan:transport:test
+PASS lan:inventory:test
+PASS swarm:test
+PASS hr:test
+STOP hr:roles:check  Reviewed source drift. Reconciled both HR and Gusto bindings after review.
+Continued from hr:roles:check using the same ordered npm commands.
+PASS hr:roles:check
+PASS hr:roles:test
+PASS gusto:capabilities:check
+PASS gusto:capabilities:test
+PASS portals:test
+PASS maturity:test
+PASS safety:test
+PASS adoption:hr-disabled:test
+PASS adoption:hr-disabled
+PASS browser:smoke
+PASS browser:keyboard
+PASS browser:foundation
+PASS browser:state-contract
+PASS browser:lifecycles
+PASS browser:portal-lifecycle
+PASS browser:recruiting
+PASS browser:payroll
+PASS browser:evaluators
+PASS browser:maturity
+PASS browser:safety
+PASS browser:quality
+PASS browser:sdk-quality
+PASS browser:recovery-drill
+PASS browser:work-status
+PASS browser:source-policy
+PASS browser:source-identity
+PASS browser:graph-contracts
+PASS browser:transport
+RETEST PASS browser:lan-layout after final table CSS invalidated the first preservation snapshot
+PASS webappxai:test
+PASS hr:backend:audit
+PASS webappxai:audit
+PASS docs:links
+PASS ci:security
+PASS ci:ai
+PASS ci:audit
+PASS build
+
+BROWSER SUITES
+PASS: 7 browser smoke checks
+PASS: 10 browser keyboard checks
+PASS: 23 browser foundation checks
+PASS: 13 browser state-contract checks
+PASS: 12 browser lifecycles checks
+PASS: 35 browser portal-lifecycle checks
+PASS: 15 browser recruiting checks
+PASS: 21 browser payroll checks
+PASS: 25 browser evaluators checks
+PASS: 13 browser maturity checks
+PASS: 31 browser safety checks
+PASS: 7 browser quality checks
+PASS: 5 browser sdk-quality checks
+PASS: 8 browser recovery-drill checks
+
+npm run template:check
+Template seeds, immutable release, research and versions verified.
+npm run sync:system:check
+PASS: No drift detected
+npm run deploy -- hosting --preflight
+ℹ pass 141
+ℹ fail 0
+[SYSTEMX] LAN production-isolation check passed.
+[2026-12-26 07:40:34] Preflight: skip changelog/commit
+[2026-12-26 07:40:34] Skip push
+[2026-12-26 07:40:34] Skip deploy

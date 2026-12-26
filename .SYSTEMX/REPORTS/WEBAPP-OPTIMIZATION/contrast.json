@@ -1,0 +1,376 @@
+[
+  {
+    "width": 1366,
+    "build": "before",
+    "url": "/hr/demo",
+    "text": "Changes demo navigation only; never Firebase cla",
+    "fg": [
+      115,
+      115,
+      115
+    ],
+    "bg": [
+      245,
+      245,
+      245
+    ],
+    "ratio": 4.35
+  },
+  {
+    "width": 1366,
+    "build": "after",
+    "url": "/hr/demo",
+    "text": "Changes demo navigation only; never Firebase cla",
+    "fg": [
+      102,
+      102,
+      102
+    ],
+    "bg": [
+      245,
+      245,
+      245
+    ],
+    "ratio": 5.27
+  },
+  {
+    "width": 1366,
+    "build": "after",
+    "url": "/features",
+    "text": "Use SYSTEMX and LAN locally to inspect source fi",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 1366,
+    "build": "after",
+    "url": "/privacy",
+    "text": "When configured, Firebase handles sign-in. The H",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 1366,
+    "build": "after",
+    "url": "/docs",
+    "text": "Take sample content from draft to a published pr",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 1366,
+    "build": "after",
+    "url": "/docs",
+    "text": "Follow fictional customers, leads and opportunit",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 1366,
+    "build": "after",
+    "url": "/portals",
+    "text": "CMS is ready. Saved actions stay in this browser",
+    "fg": [
+      64,
+      64,
+      64
+    ],
+    "bg": [
+      251,
+      253,
+      255
+    ],
+    "ratio": 10.17
+  },
+  {
+    "width": 390,
+    "build": "after",
+    "url": "/support",
+    "text": "Run the SYSTEMX doctor and relevant quality gate",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 390,
+    "build": "after",
+    "url": "/changelog",
+    "text": "Explore HR, CMS and CRM workflows with fictional",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 390,
+    "build": "after",
+    "url": "/crm/demo",
+    "text": "Account-free CRM demo. Use fictional information",
+    "fg": [
+      5,
+      47,
+      74
+    ],
+    "bg": [
+      240,
+      249,
+      255
+    ],
+    "ratio": 13.03
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/",
+    "text": "Template provided by Wayne Tech Lab LLC. Start w",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/about",
+    "text": "WebAppX is a basic template shell provided by Wa",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/docs",
+    "text": "Follow the .SYSTEMX setup process to configure t",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/login",
+    "text": "Day one uses Firebase Auth email and password ag",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/admin",
+    "text": "This is the authenticated staff shell for the pu",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/contact",
+    "text": "Try this demo with fictional details. All fields",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/features",
+    "text": "Use the template as a practical starting point f",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/support",
+    "text": "Use the project documentation and local diagnost",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/security",
+    "text": "This page is a starter security overview. It doe",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/accessibility",
+    "text": "The template provides an accessibility starting ",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/privacy",
+    "text": "This overview describes the WebAppX template. Ea",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  },
+  {
+    "width": 320,
+    "build": "after",
+    "url": "/terms",
+    "text": "This starter page is not a finished agreement. R",
+    "fg": [
+      82,
+      82,
+      82
+    ],
+    "bg": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.81
+  }
+]

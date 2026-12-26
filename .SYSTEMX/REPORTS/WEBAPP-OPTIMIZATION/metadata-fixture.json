@@ -1,0 +1,646 @@
+[
+  {
+    "sitemap": "https://webappx.example/",
+    "canonical": "https://webappx.example/",
+    "title": "WebAppX · React and Firebase web application template",
+    "tags": {
+      "description": "Start a React and Firebase project with WebAppX. Explore the documentation and try HR, content and customer workflows locally with sample data.",
+      "robots": "index,follow",
+      "og:title": "WebAppX · React and Firebase web application template",
+      "og:description": "Start a React and Firebase project with WebAppX. Explore the documentation and try HR, content and customer workflows locally with sample data.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/home.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "WebAppX · React and Firebase web application template",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "WebAppX · React and Firebase web application template",
+      "twitter:description": "Start a React and Firebase project with WebAppX. Explore the documentation and try HR, content and customer workflows locally with sample data.",
+      "twitter:image": "https://webappx.example/social/home.png",
+      "twitter:image:alt": "WebAppX · React and Firebase web application template",
+      "og:url": "https://webappx.example/",
+      "og:image:secure_url": "https://webappx.example/social/home.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/#page",
+        "url": "https://webappx.example/",
+        "name": "WebAppX · React and Firebase web application template",
+        "description": "Start a React and Firebase project with WebAppX. Explore the documentation and try HR, content and customer workflows locally with sample data.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/about",
+    "canonical": "https://webappx.example/about",
+    "title": "About the WebAppX starter and its technology stack",
+    "tags": {
+      "description": "Learn what Wayne Tech Lab includes in WebAppX, from React and TypeScript to local setup tools, Firebase integration and a neutral visual style.",
+      "robots": "index,follow",
+      "og:title": "About the WebAppX starter and its technology stack",
+      "og:description": "Learn what Wayne Tech Lab includes in WebAppX, from React and TypeScript to local setup tools, Firebase integration and a neutral visual style.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/about.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "About the WebAppX starter and its technology stack",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "About the WebAppX starter and its technology stack",
+      "twitter:description": "Learn what Wayne Tech Lab includes in WebAppX, from React and TypeScript to local setup tools, Firebase integration and a neutral visual style.",
+      "twitter:image": "https://webappx.example/social/about.png",
+      "twitter:image:alt": "About the WebAppX starter and its technology stack",
+      "og:url": "https://webappx.example/about",
+      "og:image:secure_url": "https://webappx.example/social/about.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/about#page",
+        "url": "https://webappx.example/about",
+        "name": "About the WebAppX starter and its technology stack",
+        "description": "Learn what Wayne Tech Lab includes in WebAppX, from React and TypeScript to local setup tools, Firebase integration and a neutral visual style.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/services",
+    "canonical": "https://webappx.example/services",
+    "title": "Project setup and delivery options · WebAppX",
+    "tags": {
+      "description": "Explore the steps in a WebAppX project, including template setup, creating pages, connecting Firebase and preparing for a reviewed release.",
+      "robots": "index,follow",
+      "og:title": "Project setup and delivery options · WebAppX",
+      "og:description": "Explore the steps in a WebAppX project, including template setup, creating pages, connecting Firebase and preparing for a reviewed release.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/services.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Project setup and delivery options · WebAppX",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Project setup and delivery options · WebAppX",
+      "twitter:description": "Explore the steps in a WebAppX project, including template setup, creating pages, connecting Firebase and preparing for a reviewed release.",
+      "twitter:image": "https://webappx.example/social/services.png",
+      "twitter:image:alt": "Project setup and delivery options · WebAppX",
+      "og:url": "https://webappx.example/services",
+      "og:image:secure_url": "https://webappx.example/social/services.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/services#page",
+        "url": "https://webappx.example/services",
+        "name": "Project setup and delivery options · WebAppX",
+        "description": "Explore the steps in a WebAppX project, including template setup, creating pages, connecting Firebase and preparing for a reviewed release.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/docs",
+    "canonical": "https://webappx.example/docs",
+    "title": "WebAppX documentation and local setup guide",
+    "tags": {
+      "description": "Start a local WebAppX session, review developer prerequisites and explore the demo portals. Find setup instructions and links to the project wiki.",
+      "robots": "index,follow",
+      "og:title": "WebAppX documentation and local setup guide",
+      "og:description": "Start a local WebAppX session, review developer prerequisites and explore the demo portals. Find setup instructions and links to the project wiki.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/docs.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "WebAppX documentation and local setup guide",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "WebAppX documentation and local setup guide",
+      "twitter:description": "Start a local WebAppX session, review developer prerequisites and explore the demo portals. Find setup instructions and links to the project wiki.",
+      "twitter:image": "https://webappx.example/social/docs.png",
+      "twitter:image:alt": "WebAppX documentation and local setup guide",
+      "og:url": "https://webappx.example/docs",
+      "og:image:secure_url": "https://webappx.example/social/docs.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/docs#page",
+        "url": "https://webappx.example/docs",
+        "name": "WebAppX documentation and local setup guide",
+        "description": "Start a local WebAppX session, review developer prerequisites and explore the demo portals. Find setup instructions and links to the project wiki.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/contact",
+    "canonical": "https://webappx.example/contact",
+    "title": "Try the WebAppX contact form locally",
+    "tags": {
+      "description": "Preview the contact form and check its fields using sample details. This WebAppX demo does not send your message to an inbox or a support team.",
+      "robots": "index,follow",
+      "og:title": "Try the WebAppX contact form locally",
+      "og:description": "Preview the contact form and check its fields using sample details. This WebAppX demo does not send your message to an inbox or a support team.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/contact.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Try the WebAppX contact form locally",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Try the WebAppX contact form locally",
+      "twitter:description": "Preview the contact form and check its fields using sample details. This WebAppX demo does not send your message to an inbox or a support team.",
+      "twitter:image": "https://webappx.example/social/contact.png",
+      "twitter:image:alt": "Try the WebAppX contact form locally",
+      "og:url": "https://webappx.example/contact",
+      "og:image:secure_url": "https://webappx.example/social/contact.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/contact#page",
+        "url": "https://webappx.example/contact",
+        "name": "Try the WebAppX contact form locally",
+        "description": "Preview the contact form and check its fields using sample details. This WebAppX demo does not send your message to an inbox or a support team.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/social",
+    "canonical": "https://webappx.example/social",
+    "title": "WebAppX project links, source code and wiki",
+    "tags": {
+      "description": "Visit Wayne Tech Lab, browse the WebAppX source repository and find the project wiki for setup, local development and contribution instructions.",
+      "robots": "index,follow",
+      "og:title": "WebAppX project links, source code and wiki",
+      "og:description": "Visit Wayne Tech Lab, browse the WebAppX source repository and find the project wiki for setup, local development and contribution instructions.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/social.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "WebAppX project links, source code and wiki",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "WebAppX project links, source code and wiki",
+      "twitter:description": "Visit Wayne Tech Lab, browse the WebAppX source repository and find the project wiki for setup, local development and contribution instructions.",
+      "twitter:image": "https://webappx.example/social/social.png",
+      "twitter:image:alt": "WebAppX project links, source code and wiki",
+      "og:url": "https://webappx.example/social",
+      "og:image:secure_url": "https://webappx.example/social/social.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/social#page",
+        "url": "https://webappx.example/social",
+        "name": "WebAppX project links, source code and wiki",
+        "description": "Visit Wayne Tech Lab, browse the WebAppX source repository and find the project wiki for setup, local development and contribution instructions.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/features",
+    "canonical": "https://webappx.example/features",
+    "title": "WebAppX features for building a web application",
+    "tags": {
+      "description": "Explore the reusable page layout, accessible navigation, Firebase integration and local SYSTEMX tools that come with the WebAppX template.",
+      "robots": "index,follow",
+      "og:title": "WebAppX features for building a web application",
+      "og:description": "Explore the reusable page layout, accessible navigation, Firebase integration and local SYSTEMX tools that come with the WebAppX template.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/features.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "WebAppX features for building a web application",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "WebAppX features for building a web application",
+      "twitter:description": "Explore the reusable page layout, accessible navigation, Firebase integration and local SYSTEMX tools that come with the WebAppX template.",
+      "twitter:image": "https://webappx.example/social/features.png",
+      "twitter:image:alt": "WebAppX features for building a web application",
+      "og:url": "https://webappx.example/features",
+      "og:image:secure_url": "https://webappx.example/social/features.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/features#page",
+        "url": "https://webappx.example/features",
+        "name": "WebAppX features for building a web application",
+        "description": "Explore the reusable page layout, accessible navigation, Firebase integration and local SYSTEMX tools that come with the WebAppX template.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/faq",
+    "canonical": "https://webappx.example/faq",
+    "title": "Frequently asked questions about using WebAppX",
+    "tags": {
+      "description": "Find answers about starting a WebAppX project, choosing a backend, using SYSTEMX locally and preparing your own application for deployment.",
+      "robots": "index,follow",
+      "og:title": "Frequently asked questions about using WebAppX",
+      "og:description": "Find answers about starting a WebAppX project, choosing a backend, using SYSTEMX locally and preparing your own application for deployment.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/faq.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Frequently asked questions about using WebAppX",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Frequently asked questions about using WebAppX",
+      "twitter:description": "Find answers about starting a WebAppX project, choosing a backend, using SYSTEMX locally and preparing your own application for deployment.",
+      "twitter:image": "https://webappx.example/social/faq.png",
+      "twitter:image:alt": "Frequently asked questions about using WebAppX",
+      "og:url": "https://webappx.example/faq",
+      "og:image:secure_url": "https://webappx.example/social/faq.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/faq#page",
+        "url": "https://webappx.example/faq",
+        "name": "Frequently asked questions about using WebAppX",
+        "description": "Find answers about starting a WebAppX project, choosing a backend, using SYSTEMX locally and preparing your own application for deployment.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/support",
+    "canonical": "https://webappx.example/support",
+    "title": "WebAppX troubleshooting and support guide",
+    "tags": {
+      "description": "Check your local services, collect steps to reproduce a problem and find the WebAppX project documentation before asking for technical support.",
+      "robots": "index,follow",
+      "og:title": "WebAppX troubleshooting and support guide",
+      "og:description": "Check your local services, collect steps to reproduce a problem and find the WebAppX project documentation before asking for technical support.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/support.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "WebAppX troubleshooting and support guide",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "WebAppX troubleshooting and support guide",
+      "twitter:description": "Check your local services, collect steps to reproduce a problem and find the WebAppX project documentation before asking for technical support.",
+      "twitter:image": "https://webappx.example/social/support.png",
+      "twitter:image:alt": "WebAppX troubleshooting and support guide",
+      "og:url": "https://webappx.example/support",
+      "og:image:secure_url": "https://webappx.example/social/support.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/support#page",
+        "url": "https://webappx.example/support",
+        "name": "WebAppX troubleshooting and support guide",
+        "description": "Check your local services, collect steps to reproduce a problem and find the WebAppX project documentation before asking for technical support.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/security",
+    "canonical": "https://webappx.example/security",
+    "title": "Security and access controls in WebAppX",
+    "tags": {
+      "description": "Review how to handle credentials, restrict data access, check a deployment target and report security concerns when adopting the WebAppX template.",
+      "robots": "index,follow",
+      "og:title": "Security and access controls in WebAppX",
+      "og:description": "Review how to handle credentials, restrict data access, check a deployment target and report security concerns when adopting the WebAppX template.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/security.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Security and access controls in WebAppX",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Security and access controls in WebAppX",
+      "twitter:description": "Review how to handle credentials, restrict data access, check a deployment target and report security concerns when adopting the WebAppX template.",
+      "twitter:image": "https://webappx.example/social/security.png",
+      "twitter:image:alt": "Security and access controls in WebAppX",
+      "og:url": "https://webappx.example/security",
+      "og:image:secure_url": "https://webappx.example/social/security.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/security#page",
+        "url": "https://webappx.example/security",
+        "name": "Security and access controls in WebAppX",
+        "description": "Review how to handle credentials, restrict data access, check a deployment target and report security concerns when adopting the WebAppX template.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/accessibility",
+    "canonical": "https://webappx.example/accessibility",
+    "title": "Accessibility and reading controls · WebAppX",
+    "tags": {
+      "description": "Learn about keyboard navigation, visible focus, page structure and reading preferences. Review the accessibility checks to make before launch.",
+      "robots": "index,follow",
+      "og:title": "Accessibility and reading controls · WebAppX",
+      "og:description": "Learn about keyboard navigation, visible focus, page structure and reading preferences. Review the accessibility checks to make before launch.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/accessibility.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Accessibility and reading controls · WebAppX",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Accessibility and reading controls · WebAppX",
+      "twitter:description": "Learn about keyboard navigation, visible focus, page structure and reading preferences. Review the accessibility checks to make before launch.",
+      "twitter:image": "https://webappx.example/social/accessibility.png",
+      "twitter:image:alt": "Accessibility and reading controls · WebAppX",
+      "og:url": "https://webappx.example/accessibility",
+      "og:image:secure_url": "https://webappx.example/social/accessibility.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/accessibility#page",
+        "url": "https://webappx.example/accessibility",
+        "name": "Accessibility and reading controls · WebAppX",
+        "description": "Learn about keyboard navigation, visible focus, page structure and reading preferences. Review the accessibility checks to make before launch.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/privacy",
+    "canonical": "https://webappx.example/privacy",
+    "title": "Privacy and data choices in the WebAppX template",
+    "tags": {
+      "description": "Review how WebAppX uses browser storage and what to consider when preparing a project privacy notice for your users, services and jurisdiction.",
+      "robots": "index,follow",
+      "og:title": "Privacy and data choices in the WebAppX template",
+      "og:description": "Review how WebAppX uses browser storage and what to consider when preparing a project privacy notice for your users, services and jurisdiction.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/privacy.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Privacy and data choices in the WebAppX template",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Privacy and data choices in the WebAppX template",
+      "twitter:description": "Review how WebAppX uses browser storage and what to consider when preparing a project privacy notice for your users, services and jurisdiction.",
+      "twitter:image": "https://webappx.example/social/privacy.png",
+      "twitter:image:alt": "Privacy and data choices in the WebAppX template",
+      "og:url": "https://webappx.example/privacy",
+      "og:image:secure_url": "https://webappx.example/social/privacy.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/privacy#page",
+        "url": "https://webappx.example/privacy",
+        "name": "Privacy and data choices in the WebAppX template",
+        "description": "Review how WebAppX uses browser storage and what to consider when preparing a project privacy notice for your users, services and jurisdiction.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/terms",
+    "canonical": "https://webappx.example/terms",
+    "title": "Preparing terms of use for your WebAppX project",
+    "tags": {
+      "description": "Review the service rules, user responsibilities, ownership and other decisions to discuss with your advisers before publishing terms for your app.",
+      "robots": "index,follow",
+      "og:title": "Preparing terms of use for your WebAppX project",
+      "og:description": "Review the service rules, user responsibilities, ownership and other decisions to discuss with your advisers before publishing terms for your app.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/terms.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Preparing terms of use for your WebAppX project",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Preparing terms of use for your WebAppX project",
+      "twitter:description": "Review the service rules, user responsibilities, ownership and other decisions to discuss with your advisers before publishing terms for your app.",
+      "twitter:image": "https://webappx.example/social/terms.png",
+      "twitter:image:alt": "Preparing terms of use for your WebAppX project",
+      "og:url": "https://webappx.example/terms",
+      "og:image:secure_url": "https://webappx.example/social/terms.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/terms#page",
+        "url": "https://webappx.example/terms",
+        "name": "Preparing terms of use for your WebAppX project",
+        "description": "Review the service rules, user responsibilities, ownership and other decisions to discuss with your advisers before publishing terms for your app.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  },
+  {
+    "sitemap": "https://webappx.example/changelog",
+    "canonical": "https://webappx.example/changelog",
+    "title": "Changes to the WebAppX application template",
+    "tags": {
+      "description": "Review the WebAppX template baseline and find the project history for changes to the public app, local tooling and development workflows.",
+      "robots": "index,follow",
+      "og:title": "Changes to the WebAppX application template",
+      "og:description": "Review the WebAppX template baseline and find the project history for changes to the public app, local tooling and development workflows.",
+      "og:type": "website",
+      "og:site_name": "WebAppX",
+      "og:locale": "en_US",
+      "og:image": "https://webappx.example/social/changelog.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "Changes to the WebAppX application template",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Changes to the WebAppX application template",
+      "twitter:description": "Review the WebAppX template baseline and find the project history for changes to the public app, local tooling and development workflows.",
+      "twitter:image": "https://webappx.example/social/changelog.png",
+      "twitter:image:alt": "Changes to the WebAppX application template",
+      "og:url": "https://webappx.example/changelog",
+      "og:image:secure_url": "https://webappx.example/social/changelog.png"
+    },
+    "schema": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webappx.example/#site",
+        "url": "https://webappx.example/",
+        "name": "WebAppX",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webappx.example/changelog#page",
+        "url": "https://webappx.example/changelog",
+        "name": "Changes to the WebAppX application template",
+        "description": "Review the WebAppX template baseline and find the project history for changes to the public app, local tooling and development workflows.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://webappx.example/#site"
+        }
+      }
+    ]
+  }
+]

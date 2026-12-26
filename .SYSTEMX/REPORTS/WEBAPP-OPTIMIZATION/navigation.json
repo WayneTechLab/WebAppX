@@ -1,0 +1,271 @@
+{
+  "version": "159.0.8154.113",
+  "cards": [
+    "https://webappx.example/",
+    "https://webappx.example/docs",
+    "https://webappx.example/contact"
+  ],
+  "nav": [
+    "/",
+    "/about",
+    "/contact",
+    "/social",
+    "/portals",
+    "/hr",
+    "/services",
+    "/features",
+    "/docs",
+    "/faq",
+    "/support",
+    "/security",
+    "/admin/hr",
+    "/employee",
+    "/manager/hr",
+    "/contractor",
+    "/admin",
+    "/login"
+  ],
+  "bad": [],
+  "screens": [
+    {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "controls": [
+        [
+          "site navigation",
+          319,
+          319,
+          320
+        ],
+        [
+          "page sections menu",
+          286,
+          286,
+          320
+        ],
+        [
+          "accessibility controls",
+          270,
+          270,
+          320
+        ],
+        [
+          "help desk",
+          270,
+          270,
+          320
+        ]
+      ]
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "scale": 2,
+      "controls": [
+        [
+          "site navigation",
+          374,
+          374,
+          375
+        ],
+        [
+          "page sections menu",
+          286,
+          286,
+          375
+        ],
+        [
+          "accessibility controls",
+          341,
+          341,
+          375
+        ],
+        [
+          "help desk",
+          341,
+          341,
+          375
+        ]
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "controls": [
+        [
+          "site navigation",
+          383,
+          383,
+          768
+        ],
+        [
+          "page sections menu",
+          286,
+          286,
+          768
+        ],
+        [
+          "accessibility controls",
+          366,
+          366,
+          768
+        ],
+        [
+          "help desk",
+          510,
+          510,
+          768
+        ]
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 1,
+      "controls": [
+        [
+          "site navigation",
+          383,
+          383,
+          1280
+        ],
+        [
+          "page sections menu",
+          286,
+          286,
+          1280
+        ],
+        [
+          "accessibility controls",
+          366,
+          366,
+          1280
+        ],
+        [
+          "help desk",
+          510,
+          510,
+          1280
+        ]
+      ]
+    }
+  ],
+  "interactions": [
+    16,
+    16,
+    48,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    48,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    32,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    32,
+    16,
+    16,
+    40,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    40,
+    16,
+    16,
+    40,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    32,
+    16,
+    16,
+    40,
+    16,
+    16,
+    32,
+    16
+  ],
+  "history": true,
+  "checked": 260
+}

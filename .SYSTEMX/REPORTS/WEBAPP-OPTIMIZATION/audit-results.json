@@ -1,0 +1,922 @@
+{
+  "application": "WebAppX",
+  "version": "3.4.0",
+  "date": "2026-12-26",
+  "domain": null,
+  "environment": "Local Chrome, Vite preview and Firebase emulators",
+  "baselineRevision": "76f6bac9f706d052ebbe414c1a487652b444e8d5",
+  "applicationRevision": "414eef91492903b2bd480a12447deacfb4d2735b",
+  "productionReadiness": "NOT READY",
+  "deployed": false,
+  "calculation": "Sum of category weight times passes divided by applicable controls. Blocked includes unverified checks. Exclude N/A. Coverage is performed / applicable. Pass rate is passes / performed.",
+  "totals": {
+    "baseline": {
+      "pass": 18,
+      "fail": 42,
+      "blocked": 23,
+      "notApplicable": 2,
+      "performed": 60,
+      "applicable": 83,
+      "score": 21.08,
+      "coverage": 72.29,
+      "passRate": 30.0
+    },
+    "final": {
+      "pass": 70,
+      "fail": 0,
+      "blocked": 13,
+      "notApplicable": 2,
+      "performed": 70,
+      "applicable": 83,
+      "score": 84.04,
+      "coverage": 84.34,
+      "passRate": 100.0
+    }
+  },
+  "issues": {
+    "baselineFailures": 42,
+    "corrected": 42,
+    "remainingFailures": 0,
+    "blockedOrUnverified": 13
+  },
+  "categories": [
+    {
+      "category": "Technical SEO",
+      "weight": 10,
+      "report": "02-SEO-AUDIT.md",
+      "checks": [
+        {
+          "id": "seo-01",
+          "test": "163 sample paths load with HTTP 200 and substantive main content",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "seo-02",
+          "test": "English document and mobile viewport are present",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "seo-03",
+          "test": "Unlisted path returns HTTP 404 instead of the app's 200 fallback",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "seo-04",
+          "test": "Demos, sign-in and protected paths are excluded from search",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "seo-05",
+          "test": "Unconfigured builds opt out of indexing",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "seo-06",
+          "test": "Live crawling, rendering, indexing and search console inspection",
+          "baseline": "blocked",
+          "final": "blocked"
+        },
+        {
+          "id": "seo-07",
+          "test": "Additional locale alternates for a single English edition",
+          "baseline": "notApplicable",
+          "final": "notApplicable"
+        }
+      ],
+      "baseline": {
+        "pass": 2,
+        "fail": 3,
+        "blocked": 1,
+        "notApplicable": 1,
+        "performed": 5,
+        "applicable": 6,
+        "score": 33.33,
+        "coverage": 83.33,
+        "passRate": 40.0
+      },
+      "final": {
+        "pass": 5,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 1,
+        "performed": 5,
+        "applicable": 6,
+        "score": 83.33,
+        "coverage": 83.33,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Metadata and sitemap",
+      "weight": 8,
+      "report": "03-METADATA-AND-SITEMAP.md",
+      "checks": [
+        {
+          "id": "meta-01",
+          "test": "Raw homepage includes title and description",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "meta-02",
+          "test": "14 public pages have unique raw titles and descriptions",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "meta-03",
+          "test": "Configured build aligns canonicals and sitemap for eligible paths",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "meta-04",
+          "test": "Configured structured data agrees with route identity",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "meta-05",
+          "test": "SPA navigation removes stale public tags on a demo",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "meta-06",
+          "test": "Invalid origin is rejected and the unset build advertises no sitemap",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "meta-07",
+          "test": "Canonical redirects and sitemap submission on the owner's host",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 1,
+        "fail": 5,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 6,
+        "applicable": 7,
+        "score": 14.29,
+        "coverage": 85.71,
+        "passRate": 16.67
+      },
+      "final": {
+        "pass": 6,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 6,
+        "applicable": 7,
+        "score": 85.71,
+        "coverage": 85.71,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Social and messaging previews",
+      "weight": 8,
+      "report": "04-SOCIAL-AND-TEXT-PREVIEWS.md",
+      "checks": [
+        {
+          "id": "share-01",
+          "test": "Basic Open Graph title, type and description present",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "share-02",
+          "test": "14 public pages have reachable, dimensioned share images on the fixture",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "share-03",
+          "test": "Twitter large cards use route-specific metadata",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "share-04",
+          "test": "Clipboard and manual fallback share the public repository",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "share-05",
+          "test": "Web Share sends only reviewed public fields and tolerates cancellation",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "share-06",
+          "test": "Actual recipient previews, platform caches and native share delivery",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 1,
+        "fail": 4,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 16.67,
+        "coverage": 83.33,
+        "passRate": 20.0
+      },
+      "final": {
+        "pass": 5,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 83.33,
+        "coverage": 83.33,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Accessibility",
+      "weight": 15,
+      "report": "05-ACCESSIBILITY-AUDIT.md",
+      "checks": [
+        {
+          "id": "access-01",
+          "test": "Help and section controls return focus on Escape",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "access-02",
+          "test": "Skip link precedes the brand and focuses main content",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "access-03",
+          "test": "Site drawer uses valid semantics and contains keyboard focus",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "access-04",
+          "test": "Reading controls return focus on Escape from a preference",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "access-05",
+          "test": "Section jump moves keyboard focus",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "access-06",
+          "test": "HR helper text clears 4.5 to 1 and the 20-page automated sample has no violations",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "access-07",
+          "test": "Reading toggles work by keyboard, persist with consent and reset",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "access-08",
+          "test": "Manual VoiceOver and NVDA journeys with assistive technology",
+          "baseline": "blocked",
+          "final": "blocked"
+        },
+        {
+          "id": "access-09",
+          "test": "Full native zoom and accessibility review of all interactive states",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 1,
+        "fail": 5,
+        "blocked": 3,
+        "notApplicable": 0,
+        "performed": 6,
+        "applicable": 9,
+        "score": 11.11,
+        "coverage": 66.67,
+        "passRate": 16.67
+      },
+      "final": {
+        "pass": 7,
+        "fail": 0,
+        "blocked": 2,
+        "notApplicable": 0,
+        "performed": 7,
+        "applicable": 9,
+        "score": 77.78,
+        "coverage": 77.78,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Privacy and cookie consent",
+      "weight": 12,
+      "report": "06-PRIVACY-AND-COOKIE-CONSENT.md",
+      "checks": [
+        {
+          "id": "privacy-01",
+          "test": "Default route sweep initiates no external page HTTP requests",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-02",
+          "test": "Base app has no configured advertising or analytics tracking",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-03",
+          "test": "No optional reading preference is written before consent",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-04",
+          "test": "Explicit opt-in persists a chosen setting through process restart",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-05",
+          "test": "Equivalent rejection and granular keyboard choice work",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-06",
+          "test": "Revocation removes persisted settings and protects concurrent tabs",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-07",
+          "test": "Denied storage keeps the controls usable and provides feedback",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-08",
+          "test": "Simulated GPC is acknowledged and defaults stay off",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "privacy-09",
+          "test": "Operator-specific providers, retention, jurisdictions and legal review",
+          "baseline": "blocked",
+          "final": "blocked"
+        },
+        {
+          "id": "privacy-10",
+          "test": "Third-party ad vendor preferences in an app without ad tags",
+          "baseline": "notApplicable",
+          "final": "notApplicable"
+        }
+      ],
+      "baseline": {
+        "pass": 2,
+        "fail": 4,
+        "blocked": 3,
+        "notApplicable": 1,
+        "performed": 6,
+        "applicable": 9,
+        "score": 22.22,
+        "coverage": 66.67,
+        "passRate": 33.33
+      },
+      "final": {
+        "pass": 8,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 1,
+        "performed": 8,
+        "applicable": 9,
+        "score": 88.89,
+        "coverage": 88.89,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Grammar and content",
+      "weight": 5,
+      "report": "07-GRAMMAR-AND-CONTENT.md",
+      "checks": [
+        {
+          "id": "copy-01",
+          "test": "Public English pages have nonempty main text",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "copy-02",
+          "test": "Home features have distinct descriptions",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "copy-03",
+          "test": "Services describe usable template features",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "copy-04",
+          "test": "Contact copy omits fictitious contact details and states delivery boundary",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "copy-05",
+          "test": "Privacy and changelog text describe the actual template",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "copy-06",
+          "test": "Complete manual review of every FAQ, provider screen and legal document",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 1,
+        "fail": 4,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 16.67,
+        "coverage": 83.33,
+        "passRate": 20.0
+      },
+      "final": {
+        "pass": 5,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 83.33,
+        "coverage": 83.33,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Navigation and usability",
+      "weight": 8,
+      "report": "08-NAVIGATION-AND-UX.md",
+      "checks": [
+        {
+          "id": "nav-01",
+          "test": "Local route sweep produces no uncaught page errors",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "nav-02",
+          "test": "All 18 drawer links and observed local link destinations resolve",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "nav-03",
+          "test": "Back and Forward preserve visible navigation targets including removed article fallback",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "nav-04",
+          "test": "Contact preview validates input, supports edit and reset and sends nothing",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "nav-05",
+          "test": "Local Auth emulator sign-in, refresh, staff denial and sign-out",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "nav-06",
+          "test": "Live account flows and third-party identity providers",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 1,
+        "fail": 1,
+        "blocked": 4,
+        "notApplicable": 0,
+        "performed": 2,
+        "applicable": 6,
+        "score": 16.67,
+        "coverage": 33.33,
+        "passRate": 50.0
+      },
+      "final": {
+        "pass": 5,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 83.33,
+        "coverage": 83.33,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Responsive design",
+      "weight": 10,
+      "report": "09-RESPONSIVE-DEVICE-MATRIX.md",
+      "checks": [
+        {
+          "id": "layout-01",
+          "test": "Key page matrix has no horizontal document overflow",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "layout-02",
+          "test": "Remaining pages fit the 1366 by 768 desktop viewport",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "layout-03",
+          "test": "HR reports page fits a 320 px viewport",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "layout-04",
+          "test": "HR organization page fits a 320 px viewport",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "layout-05",
+          "test": "Reading panel stays in view at 320 px with high contrast after scroll",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "layout-06",
+          "test": "Four floating panels fit the additional density and text enlargement probes",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "layout-07",
+          "test": "Physical phones, foldables, TV controls and device-specific input",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 2,
+        "fail": 3,
+        "blocked": 2,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 7,
+        "score": 28.57,
+        "coverage": 71.43,
+        "passRate": 40.0
+      },
+      "final": {
+        "pass": 6,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 6,
+        "applicable": 7,
+        "score": 85.71,
+        "coverage": 85.71,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "PWA and installation",
+      "weight": 8,
+      "report": "10-PWA-INSTALLATION.md",
+      "checks": [
+        {
+          "id": "pwa-01",
+          "test": "Standalone manifest and required icons pass Chrome installability checks",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "pwa-02",
+          "test": "Install prompt available and simulated dismissal restores focus",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "pwa-03",
+          "test": "All 14 offline public navigations show a retry option and recover online",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "pwa-04",
+          "test": "Offline fallback bypasses protected, API and query routes with empty Cache Storage",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "pwa-05",
+          "test": "Production worker waits during update and is absent in fresh development",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "pwa-06",
+          "test": "Edge Dev, Firefox and WebKit installation guidance and outage recovery",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "pwa-07",
+          "test": "Real OS install, launch, signed-in use, update, removal and reinstall",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 0,
+        "fail": 5,
+        "blocked": 2,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 7,
+        "score": 0.0,
+        "coverage": 71.43,
+        "passRate": 0.0
+      },
+      "final": {
+        "pass": 6,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 6,
+        "applicable": 7,
+        "score": 85.71,
+        "coverage": 85.71,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Branding and icons",
+      "weight": 4,
+      "report": "11-LOGOS-AND-ICONS.md",
+      "checks": [
+        {
+          "id": "art-01",
+          "test": "Header uses the existing monochrome W identity",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "art-02",
+          "test": "Favicon and browser color schemes match the header",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "art-03",
+          "test": "Apple, ICO and standard raster assets decode at expected sizes",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "art-04",
+          "test": "Maskable artwork fits inside the safe circle",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "art-05",
+          "test": "Same-host art regeneration is byte reproducible",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "art-06",
+          "test": "Installed OS icon and splash screen on target devices",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 1,
+        "fail": 4,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 16.67,
+        "coverage": 83.33,
+        "passRate": 20.0
+      },
+      "final": {
+        "pass": 5,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 83.33,
+        "coverage": 83.33,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Performance",
+      "weight": 6,
+      "report": "12-PERFORMANCE-AUDIT.md",
+      "checks": [
+        {
+          "id": "perf-01",
+          "test": "Local default mobile and desktop LCP below 2500 ms",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "perf-02",
+          "test": "Local default mobile and desktop CLS below 0.1",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "perf-03",
+          "test": "Default mobile and desktop Lighthouse performance at least 90",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "perf-04",
+          "test": "Home skips the large FAQ payload until Help is opened",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "perf-05",
+          "test": "Local interaction timing samples below 200 ms in navigation probes",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "perf-06",
+          "test": "Field p75 LCP, INP and CLS on a deployed site",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 3,
+        "fail": 1,
+        "blocked": 2,
+        "notApplicable": 0,
+        "performed": 4,
+        "applicable": 6,
+        "score": 50.0,
+        "coverage": 66.67,
+        "passRate": 75.0
+      },
+      "final": {
+        "pass": 5,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 5,
+        "applicable": 6,
+        "score": 83.33,
+        "coverage": 83.33,
+        "passRate": 100.0
+      }
+    },
+    {
+      "category": "Security and application health",
+      "weight": 6,
+      "report": "13-SECURITY-AND-APPLICATION-HEALTH.md",
+      "checks": [
+        {
+          "id": "health-01",
+          "test": "Baseline and repaired production builds succeed",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "health-02",
+          "test": "No critical or high npm advisories across three dependency trees",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "health-03",
+          "test": "Root dependency tree has no known moderate advisories",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "health-04",
+          "test": "Gusto Functions tree has no known moderate advisories",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "health-05",
+          "test": "WebAppXai Functions tree has no known moderate advisories",
+          "baseline": "fail",
+          "final": "pass"
+        },
+        {
+          "id": "health-06",
+          "test": "Hosting configuration declares framing and MIME protections",
+          "baseline": "pass",
+          "final": "pass"
+        },
+        {
+          "id": "health-07",
+          "test": "Full template checks, drift check and Hosting preflight on the repaired source",
+          "baseline": "blocked",
+          "final": "pass"
+        },
+        {
+          "id": "health-08",
+          "test": "Live TLS, deployed policy enforcement and provider access controls",
+          "baseline": "blocked",
+          "final": "blocked"
+        }
+      ],
+      "baseline": {
+        "pass": 3,
+        "fail": 3,
+        "blocked": 2,
+        "notApplicable": 0,
+        "performed": 6,
+        "applicable": 8,
+        "score": 37.5,
+        "coverage": 75.0,
+        "passRate": 50.0
+      },
+      "final": {
+        "pass": 7,
+        "fail": 0,
+        "blocked": 1,
+        "notApplicable": 0,
+        "performed": 7,
+        "applicable": 8,
+        "score": 87.5,
+        "coverage": 87.5,
+        "passRate": 100.0
+      }
+    }
+  ],
+  "repositoryChecks": {
+    "total": 81,
+    "passed": 81,
+    "runMode": "ci:all resumed at hr:roles:check and browser:lan-layout after refreshing source bindings and stabilizing CSS",
+    "pending": []
+  },
+  "evidence": [
+    "verification.txt",
+    "navigation.json",
+    "route-list.json",
+    "browser-checks.json",
+    "performance.json",
+    "mobile.json",
+    "icons.json",
+    "privacy.json",
+    "contrast.json",
+    "metadata-fixture.json",
+    "dependency-audits.json",
+    "screenshots/"
+  ]
+}

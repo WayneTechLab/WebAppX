@@ -1,0 +1,340 @@
+[
+  {
+    "mode": "before",
+    "url": "/hr/demo/admin/reports",
+    "viewport": 603,
+    "document": 603,
+    "table": 544
+  },
+  {
+    "mode": "before",
+    "url": "/hr/demo/admin/organization",
+    "viewport": 506,
+    "document": 506,
+    "table": 448
+  },
+  {
+    "mode": "after",
+    "url": "/hr/demo/admin/reports",
+    "viewport": 320,
+    "document": 320,
+    "table": 544
+  },
+  {
+    "mode": "after",
+    "url": "/hr/demo/admin/organization",
+    "viewport": 320,
+    "document": 320,
+    "table": 246
+  },
+  {
+    "width": 320,
+    "url": "/",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/about",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/services",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/docs",
+    "pass": 26,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/login",
+    "pass": 27,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/admin",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/contact",
+    "pass": 28,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/social",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/features",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/faq",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/support",
+    "pass": 26,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/security",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/accessibility",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/privacy",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/terms",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/changelog",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/portals",
+    "pass": 32,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/hr/demo",
+    "pass": 32,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/cms/demo",
+    "pass": 30,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 320,
+    "url": "/crm/demo",
+    "pass": 30,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/about",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/services",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/docs",
+    "pass": 26,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/login",
+    "pass": 27,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/admin",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/contact",
+    "pass": 28,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/social",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/features",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/faq",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/support",
+    "pass": 26,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/security",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/accessibility",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/privacy",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/terms",
+    "pass": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/changelog",
+    "pass": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/portals",
+    "pass": 32,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/hr/demo",
+    "pass": 32,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/cms/demo",
+    "pass": 30,
+    "incomplete": [],
+    "violations": []
+  },
+  {
+    "width": 390,
+    "url": "/crm/demo",
+    "pass": 30,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "violations": []
+  }
+]

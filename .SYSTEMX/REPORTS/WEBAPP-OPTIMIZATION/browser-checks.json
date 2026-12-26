@@ -1,0 +1,3968 @@
+{
+  "before": {
+    "chrome": "159.0.8154.113",
+    "pageErrors": [],
+    "external": [],
+    "missingStatus": 200,
+    "sizes": [
+      [
+        320,
+        568
+      ],
+      [
+        360,
+        640
+      ],
+      [
+        360,
+        800
+      ],
+      [
+        375,
+        667
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        393,
+        852
+      ],
+      [
+        412,
+        915
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        440,
+        956
+      ],
+      [
+        344,
+        882
+      ],
+      [
+        768,
+        900
+      ],
+      [
+        600,
+        960
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        820,
+        1180
+      ],
+      [
+        1024,
+        1366
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1600,
+        900
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2048,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ],
+      [
+        2560,
+        1080
+      ],
+      [
+        3440,
+        1440
+      ],
+      [
+        3840,
+        1600
+      ],
+      [
+        5120,
+        1440
+      ],
+      [
+        3840,
+        2160
+      ],
+      [
+        4096,
+        2160
+      ],
+      [
+        5120,
+        2880
+      ],
+      [
+        6016,
+        3384
+      ],
+      [
+        7680,
+        4320
+      ],
+      [
+        359,
+        800
+      ],
+      [
+        360,
+        800
+      ],
+      [
+        361,
+        800
+      ],
+      [
+        379,
+        800
+      ],
+      [
+        380,
+        800
+      ],
+      [
+        381,
+        800
+      ],
+      [
+        639,
+        800
+      ],
+      [
+        640,
+        800
+      ],
+      [
+        641,
+        800
+      ],
+      [
+        767,
+        800
+      ],
+      [
+        768,
+        800
+      ],
+      [
+        769,
+        800
+      ],
+      [
+        1023,
+        800
+      ],
+      [
+        1024,
+        800
+      ],
+      [
+        1025,
+        800
+      ],
+      [
+        1279,
+        800
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1281,
+        800
+      ],
+      [
+        1535,
+        800
+      ],
+      [
+        1536,
+        800
+      ],
+      [
+        1537,
+        800
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        932,
+        430
+      ],
+      [
+        320,
+        256
+      ]
+    ],
+    "layoutChecks": 1386,
+    "overflow": [
+      {
+        "path": "/hr/demo/admin/reports",
+        "width": 320,
+        "height": 568,
+        "overflow": 282
+      },
+      {
+        "path": "/hr/demo/admin/organization",
+        "width": 320,
+        "height": 568,
+        "overflow": 186
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 5807830,
+        "status": 200,
+        "requested": "/",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/about",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/about",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/services",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/services",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/docs",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/docs",
+        "axe": {
+          "passed": 22,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/login",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/login",
+        "axe": {
+          "passed": 22,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/admin",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/contact",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contact",
+        "axe": {
+          "passed": 22,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/social",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/social",
+        "axe": {
+          "passed": 19,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/features",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/features",
+        "axe": {
+          "passed": 19,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/faq",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/faq",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/support",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/support",
+        "axe": {
+          "passed": 21,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/security",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/security",
+        "axe": {
+          "passed": 19,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/accessibility",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/accessibility",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/privacy",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 5807830,
+        "status": 200,
+        "requested": "/privacy",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/terms",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/terms",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/changelog",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/changelog",
+        "axe": {
+          "passed": 19,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/403",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/403"
+      },
+      {
+        "path": "/500",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/500"
+      },
+      {
+        "path": "/offline",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/offline"
+      },
+      {
+        "path": "/portals",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 4,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/portals",
+        "axe": {
+          "passed": 31,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/hr",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr"
+      },
+      {
+        "path": "/hr/demo",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo",
+        "axe": {
+          "passed": 31,
+          "review": [],
+          "issues": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "nodes": [
+                ".font-normal"
+              ],
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cms/demo",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/cms/demo",
+        "axe": {
+          "passed": 28,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/crm/demo",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/crm/demo",
+        "axe": {
+          "passed": 28,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/hr/demo/sdk",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 2,
+        "main": true,
+        "scriptBytes": 3490,
+        "status": 200,
+        "requested": "/hr/demo/sdk"
+      },
+      {
+        "path": "/hr/demo/admin",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin"
+      },
+      {
+        "path": "/admin/hr",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr"
+      },
+      {
+        "path": "/hr/demo/admin/company",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/company"
+      },
+      {
+        "path": "/admin/hr/company",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/company"
+      },
+      {
+        "path": "/hr/demo/admin/company/locations",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/locations"
+      },
+      {
+        "path": "/admin/hr/company/locations",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/company/locations"
+      },
+      {
+        "path": "/hr/demo/admin/company/taxes",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/taxes"
+      },
+      {
+        "path": "/admin/hr/company/taxes",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/company/taxes"
+      },
+      {
+        "path": "/hr/demo/admin/company/banking",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/banking"
+      },
+      {
+        "path": "/admin/hr/company/banking",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/company/banking"
+      },
+      {
+        "path": "/hr/demo/admin/company/pay-schedules",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/pay-schedules"
+      },
+      {
+        "path": "/admin/hr/company/pay-schedules",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/company/pay-schedules"
+      },
+      {
+        "path": "/hr/demo/admin/employees",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees"
+      },
+      {
+        "path": "/admin/hr/employees",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/employees"
+      },
+      {
+        "path": "/hr/demo/admin/employees/employee-001",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees/employee-001"
+      },
+      {
+        "path": "/admin/hr/employees/employee-001",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/employees/employee-001"
+      },
+      {
+        "path": "/hr/demo/admin/employees/employee-001/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees/employee-001/onboarding"
+      },
+      {
+        "path": "/admin/hr/employees/employee-001/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/employees/employee-001/onboarding"
+      },
+      {
+        "path": "/hr/demo/admin/employees/employee-001/compensation",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees/employee-001/compensation"
+      },
+      {
+        "path": "/admin/hr/employees/employee-001/compensation",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/employees/employee-001/compensation"
+      },
+      {
+        "path": "/hr/demo/admin/contractors",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractors"
+      },
+      {
+        "path": "/admin/hr/contractors",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/contractors"
+      },
+      {
+        "path": "/hr/demo/admin/contractors/contractor-001",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractors/contractor-001"
+      },
+      {
+        "path": "/admin/hr/contractors/contractor-001",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/contractors/contractor-001"
+      },
+      {
+        "path": "/hr/demo/admin/contractors/contractor-001/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractors/contractor-001/onboarding"
+      },
+      {
+        "path": "/admin/hr/contractors/contractor-001/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/contractors/contractor-001/onboarding"
+      },
+      {
+        "path": "/hr/demo/admin/payroll",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/payroll"
+      },
+      {
+        "path": "/admin/hr/payroll",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/payroll"
+      },
+      {
+        "path": "/hr/demo/admin/payroll/payroll-001",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/payroll/payroll-001"
+      },
+      {
+        "path": "/admin/hr/payroll/payroll-001",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/payroll/payroll-001"
+      },
+      {
+        "path": "/hr/demo/admin/payroll/history",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/payroll/history"
+      },
+      {
+        "path": "/admin/hr/payroll/history",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/payroll/history"
+      },
+      {
+        "path": "/hr/demo/admin/contractor-payments",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractor-payments"
+      },
+      {
+        "path": "/admin/hr/contractor-payments",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/contractor-payments"
+      },
+      {
+        "path": "/hr/demo/admin/benefits",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/benefits"
+      },
+      {
+        "path": "/admin/hr/benefits",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/benefits"
+      },
+      {
+        "path": "/hr/demo/admin/time",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/time"
+      },
+      {
+        "path": "/admin/hr/time",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/time"
+      },
+      {
+        "path": "/hr/demo/admin/time-off",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/time-off"
+      },
+      {
+        "path": "/admin/hr/time-off",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/time-off"
+      },
+      {
+        "path": "/hr/demo/admin/documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/documents"
+      },
+      {
+        "path": "/admin/hr/documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/documents"
+      },
+      {
+        "path": "/hr/demo/admin/reports",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/reports"
+      },
+      {
+        "path": "/admin/hr/reports",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/reports"
+      },
+      {
+        "path": "/hr/demo/admin/recruiting",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/recruiting"
+      },
+      {
+        "path": "/admin/hr/recruiting",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/recruiting"
+      },
+      {
+        "path": "/hr/demo/admin/organization",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/organization"
+      },
+      {
+        "path": "/admin/hr/organization",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/organization"
+      },
+      {
+        "path": "/hr/demo/admin/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/tasks"
+      },
+      {
+        "path": "/admin/hr/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/tasks"
+      },
+      {
+        "path": "/hr/demo/admin/policies",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/policies"
+      },
+      {
+        "path": "/admin/hr/policies",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/policies"
+      },
+      {
+        "path": "/hr/demo/admin/assets",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/assets"
+      },
+      {
+        "path": "/admin/hr/assets",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/assets"
+      },
+      {
+        "path": "/hr/demo/admin/access",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/access"
+      },
+      {
+        "path": "/admin/hr/access",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/access"
+      },
+      {
+        "path": "/hr/demo/admin/training",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/training"
+      },
+      {
+        "path": "/admin/hr/training",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/training"
+      },
+      {
+        "path": "/hr/demo/admin/performance",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/performance"
+      },
+      {
+        "path": "/admin/hr/performance",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/performance"
+      },
+      {
+        "path": "/hr/demo/admin/cases",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/cases"
+      },
+      {
+        "path": "/admin/hr/cases",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/cases"
+      },
+      {
+        "path": "/hr/demo/admin/surveys",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/surveys"
+      },
+      {
+        "path": "/admin/hr/surveys",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/surveys"
+      },
+      {
+        "path": "/hr/demo/admin/automation",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/automation"
+      },
+      {
+        "path": "/admin/hr/automation",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/automation"
+      },
+      {
+        "path": "/hr/demo/admin/integrations/gusto",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/integrations/gusto"
+      },
+      {
+        "path": "/admin/hr/integrations/gusto",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/integrations/gusto"
+      },
+      {
+        "path": "/hr/demo/employee",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee"
+      },
+      {
+        "path": "/employee",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee"
+      },
+      {
+        "path": "/hr/demo/employee/profile",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/profile"
+      },
+      {
+        "path": "/employee/profile",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/profile"
+      },
+      {
+        "path": "/hr/demo/employee/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/onboarding"
+      },
+      {
+        "path": "/employee/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/onboarding"
+      },
+      {
+        "path": "/hr/demo/employee/pay",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/pay"
+      },
+      {
+        "path": "/employee/pay",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/pay"
+      },
+      {
+        "path": "/hr/demo/employee/paystubs",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/paystubs"
+      },
+      {
+        "path": "/employee/paystubs",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/paystubs"
+      },
+      {
+        "path": "/hr/demo/employee/tax-documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/tax-documents"
+      },
+      {
+        "path": "/employee/tax-documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/tax-documents"
+      },
+      {
+        "path": "/hr/demo/employee/benefits",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/benefits"
+      },
+      {
+        "path": "/employee/benefits",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/benefits"
+      },
+      {
+        "path": "/hr/demo/employee/time",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/time"
+      },
+      {
+        "path": "/employee/time",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/time"
+      },
+      {
+        "path": "/hr/demo/employee/time-off",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/time-off"
+      },
+      {
+        "path": "/employee/time-off",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/time-off"
+      },
+      {
+        "path": "/hr/demo/employee/documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/documents"
+      },
+      {
+        "path": "/employee/documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/documents"
+      },
+      {
+        "path": "/hr/demo/employee/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/tasks"
+      },
+      {
+        "path": "/employee/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/tasks"
+      },
+      {
+        "path": "/hr/demo/employee/training",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/training"
+      },
+      {
+        "path": "/employee/training",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/training"
+      },
+      {
+        "path": "/hr/demo/employee/performance",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/performance"
+      },
+      {
+        "path": "/employee/performance",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/performance"
+      },
+      {
+        "path": "/hr/demo/manager",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager"
+      },
+      {
+        "path": "/manager/hr",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr"
+      },
+      {
+        "path": "/hr/demo/manager/team",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/team"
+      },
+      {
+        "path": "/manager/hr/team",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/team"
+      },
+      {
+        "path": "/hr/demo/manager/time",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/time"
+      },
+      {
+        "path": "/manager/hr/time",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/time"
+      },
+      {
+        "path": "/hr/demo/manager/time-off",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/time-off"
+      },
+      {
+        "path": "/manager/hr/time-off",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/time-off"
+      },
+      {
+        "path": "/hr/demo/manager/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/tasks"
+      },
+      {
+        "path": "/manager/hr/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/tasks"
+      },
+      {
+        "path": "/hr/demo/manager/performance",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/performance"
+      },
+      {
+        "path": "/manager/hr/performance",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/performance"
+      },
+      {
+        "path": "/hr/demo/manager/assets",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/assets"
+      },
+      {
+        "path": "/manager/hr/assets",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/assets"
+      },
+      {
+        "path": "/hr/demo/contractor",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/contractor"
+      },
+      {
+        "path": "/contractor",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contractor"
+      },
+      {
+        "path": "/hr/demo/contractor/profile",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/contractor/profile"
+      },
+      {
+        "path": "/contractor/profile",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contractor/profile"
+      },
+      {
+        "path": "/hr/demo/contractor/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/contractor/onboarding"
+      },
+      {
+        "path": "/contractor/onboarding",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contractor/onboarding"
+      },
+      {
+        "path": "/hr/demo/contractor/payments",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/contractor/payments"
+      },
+      {
+        "path": "/contractor/payments",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contractor/payments"
+      },
+      {
+        "path": "/hr/demo/contractor/documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/contractor/documents"
+      },
+      {
+        "path": "/contractor/documents",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contractor/documents"
+      },
+      {
+        "path": "/hr/demo/contractor/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/contractor/tasks"
+      },
+      {
+        "path": "/contractor/tasks",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/contractor/tasks"
+      },
+      {
+        "path": "/hr/demo/employee/policies",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/policies"
+      },
+      {
+        "path": "/employee/policies",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/policies"
+      },
+      {
+        "path": "/hr/demo/employee/assets",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/assets"
+      },
+      {
+        "path": "/employee/assets",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/assets"
+      },
+      {
+        "path": "/hr/demo/employee/surveys",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/surveys"
+      },
+      {
+        "path": "/employee/surveys",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/surveys"
+      },
+      {
+        "path": "/hr/demo/manager/training",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/training"
+      },
+      {
+        "path": "/manager/hr/training",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/training"
+      },
+      {
+        "path": "/hr/demo/employee/requests",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/requests"
+      },
+      {
+        "path": "/employee/requests",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/requests"
+      },
+      {
+        "path": "/hr/demo/manager/requests",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/requests"
+      },
+      {
+        "path": "/manager/hr/requests",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/requests"
+      },
+      {
+        "path": "/hr/demo/admin/activity",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/admin/activity"
+      },
+      {
+        "path": "/admin/hr/activity",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/admin/hr/activity"
+      },
+      {
+        "path": "/hr/demo/employee/activity",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/employee/activity"
+      },
+      {
+        "path": "/employee/activity",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/employee/activity"
+      },
+      {
+        "path": "/hr/demo/manager/activity",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/hr/demo/manager/activity"
+      },
+      {
+        "path": "/manager/hr/activity",
+        "title": "WebAppX · .SYSTEMX Forever WebApp",
+        "robots": "index,follow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 0,
+        "status": 200,
+        "requested": "/manager/hr/activity"
+      }
+    ]
+  },
+  "after": {
+    "chrome": "159.0.8154.113",
+    "pageErrors": [],
+    "external": [],
+    "missingStatus": 404,
+    "sizes": [
+      [
+        320,
+        568
+      ],
+      [
+        360,
+        640
+      ],
+      [
+        360,
+        800
+      ],
+      [
+        375,
+        667
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        393,
+        852
+      ],
+      [
+        412,
+        915
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        440,
+        956
+      ],
+      [
+        344,
+        882
+      ],
+      [
+        768,
+        900
+      ],
+      [
+        600,
+        960
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        820,
+        1180
+      ],
+      [
+        1024,
+        1366
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1600,
+        900
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2048,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ],
+      [
+        2560,
+        1080
+      ],
+      [
+        3440,
+        1440
+      ],
+      [
+        3840,
+        1600
+      ],
+      [
+        5120,
+        1440
+      ],
+      [
+        3840,
+        2160
+      ],
+      [
+        4096,
+        2160
+      ],
+      [
+        5120,
+        2880
+      ],
+      [
+        6016,
+        3384
+      ],
+      [
+        7680,
+        4320
+      ],
+      [
+        359,
+        800
+      ],
+      [
+        360,
+        800
+      ],
+      [
+        361,
+        800
+      ],
+      [
+        379,
+        800
+      ],
+      [
+        380,
+        800
+      ],
+      [
+        381,
+        800
+      ],
+      [
+        639,
+        800
+      ],
+      [
+        640,
+        800
+      ],
+      [
+        641,
+        800
+      ],
+      [
+        767,
+        800
+      ],
+      [
+        768,
+        800
+      ],
+      [
+        769,
+        800
+      ],
+      [
+        1023,
+        800
+      ],
+      [
+        1024,
+        800
+      ],
+      [
+        1025,
+        800
+      ],
+      [
+        1279,
+        800
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1281,
+        800
+      ],
+      [
+        1535,
+        800
+      ],
+      [
+        1536,
+        800
+      ],
+      [
+        1537,
+        800
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        932,
+        430
+      ],
+      [
+        320,
+        256
+      ]
+    ],
+    "layoutChecks": 1386,
+    "overflow": [],
+    "routes": [
+      {
+        "path": "/",
+        "title": "WebAppX · React and Firebase web application template",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/about",
+        "title": "About the WebAppX starter and its technology stack",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/about",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/services",
+        "title": "Project setup and delivery options · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/services",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/docs",
+        "title": "WebAppX documentation and local setup guide",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/docs",
+        "axe": {
+          "passed": 26,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/login",
+        "title": "Sign in · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/login",
+        "axe": {
+          "passed": 27,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/admin",
+        "title": "Administration · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/contact",
+        "title": "Try the WebAppX contact form locally",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contact",
+        "axe": {
+          "passed": 28,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/social",
+        "title": "WebAppX project links, source code and wiki",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/social",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/features",
+        "title": "WebAppX features for building a web application",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/features",
+        "axe": {
+          "passed": 24,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/faq",
+        "title": "Frequently asked questions about using WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/faq",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/support",
+        "title": "WebAppX troubleshooting and support guide",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/support",
+        "axe": {
+          "passed": 26,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/security",
+        "title": "Security and access controls in WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/security",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/accessibility",
+        "title": "Accessibility and reading controls · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/accessibility",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/privacy",
+        "title": "Privacy and data choices in the WebAppX template",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/privacy",
+        "axe": {
+          "passed": 24,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/terms",
+        "title": "Preparing terms of use for your WebAppX project",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/terms",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/changelog",
+        "title": "Changes to the WebAppX application template",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/changelog",
+        "axe": {
+          "passed": 24,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/403",
+        "title": "Access denied · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/403"
+      },
+      {
+        "path": "/500",
+        "title": "Server error · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/500"
+      },
+      {
+        "path": "/offline",
+        "title": "Offline · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/offline"
+      },
+      {
+        "path": "/portals",
+        "title": "Demo portals · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 4,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/portals",
+        "axe": {
+          "passed": 32,
+          "review": [
+            "color-contrast"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "path": "/hr",
+        "title": "People operations · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr"
+      },
+      {
+        "path": "/hr/demo",
+        "title": "HR demo · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo",
+        "axe": {
+          "passed": 33,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/cms/demo",
+        "title": "Content management demo · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/cms/demo",
+        "axe": {
+          "passed": 30,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/crm/demo",
+        "title": "Customer relationships demo · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/crm/demo",
+        "axe": {
+          "passed": 30,
+          "review": [],
+          "issues": []
+        }
+      },
+      {
+        "path": "/hr/demo/sdk",
+        "title": "Gusto SDK preview · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 2,
+        "main": true,
+        "scriptBytes": 1677924,
+        "status": 200,
+        "requested": "/hr/demo/sdk"
+      },
+      {
+        "path": "/hr/demo/admin",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin"
+      },
+      {
+        "path": "/admin/hr",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr"
+      },
+      {
+        "path": "/hr/demo/admin/company",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/company"
+      },
+      {
+        "path": "/admin/hr/company",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/company"
+      },
+      {
+        "path": "/hr/demo/admin/company/locations",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/locations"
+      },
+      {
+        "path": "/admin/hr/company/locations",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/company/locations"
+      },
+      {
+        "path": "/hr/demo/admin/company/taxes",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/taxes"
+      },
+      {
+        "path": "/admin/hr/company/taxes",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/company/taxes"
+      },
+      {
+        "path": "/hr/demo/admin/company/banking",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/banking"
+      },
+      {
+        "path": "/admin/hr/company/banking",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/company/banking"
+      },
+      {
+        "path": "/hr/demo/admin/company/pay-schedules",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/company/pay-schedules"
+      },
+      {
+        "path": "/admin/hr/company/pay-schedules",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/company/pay-schedules"
+      },
+      {
+        "path": "/hr/demo/admin/employees",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees"
+      },
+      {
+        "path": "/admin/hr/employees",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/employees"
+      },
+      {
+        "path": "/hr/demo/admin/employees/employee-001",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees/employee-001"
+      },
+      {
+        "path": "/admin/hr/employees/employee-001",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/employees/employee-001"
+      },
+      {
+        "path": "/hr/demo/admin/employees/employee-001/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees/employee-001/onboarding"
+      },
+      {
+        "path": "/admin/hr/employees/employee-001/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/employees/employee-001/onboarding"
+      },
+      {
+        "path": "/hr/demo/admin/employees/employee-001/compensation",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/employees/employee-001/compensation"
+      },
+      {
+        "path": "/admin/hr/employees/employee-001/compensation",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/employees/employee-001/compensation"
+      },
+      {
+        "path": "/hr/demo/admin/contractors",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractors"
+      },
+      {
+        "path": "/admin/hr/contractors",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/contractors"
+      },
+      {
+        "path": "/hr/demo/admin/contractors/contractor-001",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractors/contractor-001"
+      },
+      {
+        "path": "/admin/hr/contractors/contractor-001",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/contractors/contractor-001"
+      },
+      {
+        "path": "/hr/demo/admin/contractors/contractor-001/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractors/contractor-001/onboarding"
+      },
+      {
+        "path": "/admin/hr/contractors/contractor-001/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/contractors/contractor-001/onboarding"
+      },
+      {
+        "path": "/hr/demo/admin/payroll",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/payroll"
+      },
+      {
+        "path": "/admin/hr/payroll",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/payroll"
+      },
+      {
+        "path": "/hr/demo/admin/payroll/payroll-001",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/payroll/payroll-001"
+      },
+      {
+        "path": "/admin/hr/payroll/payroll-001",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/payroll/payroll-001"
+      },
+      {
+        "path": "/hr/demo/admin/payroll/history",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/payroll/history"
+      },
+      {
+        "path": "/admin/hr/payroll/history",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/payroll/history"
+      },
+      {
+        "path": "/hr/demo/admin/contractor-payments",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/contractor-payments"
+      },
+      {
+        "path": "/admin/hr/contractor-payments",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/contractor-payments"
+      },
+      {
+        "path": "/hr/demo/admin/benefits",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/benefits"
+      },
+      {
+        "path": "/admin/hr/benefits",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/benefits"
+      },
+      {
+        "path": "/hr/demo/admin/time",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/time"
+      },
+      {
+        "path": "/admin/hr/time",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/time"
+      },
+      {
+        "path": "/hr/demo/admin/time-off",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/time-off"
+      },
+      {
+        "path": "/admin/hr/time-off",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/time-off"
+      },
+      {
+        "path": "/hr/demo/admin/documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/documents"
+      },
+      {
+        "path": "/admin/hr/documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/documents"
+      },
+      {
+        "path": "/hr/demo/admin/reports",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/reports"
+      },
+      {
+        "path": "/admin/hr/reports",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/reports"
+      },
+      {
+        "path": "/hr/demo/admin/recruiting",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/recruiting"
+      },
+      {
+        "path": "/admin/hr/recruiting",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/recruiting"
+      },
+      {
+        "path": "/hr/demo/admin/organization",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/organization"
+      },
+      {
+        "path": "/admin/hr/organization",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/organization"
+      },
+      {
+        "path": "/hr/demo/admin/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/tasks"
+      },
+      {
+        "path": "/admin/hr/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/tasks"
+      },
+      {
+        "path": "/hr/demo/admin/policies",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/policies"
+      },
+      {
+        "path": "/admin/hr/policies",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/policies"
+      },
+      {
+        "path": "/hr/demo/admin/assets",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/assets"
+      },
+      {
+        "path": "/admin/hr/assets",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/assets"
+      },
+      {
+        "path": "/hr/demo/admin/access",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/access"
+      },
+      {
+        "path": "/admin/hr/access",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/access"
+      },
+      {
+        "path": "/hr/demo/admin/training",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/training"
+      },
+      {
+        "path": "/admin/hr/training",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/training"
+      },
+      {
+        "path": "/hr/demo/admin/performance",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/performance"
+      },
+      {
+        "path": "/admin/hr/performance",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/performance"
+      },
+      {
+        "path": "/hr/demo/admin/cases",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/cases"
+      },
+      {
+        "path": "/admin/hr/cases",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/cases"
+      },
+      {
+        "path": "/hr/demo/admin/surveys",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/surveys"
+      },
+      {
+        "path": "/admin/hr/surveys",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/surveys"
+      },
+      {
+        "path": "/hr/demo/admin/automation",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/automation"
+      },
+      {
+        "path": "/admin/hr/automation",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/automation"
+      },
+      {
+        "path": "/hr/demo/admin/integrations/gusto",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/integrations/gusto"
+      },
+      {
+        "path": "/admin/hr/integrations/gusto",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/integrations/gusto"
+      },
+      {
+        "path": "/hr/demo/employee",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee"
+      },
+      {
+        "path": "/employee",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee"
+      },
+      {
+        "path": "/hr/demo/employee/profile",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/profile"
+      },
+      {
+        "path": "/employee/profile",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/profile"
+      },
+      {
+        "path": "/hr/demo/employee/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/onboarding"
+      },
+      {
+        "path": "/employee/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/onboarding"
+      },
+      {
+        "path": "/hr/demo/employee/pay",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/pay"
+      },
+      {
+        "path": "/employee/pay",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/pay"
+      },
+      {
+        "path": "/hr/demo/employee/paystubs",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/paystubs"
+      },
+      {
+        "path": "/employee/paystubs",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/paystubs"
+      },
+      {
+        "path": "/hr/demo/employee/tax-documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/tax-documents"
+      },
+      {
+        "path": "/employee/tax-documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/tax-documents"
+      },
+      {
+        "path": "/hr/demo/employee/benefits",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/benefits"
+      },
+      {
+        "path": "/employee/benefits",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/benefits"
+      },
+      {
+        "path": "/hr/demo/employee/time",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/time"
+      },
+      {
+        "path": "/employee/time",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/time"
+      },
+      {
+        "path": "/hr/demo/employee/time-off",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/time-off"
+      },
+      {
+        "path": "/employee/time-off",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/time-off"
+      },
+      {
+        "path": "/hr/demo/employee/documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/documents"
+      },
+      {
+        "path": "/employee/documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/documents"
+      },
+      {
+        "path": "/hr/demo/employee/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/tasks"
+      },
+      {
+        "path": "/employee/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/tasks"
+      },
+      {
+        "path": "/hr/demo/employee/training",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/training"
+      },
+      {
+        "path": "/employee/training",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/training"
+      },
+      {
+        "path": "/hr/demo/employee/performance",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/performance"
+      },
+      {
+        "path": "/employee/performance",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/performance"
+      },
+      {
+        "path": "/hr/demo/manager",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager"
+      },
+      {
+        "path": "/manager/hr",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr"
+      },
+      {
+        "path": "/hr/demo/manager/team",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/team"
+      },
+      {
+        "path": "/manager/hr/team",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/team"
+      },
+      {
+        "path": "/hr/demo/manager/time",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/time"
+      },
+      {
+        "path": "/manager/hr/time",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/time"
+      },
+      {
+        "path": "/hr/demo/manager/time-off",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/time-off"
+      },
+      {
+        "path": "/manager/hr/time-off",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/time-off"
+      },
+      {
+        "path": "/hr/demo/manager/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/tasks"
+      },
+      {
+        "path": "/manager/hr/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/tasks"
+      },
+      {
+        "path": "/hr/demo/manager/performance",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/performance"
+      },
+      {
+        "path": "/manager/hr/performance",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/performance"
+      },
+      {
+        "path": "/hr/demo/manager/assets",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/assets"
+      },
+      {
+        "path": "/manager/hr/assets",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/assets"
+      },
+      {
+        "path": "/hr/demo/contractor",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/contractor"
+      },
+      {
+        "path": "/contractor",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contractor"
+      },
+      {
+        "path": "/hr/demo/contractor/profile",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/contractor/profile"
+      },
+      {
+        "path": "/contractor/profile",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contractor/profile"
+      },
+      {
+        "path": "/hr/demo/contractor/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/contractor/onboarding"
+      },
+      {
+        "path": "/contractor/onboarding",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contractor/onboarding"
+      },
+      {
+        "path": "/hr/demo/contractor/payments",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/contractor/payments"
+      },
+      {
+        "path": "/contractor/payments",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contractor/payments"
+      },
+      {
+        "path": "/hr/demo/contractor/documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/contractor/documents"
+      },
+      {
+        "path": "/contractor/documents",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contractor/documents"
+      },
+      {
+        "path": "/hr/demo/contractor/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/contractor/tasks"
+      },
+      {
+        "path": "/contractor/tasks",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/contractor/tasks"
+      },
+      {
+        "path": "/hr/demo/employee/policies",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/policies"
+      },
+      {
+        "path": "/employee/policies",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/policies"
+      },
+      {
+        "path": "/hr/demo/employee/assets",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/assets"
+      },
+      {
+        "path": "/employee/assets",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/assets"
+      },
+      {
+        "path": "/hr/demo/employee/surveys",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/surveys"
+      },
+      {
+        "path": "/employee/surveys",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/surveys"
+      },
+      {
+        "path": "/hr/demo/manager/training",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/training"
+      },
+      {
+        "path": "/manager/hr/training",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/training"
+      },
+      {
+        "path": "/hr/demo/employee/requests",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/requests"
+      },
+      {
+        "path": "/employee/requests",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/requests"
+      },
+      {
+        "path": "/hr/demo/manager/requests",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/requests"
+      },
+      {
+        "path": "/manager/hr/requests",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/requests"
+      },
+      {
+        "path": "/hr/demo/admin/activity",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/admin/activity"
+      },
+      {
+        "path": "/admin/hr/activity",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/admin/hr/activity"
+      },
+      {
+        "path": "/hr/demo/employee/activity",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/employee/activity"
+      },
+      {
+        "path": "/employee/activity",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/employee/activity"
+      },
+      {
+        "path": "/hr/demo/manager/activity",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 3,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/hr/demo/manager/activity"
+      },
+      {
+        "path": "/manager/hr/activity",
+        "title": "People workspace · WebAppX",
+        "robots": "noindex,nofollow",
+        "h1": 1,
+        "main": true,
+        "scriptBytes": 1674434,
+        "status": 200,
+        "requested": "/manager/hr/activity"
+      }
+    ]
+  }
+}

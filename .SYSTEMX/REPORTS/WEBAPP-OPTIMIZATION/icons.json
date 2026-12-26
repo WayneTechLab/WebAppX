@@ -1,0 +1,142 @@
+{
+  "browser": "Chrome 159.0.8154.113",
+  "dimensions": {
+    "apple-touch-icon": [
+      180,
+      180
+    ],
+    "icon-192": [
+      192,
+      192
+    ],
+    "icon-512": [
+      512,
+      512
+    ],
+    "icon-1024": [
+      1024,
+      1024
+    ],
+    "maskable-192": [
+      192,
+      192
+    ],
+    "maskable-512": [
+      512,
+      512
+    ],
+    "favicon-16": [
+      16,
+      16
+    ],
+    "favicon-32": [
+      32,
+      32
+    ],
+    "favicon-48": [
+      48,
+      48
+    ],
+    "social/about": [
+      1200,
+      630
+    ],
+    "social/accessibility": [
+      1200,
+      630
+    ],
+    "social/changelog": [
+      1200,
+      630
+    ],
+    "social/contact": [
+      1200,
+      630
+    ],
+    "social/docs": [
+      1200,
+      630
+    ],
+    "social/faq": [
+      1200,
+      630
+    ],
+    "social/features": [
+      1200,
+      630
+    ],
+    "social/home": [
+      1200,
+      630
+    ],
+    "social/privacy": [
+      1200,
+      630
+    ],
+    "social/security": [
+      1200,
+      630
+    ],
+    "social/services": [
+      1200,
+      630
+    ],
+    "social/social": [
+      1200,
+      630
+    ],
+    "social/support": [
+      1200,
+      630
+    ],
+    "social/terms": [
+      1200,
+      630
+    ]
+  },
+  "letterMaxRadiusPercent": {
+    "apple-touch-icon": 33.39115355603141,
+    "maskable-192": 33.602833074385266,
+    "maskable-512": 33.853071146136664
+  },
+  "bytes": {
+    "apple-touch-icon": 2747,
+    "icon-192": 4405,
+    "icon-512": 12878,
+    "icon-1024": 28638,
+    "maskable-192": 2829,
+    "maskable-512": 8210,
+    "favicon-16": 394,
+    "favicon-32": 726,
+    "favicon-48": 1019,
+    "social/about": 61498,
+    "social/accessibility": 63747,
+    "social/changelog": 61188,
+    "social/contact": 59746,
+    "social/docs": 61436,
+    "social/faq": 62889,
+    "social/features": 59491,
+    "social/home": 63766,
+    "social/privacy": 59765,
+    "social/security": 61554,
+    "social/services": 60912,
+    "social/social": 61917,
+    "social/support": 58415,
+    "social/terms": 61165
+  },
+  "schemes": {
+    "light": [
+      "rgb(10, 10, 10)",
+      "rgb(255, 255, 255)"
+    ],
+    "dark": [
+      "rgb(255, 255, 255)",
+      "rgb(10, 10, 10)"
+    ]
+  },
+  "ico": [
+    16,
+    32,
+    48
+  ]
+}
